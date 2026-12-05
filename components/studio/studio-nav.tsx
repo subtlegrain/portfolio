@@ -5,7 +5,7 @@ import { Sparkle } from './sparkle'
 
 type Item = { href: string; label: string }
 
-export function StudioNav({ items, cta }: { items: Item[]; cta: Item }) {
+export function StudioNav({ items, cta, split = 3 }: { items: Item[]; cta: Item; split?: number }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -22,8 +22,8 @@ export function StudioNav({ items, cta }: { items: Item[]; cta: Item }) {
         Sudip Khatri
       </a>
       <nav aria-label="Main" className={open ? 'nav-links is-open' : 'nav-links'} id="nav-links">
-        {items.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+        {items.map((item, k) => (
+          <a key={item.href} href={item.href} className={k === split ? 'nav-split' : undefined} onClick={() => setOpen(false)}>
             {item.label}
           </a>
         ))}

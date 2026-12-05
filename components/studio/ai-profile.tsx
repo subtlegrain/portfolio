@@ -25,6 +25,7 @@ export function AiProfile() {
             { href: '/', label: 'Websites' },
           ]}
           cta={{ href: '#contact', label: 'Contact me' }}
+          split={3}
         />
         <main id="main">
           <section className="hero hero-ai" id="home">
