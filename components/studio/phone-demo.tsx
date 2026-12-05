@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-type DemoId = 'cafe' | 'hotel' | 'bakery' | 'treks'
+import type { DemoId } from '@/lib/industries'
 
 const demos: { id: DemoId; label: string }[] = [
   { id: 'cafe', label: 'Café' },
@@ -175,8 +175,9 @@ function TreksScreen() {
   )
 }
 
-export function PhoneDemo() {
-  const [active, setActive] = useState<DemoId>('cafe')
+export function PhoneDemo({ only }: { only?: DemoId[] }) {
+  const list = only && only.length ? demos.filter((d) => only.includes(d.id)) : demos
+  const [active, setActive] = useState<DemoId>(list[0].id)
   return (
     <div className="phone-wrap">
       <div className="phone">
@@ -190,12 +191,14 @@ export function PhoneDemo() {
           </div>
         </div>
       </div>
+      {list.length > 1 ? (
       <div className="phone-switch" role="group" aria-label="Choose a demo website">
-        {demos.map((d) => (
+        {list.map((d) => (
           <button key={d.id} aria-pressed={active === d.id} onClick={() => setActive(d.id)}>{d.label}</button>
         ))}
       </div>
-      <p className="phone-caption">Made-up businesses. Every button inside the phone works.</p>
+      ) : null}
+      <p className="phone-caption">A made-up business. Every button inside the phone works.</p>
     </div>
   )
 }
