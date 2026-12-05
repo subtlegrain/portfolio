@@ -1,7 +1,8 @@
 import { carePlan, contactLabel, EMAIL, FOUNDING_SPOTS, packages, PHONE, PHOTO, whatsappLink } from '@/lib/studio'
 import { EnquiryForm } from './enquiry-form'
 import { PhoneDemo } from './phone-demo'
-import { ServiceCarousel } from './service-carousel'
+import { Reveal } from './reveal'
+import { ServicesGrid } from './services-grid'
 import { ArrowCircle, Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
@@ -25,18 +26,30 @@ const credentials = [
 ]
 
 const steps = [
-  ['Free demo', 'Send me your business name. In 2 to 3 days you see a demo with your name, menu or rooms.'],
-  ['Make it yours', 'We go through it on your phone. You tell me what to change, and I send a fixed price in writing.'],
-  ['Launch', 'I connect your domain, Google Maps and WhatsApp, and give you printed QR codes for tables or reception.'],
-  ['Keep it fresh', 'Change prices yourself in a Google Sheet, or send me updates on the care plan.'],
+  { title: 'Free demo', when: 'Days 1 to 3', icon: 'spark', send: 'Your business name, or your Google Maps link', get: 'A demo website with your name, menu or rooms, on your phone', note: 'Free. No payment, no promise.' },
+  { title: 'Make it yours', when: 'Days 3 to 5', icon: 'chat', send: 'What you like and what to change', get: 'A fixed price and timeline in writing', note: 'You pay 50% to start.' },
+  { title: 'Build and launch', when: 'Days 5 to 10', icon: 'rocket', send: 'Photos, prices, and your logo if you have one', get: 'Your live site, domain, Google Maps profile and printed QR codes', note: 'You pay the other 50% at launch.' },
+  { title: 'Keep it fresh', when: 'Every month', icon: 'refresh', send: 'New prices or photos, when they change', get: 'Updates done, or edit them yourself in Google Sheets', note: 'Care plan is optional.' },
 ]
 
 const payment = [
-  ['Nothing for the demo', 'If you don’t like it, you owe nothing.'],
-  ['50% to start, 50% at launch', 'Pay by bank transfer, eSewa or Khalti. You get a receipt for each payment.'],
-  ['Everything is yours', 'Domain, website and content are in your name, not mine.'],
-  ['Care plan is optional', 'Stop any month. The site stays online and stays yours.'],
+  { amount: 'Rs 0', title: 'Demo', text: 'If you don’t like it, you owe nothing.', tone: '#bff0cf' },
+  { amount: '50%', title: 'To start', text: 'After you approve the demo and the fixed price.', tone: '#c9bce6' },
+  { amount: '50%', title: 'At launch', text: 'Only when the site is live and you are happy.', tone: '#ffb35c' },
+  { amount: 'Optional', title: 'Care plan', text: 'From Rs 1,500 a month. Stop any month.', tone: '#9fd7f2' },
 ]
+
+function StepIcon({ name }: { name: string }) {
+  const paths: Record<string, React.ReactNode> = {
+    spark: <path d="M12 2C13 9 15 11 22 12 15 13 13 15 12 22 11 15 9 13 2 12 9 11 11 9 12 2Z" />,
+    chat: <path d="M4 5h16v10H9l-5 4z" />,
+    rocket: <><path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3z" /><circle cx="12" cy="10" r="2" /><path d="M8 17l-2 4M16 17l2 4" /></>,
+    refresh: <><path d="M20 12a8 8 0 1 1-2.3-5.6" /><path d="M20 4v5h-5" /></>,
+  }
+  return (
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
+  )
+}
 
 const faqs = [
   ['I already have Facebook and Instagram. Why a website?', 'Keep them. Social pages bring people in; the website is where they check prices, see the menu and book without waiting for a reply. It also shows up on Google, which Instagram mostly doesn’t.'],
@@ -55,13 +68,14 @@ export function StudioHome() {
       <div className="sheet">
         <StudioNav
           items={[
+            { href: '#about', label: 'About' },
             { href: '#services', label: 'Services' },
             { href: '#demos', label: 'Demos' },
-            { href: '#prices', label: 'Prices' },
-            { href: '#about', label: 'About' },
+            { href: '#how', label: 'How it works' },
             { href: '/ai', label: 'AI engineering' },
           ]}
           cta={{ href: '#contact', label: 'Contact me' }}
+          split={4}
         />
 
         <main id="main">
@@ -108,24 +122,7 @@ export function StudioHome() {
             </div>
           </section>
 
-          <section id="services" className="block" aria-labelledby="services-title">
-            <div className="block-head">
-              <h2 id="services-title">What I build</h2>
-              <p>Pick a service to see the problem it fixes.</p>
-            </div>
-            <ServiceCarousel />
-          </section>
-
-          <section id="demos" className="block demos" aria-labelledby="demos-title">
-            <div>
-              <h2 id="demos-title">Try a demo site <span className="hl">yourself</span></h2>
-              <p className="block-lede">These are made-up businesses so you can see how your own site would work. Tap through the menu, the room request and the cake builder.</p>
-              <a className="btn btn-outline" href={demoHref} target="_blank" rel="noreferrer">Make one for my business</a>
-            </div>
-            <PhoneDemo />
-          </section>
-
-          <section id="about" className="about" aria-labelledby="about-title">
+          <section id="about" className="about" data-reveal aria-labelledby="about-title">
             <div className="about-grid">
               <div>
                 <h2 id="about-title">Hi, I’m Sudip. I build it, you run your business.</h2>
@@ -162,23 +159,65 @@ export function StudioHome() {
             <p className="quotes-note">Problems owners in Pokhara describe. Each site is built to fix one.</p>
           </section>
 
-          <section id="how" className="block" aria-labelledby="how-title">
+          <section id="services" className="block" aria-labelledby="services-title">
+            <div className="block-head">
+              <h2 id="services-title">What I build for you</h2>
+              <p>Each card shows the feature working. Every site includes Google Maps setup and WhatsApp buttons.</p>
+            </div>
+            <ServicesGrid />
+          </section>
+
+          <section id="demos" className="block demos" aria-labelledby="demos-title">
+            <div>
+              <h2 id="demos-title">Try a demo site <span className="hl">yourself</span></h2>
+              <p className="block-lede">These are made-up businesses so you can see how your own site would work. Tap through the menu, the room request and the cake builder.</p>
+              <a className="btn btn-outline" href={demoHref} target="_blank" rel="noreferrer">Make one for my business</a>
+            </div>
+            <PhoneDemo />
+          </section>
+
+          <section id="how" className="block how" aria-labelledby="how-title">
             <div className="block-head">
               <h2 id="how-title">How it works</h2>
-              <p>From free demo to a live site in about 10 days.</p>
+              <p>From free demo to a live site in about 10 days. You always know what happens next.</p>
             </div>
-            <ol className="steps">
-              {steps.map(([t, d], i) => (
-                <li key={t}><span className="step-n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+            <ol className="timeline-steps">
+              {steps.map((st, i) => (
+                <li key={st.title} className="tstep" data-reveal style={{ ['--i' as string]: i }}>
+                  <div className="tstep-head">
+                    <span className="tstep-icon"><StepIcon name={st.icon} /></span>
+                    <span className="tstep-when">{st.when}</span>
+                  </div>
+                  <h3><span className="tstep-n">{i + 1}</span>{st.title}</h3>
+                  <dl>
+                    <div><dt>You send</dt><dd>{st.send}</dd></div>
+                    <div><dt>You get</dt><dd>{st.get}</dd></div>
+                  </dl>
+                  <p className="tstep-note">{st.note}</p>
+                </li>
               ))}
             </ol>
-            <div className="payment">
-              <h3>How payment works</h3>
-              <dl>
-                {payment.map(([t, d]) => (
-                  <div key={t}><dt><Sparkle size={14} />{t}</dt><dd>{d}</dd></div>
+
+            <div className="pay" data-reveal>
+              <div className="pay-head">
+                <h3>How payment works</h3>
+                <p>Pay by bank transfer, eSewa or Khalti. You get a receipt every time, and the domain and website are in your name.</p>
+              </div>
+              <div className="pay-bar" aria-hidden="true">
+                <span style={{ flex: 0.6, background: '#bff0cf' }}>Rs 0</span>
+                <span style={{ flex: 2, background: '#c9bce6' }}>50%</span>
+                <span style={{ flex: 2, background: '#ffb35c' }}>50%</span>
+                <span style={{ flex: 1, background: '#9fd7f2' }}>optional</span>
+              </div>
+              <ul className="pay-cards">
+                {payment.map((pm) => (
+                  <li key={pm.title} style={{ ['--tone' as string]: pm.tone }}>
+                    <b>{pm.amount}</b>
+                    <span>{pm.title}</span>
+                    <p>{pm.text}</p>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </div>
           </section>
 
@@ -244,6 +283,7 @@ export function StudioHome() {
 
         <StudioFooter />
       </div>
+      <Reveal />
       <a className="float-cta" href={demoHref} target="_blank" rel="noreferrer">{contactLabel}</a>
     </div>
   )
