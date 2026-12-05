@@ -6,6 +6,7 @@ import { ServicesGrid } from './services-grid'
 import { ArrowCircle, Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
+import { WorkMountSky } from './work-mount-sky'
 
 const demoMessage = "Namaste Sudip, I'd like a free website demo for my business."
 
@@ -69,8 +70,8 @@ export function StudioHome() {
         <StudioNav
           items={[
             { href: '#about', label: 'About' },
+            { href: '#work', label: 'Work' },
             { href: '#services', label: 'Services' },
-            { href: '#demos', label: 'Demos' },
             { href: '#how', label: 'How it works' },
             { href: '/ai', label: 'AI engineering' },
           ]}
@@ -158,6 +159,8 @@ export function StudioHome() {
             </ul>
             <p className="quotes-note">Problems owners in Pokhara describe. Each site is built to fix one.</p>
           </section>
+
+          <WorkMountSky />
 
           <section id="services" className="block" aria-labelledby="services-title">
             <div className="block-head">
