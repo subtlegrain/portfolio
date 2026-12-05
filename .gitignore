@@ -27,3 +27,6 @@ yarn-error.log*
 next-env.d.ts
 # Allow safe environment variable templates
 !.env.example
+
+# macOS
+.DS_Store
