@@ -142,8 +142,8 @@ export function StudioHome() {
 
       <section id="prices" className="home-sec" aria-labelledby="prices-title">
         <div className="block-head">
-          <h2 id="prices-title">Packages</h2>
-          <p>Starting prices. You get a fixed quote after your free demo.</p>
+          <h2 id="prices-title">Pricing</h2>
+          <a className="text-link" href="/pricing">Compare all packages</a>
         </div>
         <div className="plans plans--c">
           {packages.map((p) => (
@@ -155,7 +155,7 @@ export function StudioHome() {
             </article>
           ))}
         </div>
-        <p className="home-note">Care plan from Rs 1,500 a month.{FOUNDING_SPOTS > 0 ? ` My first ${FOUNDING_SPOTS} Pokhara clients get 30% off.` : ''}</p>
+        <p className="home-note">Starting prices, paid once. You get a fixed price in writing after your free demo. Optional care plan from Rs 1,500 a month.{FOUNDING_SPOTS > 0 ? ` My first ${FOUNDING_SPOTS} Pokhara clients get 30% off.` : ''}</p>
       </section>
     </PageShell>
   )

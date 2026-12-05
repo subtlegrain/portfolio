@@ -10,7 +10,7 @@ export const siteNav: NavItem[] = [
   { href: '/hotels', label: 'Hotels' },
   { href: '/cafes', label: 'Cafés and bakeries' },
   { href: '/treks', label: 'Trek agencies' },
-  { href: '/#how', label: 'How it works' },
+  { href: '/pricing', label: 'Pricing' },
 ]
 
 export function StudioNav({

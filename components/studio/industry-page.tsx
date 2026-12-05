@@ -72,6 +72,7 @@ export function IndustryPage({ d }: { d: Industry }) {
           <p>{d.plan.text}</p>
           <p className="ind-plan-time">Live in {d.plan.time}. Care plan from Rs 1,500 a month, optional.</p>
           <a className="btn btn-pop btn-yellow" href={whatsappLink(`Namaste Sudip, I have a ${d.noun} and I'm interested in the ${d.plan.name} package.`)} target="_blank" rel="noreferrer">Ask about this package</a>
+          <a className="ind-plan-more" href="/pricing">Compare all packages</a>
         </div>
         <div>
           <h2 id="faq-title" className="ind-faq-title">Questions {d.plural} ask</h2>
