@@ -1,8 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Serif, Manrope } from 'next/font/google'
+import { Instrument_Serif, Lexend, Manrope } from 'next/font/google'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
-import './portfolio.css'
+import './studio.css'
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -19,6 +19,13 @@ const manrope = Manrope({
   display: 'swap',
 })
 
+const lexend = Lexend({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-lexend',
+  display: 'swap',
+})
+
 const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
@@ -31,16 +38,19 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
+  keywords: ['web design Pokhara', 'website for hotel Pokhara', 'cafe website Nepal', 'trekking agency website', 'Sudip Khatri'],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Sudip Khatri, websites for Pokhara businesses' }],
     ...(siteUrl ? { url: '/' } : {}),
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
+    images: ['/og.png'],
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -59,8 +69,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f2ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f0f0d' },
+    { media: '(prefers-color-scheme: light)', color: '#7a63a8' },
+    { media: '(prefers-color-scheme: dark)', color: '#7a63a8' },
   ],
 }
 
@@ -76,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${manrope.variable}`}
+      className={`${instrumentSerif.variable} ${manrope.variable} ${lexend.variable}`}
       suppressHydrationWarning
     >
       <head>
