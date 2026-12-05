@@ -12,7 +12,7 @@ type Service = {
   preview: React.ReactNode
 }
 
-function CafePreview() {
+export function CafePreview() {
   return (
     <div className="pv pv-cafe" aria-hidden="true">
       <div className="pv-menu">
@@ -30,7 +30,7 @@ function CafePreview() {
   )
 }
 
-function HotelPreview() {
+export function HotelPreview() {
   const days = Array.from({ length: 14 }, (_, k) => k + 8)
   return (
     <div className="pv pv-hotel" aria-hidden="true">
@@ -44,7 +44,7 @@ function HotelPreview() {
   )
 }
 
-function CakePreview() {
+export function CakePreview() {
   return (
     <div className="pv pv-cake" aria-hidden="true">
       <span className="pv-layer l3" />
@@ -56,7 +56,7 @@ function CakePreview() {
   )
 }
 
-function TrekPreview() {
+export function TrekPreview() {
   return (
     <div className="pv pv-trek" aria-hidden="true">
       <svg viewBox="0 0 200 90" preserveAspectRatio="none">
@@ -69,7 +69,7 @@ function TrekPreview() {
   )
 }
 
-function MapsPreview() {
+export function MapsPreview() {
   return (
     <div className="pv pv-maps" aria-hidden="true">
       <span className="pv-road r1" /><span className="pv-road r2" /><span className="pv-lake" />
@@ -79,7 +79,7 @@ function MapsPreview() {
   )
 }
 
-function LangPreview() {
+export function LangPreview() {
   return (
     <div className="pv pv-lang" aria-hidden="true">
       <span className="pv-words">

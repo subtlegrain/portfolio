@@ -1,14 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import { track } from '@vercel/analytics'
 import { contactLabel, whatsappLink } from '@/lib/studio'
 
 const types = ['Café or restaurant', 'Hotel or guesthouse', 'Bakery', 'Travel or trek agency', 'Something else']
 
-export function EnquiryForm() {
+export function EnquiryForm({ defaultType }: { defaultType?: string }) {
   const [name, setName] = useState('')
   const [business, setBusiness] = useState('')
-  const [type, setType] = useState(types[0])
+  const [type, setType] = useState(defaultType && types.includes(defaultType) ? defaultType : types[0])
   const [need, setNeed] = useState('')
   const [error, setError] = useState('')
 
@@ -23,6 +24,7 @@ export function EnquiryForm() {
       `Namaste Sudip, I'm ${name.trim()} from ${business.trim()} (${type}).` +
       (need.trim() ? `\nWhat I need: ${need.trim()}` : '') +
       `\nI'd like a free demo.`
+    track('enquiry_sent', { type })
     window.open(whatsappLink(message), '_blank', 'noopener')
   }
 
