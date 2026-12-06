@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Sparkle } from './sparkle'
 
-export type NavItem = { href: string; label: string }
+export type NavItem = { href: string; label: string; aside?: boolean }
 
 export const siteNav: NavItem[] = [
   { href: '/work/mount-sky', label: 'Work' },
@@ -11,6 +11,7 @@ export const siteNav: NavItem[] = [
   { href: '/cafes', label: 'Cafés and bakeries' },
   { href: '/treks', label: 'Trek agencies' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/ai', label: 'AI engineering', aside: true },
 ]
 
 export function StudioNav({
@@ -43,6 +44,8 @@ export function StudioNav({
           <a
             key={item.href}
             href={item.href}
+            className={item.aside ? 'nav-aside' : undefined}
+            title={item.aside ? 'My AI engineering profile, for hiring teams' : undefined}
             aria-current={active === item.href ? 'page' : undefined}
             onClick={() => setOpen(false)}
           >
