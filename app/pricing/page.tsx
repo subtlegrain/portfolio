@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { PageShell } from '@/components/studio/page-shell'
 import { Sparkle } from '@/components/studio/sparkle'
+import { AskBar } from '@/components/ask/ask'
+import { contentPassages } from '@/lib/ask/corpus.generated'
 import { getSiteUrl } from '@/lib/site'
-import { carePlan, FOUNDING_SPOTS, packages, whatsappLink } from '@/lib/studio'
+import { carePlan, FOUNDING_SPOTS, packageCompare as compare, packages, whatsappLink, type CompareCell as Cell } from '@/lib/studio'
 
 const title = 'Pricing'
 const description = 'Website packages for Pokhara businesses from Rs 12,000, paid once. Fixed price in writing, free demo first, 50% to start and 50% at launch.'
@@ -21,34 +23,14 @@ const bestFor: Record<string, string> = {
   Signature: 'Places that sell on atmosphere, or agencies with many trips.',
 }
 
-type Cell = string | boolean
-const compare: [string, Cell, Cell, Cell][] = [
-  ['Pages', '1', 'Up to 6', 'As many as you need'],
-  ['WhatsApp, call and map buttons', true, true, true],
-  ['Google Business Profile set up', true, true, true],
-  ['Table QR code', true, true, true],
-  ['Prices you edit in Google Sheets', false, true, true],
-  ['Booking, cake order or trip enquiry forms', false, true, true],
-  ['Languages', 'English', 'English plus 1', 'Up to 4'],
-  ['Galleries, seasonal menus or itineraries', false, false, true],
-  ['Custom design and animation', false, false, true],
-  ['News page for Google search', false, false, true],
-  ['Live in', 'About 5 days', 'About 10 days', 'About 3 weeks'],
-]
-
 const payment = [
   { amount: 'Rs 0', title: 'Free demo', text: 'See a demo with your name and menu or rooms. If you don’t like it, you owe nothing.', tone: '#bff0cf' },
   { amount: '50%', title: 'To start', text: 'After you approve the demo and the fixed price in writing.', tone: '#c9bce6' },
   { amount: '50%', title: 'At launch', text: 'When the site is live on your domain and you are happy with it.', tone: '#ffb35c' },
 ]
 
-const faqs: [string, string][] = [
-  ['Is the price really fixed?', 'Yes. After the free demo you get a written price and timeline. It only changes if you ask for something new, and I tell you the cost before doing it.'],
-  ['What else will I pay for?', 'Only your domain name. A .com.np domain is free for registered Nepali businesses; a .com costs a yearly fee. Hosting on the setup I use is free.'],
-  ['How do I pay?', 'By bank transfer, eSewa or Khalti. You get a receipt for every payment.'],
-  ['What about changes after launch?', 'Small fixes in the first month are free. After that, the care plan covers regular updates, or I quote each change before doing it.'],
-  ['Who owns the website?', 'You do. The domain, the website and the content are in your name, whether or not you keep the care plan.'],
-]
+/** The questions live in content/studio/faq.md, shared with the Ask box. */
+const faqs: [string, string][] = contentPassages.filter((p) => p.docId === 'studio-faq' && p.section).map((p) => [p.section as string, p.text])
 
 function Mark({ v }: { v: Cell }) {
   if (v === true) return <span className="pr-yes" aria-label="Included">✓</span>
@@ -141,12 +123,13 @@ export default function Page() {
         </section>
 
         <section className="block faq-block" aria-labelledby="pfaq-title">
-          <div className="block-head"><h2 id="pfaq-title">Questions about pricing</h2></div>
+          <div className="block-head"><h2 id="pfaq-title">Questions people ask</h2></div>
           <div className="faq">
             {faqs.map(([q, a], i) => (
               <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>
             ))}
           </div>
+          <AskBar audience="clients" label="Didn’t see your question? Ask it here" chips={['Can I change prices myself?', 'Will it show on Google Maps?', 'I have Rs 20,000. What can I get?']} />
         </section>
       </PageShell>
     </>

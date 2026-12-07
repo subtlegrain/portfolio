@@ -10,6 +10,7 @@ const routes: { path: string; priority: number }[] = [
   { path: '/work/mount-sky', priority: 0.8 },
   { path: '/ai', priority: 0.6 },
   { path: '/about', priority: 0.5 },
+  { path: '/ask', priority: 0.5 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

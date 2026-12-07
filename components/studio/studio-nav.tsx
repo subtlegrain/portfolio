@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { AskButton, AskRoot } from '@/components/ask/ask'
 import { Sparkle } from './sparkle'
 
 export type NavItem = { href: string; label: string; aside?: boolean }
@@ -52,13 +53,16 @@ export function StudioNav({
             {item.label}
           </a>
         ))}
+        <AskButton />
         <a className="nav-cta" href={cta.href} onClick={() => setOpen(false)}>
           {cta.label}
         </a>
       </nav>
+      <AskButton compact />
       <button className="nav-toggle" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen((v) => !v)}>
         {open ? 'Close' : 'Menu'}
       </button>
+      <AskRoot />
     </header>
   )
 }

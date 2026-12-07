@@ -1,4 +1,5 @@
 import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/studio'
+import { AskBar } from '@/components/ask/ask'
 import { Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
@@ -50,6 +51,7 @@ export function AiProfile() {
                 <a className="btn btn-pop" href="/about">Read the CGS case study</a>
               </div>
             </div>
+            <AskBar audience="employers" label="Ask about my experience, projects or skills" chips={['What did you do at Fusemachines?', 'Do you know LangGraph?', 'How does this search work?']} />
           </section>
 
           <section className="block" id="experience" aria-labelledby="exp-title">

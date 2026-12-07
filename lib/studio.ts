@@ -66,3 +66,19 @@ export const carePlan = {
   price: 'Rs 1,500 a month',
   items: ['Menu, price and photo updates when you send them', 'A monthly Google profile post and review check', 'Hosting kept running, domain renewal handled'],
 }
+
+/** The comparison table on /pricing, also used by the Ask box. true = included, false = not. */
+export type CompareCell = string | boolean
+export const packageCompare: [string, CompareCell, CompareCell, CompareCell][] = [
+  ['Pages', '1', 'Up to 6', 'As many as you need'],
+  ['WhatsApp, call and map buttons', true, true, true],
+  ['Google Business Profile set up', true, true, true],
+  ['Table QR code', true, true, true],
+  ['Prices you edit in Google Sheets', false, true, true],
+  ['Booking, cake order or trip enquiry forms', false, true, true],
+  ['Languages', 'English', 'English plus 1', 'Up to 4'],
+  ['Galleries, seasonal menus or itineraries', false, false, true],
+  ['Custom design and animation', false, false, true],
+  ['News page for Google search', false, false, true],
+  ['Live in', 'About 5 days', 'About 10 days', 'About 3 weeks'],
+]
