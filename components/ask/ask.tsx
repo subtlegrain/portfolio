@@ -19,9 +19,28 @@ export function loadAsk(): Promise<Engine> {
   return loading
 }
 
-/** Opens the chat from anywhere, optionally sending a message straight away. */
-export function openAsk(message?: string) {
-  window.dispatchEvent(new CustomEvent('ask:open', { detail: { message } }))
+/** Opens the chat from anywhere, optionally sending a message straight away.
+ *  Pass the element that was clicked and the chat grows out of it. */
+export function openAsk(message?: string, from?: Element | null) {
+  const r = from?.getBoundingClientRect()
+  window.dispatchEvent(new CustomEvent('ask:open', { detail: { message, from: r ? { x: r.x, y: r.y, w: r.width, h: r.height } : undefined } }))
+}
+
+type Origin = { x: number; y: number; w: number; h: number }
+
+/** Animates the dialog from the rectangle it was opened from to where it sits. */
+function growFrom(d: HTMLDialogElement, from: Origin | undefined) {
+  if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const to = d.getBoundingClientRect()
+  if (!to.width) return
+  d.animate(
+    [
+      { transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.w / to.width}, ${from.h / to.height})`, opacity: 0.6, borderRadius: '28px' },
+      { transform: 'none', opacity: 1, borderRadius: getComputedStyle(d).borderRadius },
+    ],
+    { duration: 420, easing: 'cubic-bezier(.2, .9, .25, 1)' },
+  )
+  d.animate([{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], { duration: 420, pseudoElement: '::backdrop' })
 }
 
 function SearchIcon() {
@@ -47,7 +66,7 @@ export function AskButton({ compact = false }: { compact?: boolean }) {
     <button
       type="button"
       className={compact ? 'nav-ask nav-ask--compact' : 'nav-ask'}
-      onClick={() => openAsk()}
+      onClick={(e) => openAsk(undefined, e.currentTarget)}
       onPointerEnter={() => void loadAsk()}
       onFocus={() => void loadAsk()}
       aria-label="Chat about my work"
@@ -58,39 +77,42 @@ export function AskButton({ compact = false }: { compact?: boolean }) {
   )
 }
 
-/** A message-box-shaped button with example questions, for use inside a page. */
-export function AskBar({ label, chips }: { label: string; chips?: string[] }) {
-  return (
-    <div className="ask-bar" onPointerEnter={() => void loadAsk()}>
-      <button type="button" className="ask-bar-field" onClick={() => openAsk()} onFocus={() => void loadAsk()}>
-        <Sparkle size={18} /><span>{label}</span><span className="ask-bar-send" aria-hidden="true"><ArrowUp /></span>
-      </button>
-      <ul className="ask-bar-chips" aria-label="Example questions">
-        {(chips ?? SUGGESTIONS.slice(0, 3)).map((c) => (
-          <li key={c}><button type="button" onClick={() => openAsk(c)}>{c}</button></li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 /** The dialog, its keyboard shortcuts and its open events. Mount once per page. */
 export function AskRoot() {
   const ref = useRef<HTMLDialogElement>(null)
   const [mounted, setMounted] = useState(false)
   const [request, setRequest] = useState<{ q: string; n: number } | undefined>()
 
-  const show = useCallback((message?: string) => {
+  const [orb, setOrb] = useState(false)
+  const orbRef = useRef<HTMLButtonElement>(null)
+
+  const show = useCallback((message?: string, from?: Origin) => {
     void loadAsk()
     setMounted(true)
     if (message) setRequest((r) => ({ q: message, n: (r?.n ?? 0) + 1 }))
     const d = ref.current
-    if (d && !d.open) d.showModal()
+    if (d && !d.open) {
+      d.classList.remove('is-grown')
+      d.showModal()
+      if (from) growFrom(d, from)
+      else d.classList.add('is-grown')
+    }
     requestAnimationFrame(() => d?.querySelector<HTMLTextAreaElement>('.chat-input')?.focus())
   }, [])
 
+  // The floating button appears once the page has scrolled past the first screen.
   useEffect(() => {
-    const onOpen = (e: Event) => show((e as CustomEvent<{ message?: string }>).detail?.message)
+    const onScroll = () => setOrb(window.scrollY > window.innerHeight * 0.6)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent<{ message?: string; from?: Origin }>).detail
+      show(d?.message, d?.from)
+    }
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
       const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
@@ -109,9 +131,23 @@ export function AskRoot() {
   }, [show])
 
   return (
-    <dialog ref={ref} className="ask-dialog" aria-label="Chat about Sudip’s work" onClick={(e) => { if (e.target === ref.current) ref.current?.close() }}>
-      {mounted ? <Chat request={request} onClose={() => ref.current?.close()} /> : null}
-    </dialog>
+    <>
+      <button
+        ref={orbRef}
+        type="button"
+        className={orb ? 'ask-orb is-shown' : 'ask-orb'}
+        onClick={() => openAsk(undefined, orbRef.current)}
+        onPointerEnter={() => void loadAsk()}
+        aria-label="Chat about my work"
+        tabIndex={orb ? 0 : -1}
+      >
+        <Sparkle size={20} color="#fff" />
+        <span>Ask me</span>
+      </button>
+      <dialog ref={ref} className="ask-dialog" aria-label="Chat about Sudip’s work" onClick={(e) => { if (e.target === ref.current) ref.current?.close() }}>
+        {mounted ? <Chat request={request} onClose={() => ref.current?.close()} /> : null}
+      </dialog>
+    </>
   )
 }
 

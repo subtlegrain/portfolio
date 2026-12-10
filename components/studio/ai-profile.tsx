@@ -1,5 +1,5 @@
 import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/profile'
-import { AskBar } from '@/components/ask/ask'
+import { HeroChat } from '@/components/ask/hero-chat'
 import { Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
@@ -19,29 +19,32 @@ export function AiProfile() {
       <div className="sheet">
         <StudioNav />
         <main id="main">
-          <section className="hero hero-ai" id="home">
-            <div className="hero-tags"><span>Open to junior roles</span><span>Remote or in Nepal</span></div>
-            <Sparkle size={26} className="tw deco" style={{ left: '6%', top: 60 }} />
-            <Sparkle size={30} className="tw deco" style={{ right: '20%', top: 200, animationDelay: '-1.2s' }} />
-            <h1>
-              AI engineer{' '}
-              <span className="hero-pill">
-                <span className="hero-face">
+          <section className="hero2" id="home" aria-labelledby="hero-title">
+            <div className="hero2-copy">
+              <p className="hero2-hello">
+                <span className="hero2-face">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={PHOTO} alt="" width={122} height={222} />
+                  <img src={PHOTO} alt="" width={72} height={131} />
                 </span>
-                <Sparkle size={40} color="#fff" className="spin" />
-              </span>{' '}
-              and Python backend developer
-            </h1>
-            <div className="hero-foot">
-              <p className="hero-lede">I build LLM applications, retrieval systems and the backend services around them. Most recently I worked on the Content Generation System at Fusemachines Nepal.</p>
-              <div className="about-actions">
+                Hi, I’m Sudip Khatri
+              </p>
+              <h1 id="hero-title">AI engineer and Python backend developer</h1>
+              <p className="hero2-lede">I build LLM applications, retrieval systems and the backend services around them. Most recently, the Content Generation System at Fusemachines Nepal.</p>
+              <ul className="hero2-proof">
+                <li><strong>AI Engineering Intern</strong><span>Fusemachines Nepal, 2026</span></li>
+                <li><strong>LangGraph, RAG, FastAPI</strong><span>pgvector and PostgreSQL</span></li>
+                <li><strong>Open to junior roles</strong><span>Remote or in Nepal</span></li>
+              </ul>
+              <div className="hero2-actions">
                 <a className="btn btn-pop btn-yellow" href={CV_URL} target="_blank" rel="noreferrer">View CV (PDF)</a>
                 <a className="btn btn-pop" href="/about">Read the CGS case study</a>
+                <span className="hero2-links">
+                  <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+                  <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+                </span>
               </div>
             </div>
-            <AskBar label="Ask me anything about my work" chips={['What did you do at Fusemachines?', 'Do you know LangGraph?', 'How does this chat work?']} />
+            <HeroChat />
           </section>
 
           <section className="block" id="experience" aria-labelledby="exp-title">
