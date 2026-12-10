@@ -54,6 +54,10 @@ export type Answer = {
   followups: string[]
   /** 0 to 1. Below about 0.45 the engine says it isn't sure. */
   confidence: number
+  /** The passages this answer rests on, for a language model to rephrase from. */
+  context: string[]
+  /** True when the exact wording matters (an unlisted skill), so a model must not rephrase it. */
+  locked?: boolean
   trace: Trace
 }
 
