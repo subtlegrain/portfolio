@@ -1,19 +1,18 @@
 ---
 id: ask-engine
 type: project
-title: The Ask box on this site
+title: Ask, the chat on this site
 url: /ask
-audience: both
 date: 2026
-tags: [ask, search, this site, chatbot, nlp, bm25, how does this work, how does search work, engine, assistant, bot, ai, offline]
+tags: [ask, chat, search, this site, chatbot, nlp, bm25, how does this work, engine, assistant, bot, offline, retrieval]
 ---
-The Ask box on this site is a search and question-answering engine I wrote in TypeScript. It runs entirely in your browser: no server, no API and no language model. Your question never leaves your device.
+Ask is the chat on this site. I wrote its retrieval and answering engine from scratch in TypeScript, and it runs entirely in your browser: no server, no API and no language model. Your messages never leave your device.
 
 ## How it works
-The site's content is written as markdown files and compiled into the page's JavaScript when the site is built. When you ask something, the engine normalises the text, strips accents, stems words and expands synonyms, including romanised Nepali such as "kati" and "paisa". It corrects typos against its own vocabulary, ranks passages with BM25F plus a bonus when your words appear close together, and recognises what you're asking for, such as a price, a timeline or a skill.
+This site's content is written as markdown files and compiled into the page when the site is built. When you send a message, the engine normalises the text, stems words, expands synonyms and corrects typos against its own vocabulary. It ranks passages with BM25F across titles, tags and text, adds a bonus when your words appear close together, and works out what you're asking, such as a skill check, my experience or a project detail.
 
 ## How it answers
-For prices, packages, timelines, contact details and skills it answers from the same data the pages use, so the answer can't drift from the site. For anything else it picks the best sentences from the best passages and links each one to its source. It remembers the topic, so "and Signature?" or "how long does it take?" follow on from your last question. Every answer can show exactly how it was found.
+For experience, skills, education and contact details it answers from structured data, so it can't drift from the site. For anything else it picks the best sentences from the best passages and cites them. It remembers the topic, so "and Django?" follows on from "Do you know LangGraph?". The answer is written out word by word like a chat, but it is retrieved, not generated, so it can't make things up: if the content doesn't cover something, it says so.
 
 ## Why build it this way
-It costs nothing to run, answers in about a millisecond, works on slow mobile data once the page has loaded, and can't make things up: if the content doesn't say it, the engine says so and offers to send your question to me on WhatsApp.
+It costs nothing to run, answers in under a millisecond, and every answer can show exactly how it was found.

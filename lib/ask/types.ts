@@ -1,12 +1,8 @@
 /** Shared types for the Ask engine. */
 
-export type PassageType =
-  | 'bio' | 'experience' | 'project' | 'education' | 'skills' | 'studio' | 'faq'
-  | 'package' | 'care' | 'industry' | 'contact' | 'offer'
+export type PassageType = 'bio' | 'experience' | 'project' | 'education' | 'skills' | 'faq' | 'contact'
 
-export type Audience = 'clients' | 'employers' | 'both'
-
-/** One searchable passage, as compiled from content/*.md or generated from lib data. */
+/** One searchable passage, as compiled from content/*.md or generated from lib/profile.ts. */
 export type SourcePassage = {
   id: string
   docId: string
@@ -14,20 +10,12 @@ export type SourcePassage = {
   title: string
   section: string | null
   url: string
-  audience: Audience
   tags: string[]
   date?: string
   text: string
 }
 
-export type Token = {
-  /** The word as typed, normalised (lowercase, no accents). */
-  surface: string
-  /** The stemmed form used for matching. */
-  stem: string
-  /** Word position in its field, for proximity scoring. */
-  pos: number
-}
+export type Token = { surface: string; stem: string; pos: number }
 
 export type QueryTerm = {
   stem: string
@@ -45,41 +33,27 @@ export type Hit = {
 }
 
 export type Intent =
-  | 'greeting' | 'thanks' | 'bye'
-  | 'price' | 'extras' | 'google' | 'compare' | 'recommend' | 'timeline' | 'payment' | 'ownership' | 'care' | 'offer'
-  | 'contact' | 'location' | 'languages' | 'process' | 'industry' | 'work'
+  | 'greeting' | 'thanks' | 'bye' | 'contact' | 'location' | 'languages'
   | 'about' | 'pitch' | 'hire' | 'experience' | 'education' | 'skill_check' | 'skills' | 'projects' | 'cv'
   | 'engine' | 'search'
 
-export type PackageName = 'Starter' | 'Business' | 'Signature'
-export type IndustryName = 'hotels' | 'cafes' | 'treks'
-
 export type Entities = {
-  package?: PackageName
-  packages: PackageName[]
-  industry?: IndustryName
-  bakery?: boolean
   company?: 'fusemachines' | 'sanima'
   tech?: string
-  budget?: number
 }
 
-export type Action = { label: string; href: string; kind: 'whatsapp' | 'email' | 'tel' | 'link' | 'download' }
+export type Action = { label: string; href: string; kind: 'email' | 'link' | 'download' }
 
 export type Answer = {
   intent: Intent
   kind: 'direct' | 'passages' | 'smalltalk' | 'unsure'
-  /** Short paragraphs. Shown with the question's words highlighted. */
-  paragraphs: string[]
-  bullets?: string[]
-  facts?: { label: string; value: string }[]
-  table?: { head: string[]; rows: string[][]; caption: string }
+  /** The reply as light markdown: paragraphs, "- " bullets and **bold**. Shown word by word. */
+  text: string
   actions: Action[]
   sources: { id: string; title: string; section: string | null; url: string }[]
   followups: string[]
-  /** 0 to 1. Below about 0.35 the UI says it isn't sure. */
+  /** 0 to 1. Below about 0.45 the engine says it isn't sure. */
   confidence: number
-  highlight: string[]
   trace: Trace
 }
 
@@ -96,10 +70,9 @@ export type Trace = {
   vocabulary: number
 }
 
+/** What the chat remembers between messages. */
 export type AskContext = {
-  audience: 'clients' | 'employers'
   intent?: Intent
   entities?: Entities
-  /** The last few questions, newest last. */
   history?: string[]
 }

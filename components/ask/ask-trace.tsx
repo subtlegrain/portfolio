@@ -3,33 +3,27 @@
 import type { Answer } from '@/lib/ask/engine'
 
 const INTENT_LABEL: Record<string, string> = {
-  greeting: 'greeting', thanks: 'thanks', bye: 'goodbye', price: 'price', extras: 'extra costs', google: 'Google Maps and search',
-  compare: 'compare packages', recommend: 'recommend a package', timeline: 'timeline', payment: 'payment', ownership: 'ownership',
-  care: 'care plan and updates', offer: 'discounts', contact: 'contact', location: 'location', languages: 'languages', process: 'process',
-  industry: 'business type', work: 'my work', about: 'about me', pitch: 'why hire me', hire: 'roles', experience: 'experience',
-  education: 'education', skill_check: 'skill check', skills: 'skills', projects: 'projects', cv: 'CV', engine: 'this engine', search: 'search the content',
+  greeting: 'greeting', thanks: 'thanks', bye: 'goodbye', contact: 'contact', location: 'location', languages: 'languages',
+  about: 'about me', pitch: 'why hire me', hire: 'roles', experience: 'experience', education: 'education',
+  skill_check: 'skill check', skills: 'skills', projects: 'projects', cv: 'CV', engine: 'this chat', search: 'search the content',
 }
 
 const fmt = (n: number, d = 2) => n.toFixed(d)
 
-/** Shows how the engine reached an answer: words, synonyms, typo fixes, intent, and the passages it ranked. */
+/** Shows how the engine reached a reply: words, synonyms, typo fixes, intent, and the passages it ranked. */
 export function AnswerTrace({ answer }: { answer: Answer }) {
   const t = answer.trace
   const maxIntent = Math.max(...t.intents.map((i) => i.score), 1)
   const maxHit = Math.max(...t.hits.map((h) => h.score), 0.001)
-  const ent = t.entities
   const understood = [
-    ent.packages?.length ? ['Package', ent.packages.join(', ')] : null,
-    ent.industry ? ['Business', ent.bakery ? 'bakery' : ent.industry] : null,
-    ent.company ? ['Company', ent.company === 'fusemachines' ? 'Fusemachines' : 'Sanima Bank'] : null,
-    ent.tech ? ['Technology', ent.tech] : null,
-    ent.budget ? ['Budget', `Rs ${ent.budget.toLocaleString('en-IN')}`] : null,
+    t.entities.company ? ['Company', t.entities.company === 'fusemachines' ? 'Fusemachines' : 'Sanima Bank'] : null,
+    t.entities.tech ? ['Technology', t.entities.tech] : null,
   ].filter(Boolean) as [string, string][]
 
   return (
     <div className="trace">
       <p className="trace-sum">
-        Answered in <strong>{t.ms < 1 ? `${fmt(t.ms)} ms` : `${fmt(t.ms, 1)} ms`}</strong> by searching {t.passages} passages and {t.vocabulary.toLocaleString('en')} words, in your browser. Confidence {Math.round(answer.confidence * 100)}%.
+        Found in <strong>{t.ms < 1 ? `${fmt(t.ms)} ms` : `${fmt(t.ms, 1)} ms`}</strong> by searching {t.passages} passages and {t.vocabulary.toLocaleString('en')} words, in your browser. Confidence {Math.round(answer.confidence * 100)}%.
       </p>
 
       <div className="trace-row">
@@ -70,7 +64,7 @@ export function AnswerTrace({ answer }: { answer: Answer }) {
         {understood.length || t.carried.length ? (
           <dl className="trace-kv">
             {understood.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
-            {t.carried.length ? <div><dt>Kept from your last question</dt><dd>{t.carried.join(', ')}</dd></div> : null}
+            {t.carried.length ? <div><dt>Kept from your last message</dt><dd>{t.carried.join(', ')}</dd></div> : null}
           </dl>
         ) : null}
       </div>
@@ -93,7 +87,8 @@ export function AnswerTrace({ answer }: { answer: Answer }) {
         </div>
       ) : null}
       <p className="trace-note">
-        {answer.kind === 'direct' ? 'This answer was built from the same data the pages use, so it matches them exactly.' : answer.kind === 'passages' ? 'This answer is made of the best-matching sentences, quoted from the pages linked above.' : answer.kind === 'unsure' ? 'Confidence was too low to answer, so it didn’t guess.' : 'Small talk, answered without searching.'}
+        {answer.kind === 'direct' ? 'Built from the same data the site uses, so it matches the pages exactly.' : answer.kind === 'passages' ? 'Made of the best-matching sentences, quoted from the sources above.' : answer.kind === 'unsure' ? 'Confidence was too low, so it didn’t guess.' : 'Small talk, answered without searching.'}
+        {' '}The reply is written out word by word for readability; it is retrieved, not generated.
       </p>
     </div>
   )

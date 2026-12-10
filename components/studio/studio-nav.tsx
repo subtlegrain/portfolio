@@ -4,20 +4,19 @@ import { useEffect, useState } from 'react'
 import { AskButton, AskRoot } from '@/components/ask/ask'
 import { Sparkle } from './sparkle'
 
-export type NavItem = { href: string; label: string; aside?: boolean }
+export type NavItem = { href: string; label: string }
 
 export const siteNav: NavItem[] = [
-  { href: '/work/mount-sky', label: 'Work' },
-  { href: '/hotels', label: 'Hotels' },
-  { href: '/cafes', label: 'Cafés and bakeries' },
-  { href: '/treks', label: 'Trek agencies' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/ai', label: 'AI engineering', aside: true },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#capabilities', label: 'Skills' },
+  { href: '/#education', label: 'Education' },
+  { href: '/about', label: 'Case study' },
 ]
 
 export function StudioNav({
   items = siteNav,
-  cta = { href: '#contact', label: 'Get a free demo' },
+  cta = { href: '/#contact', label: 'Contact me' },
   active,
 }: {
   items?: NavItem[]
@@ -45,8 +44,6 @@ export function StudioNav({
           <a
             key={item.href}
             href={item.href}
-            className={item.aside ? 'nav-aside' : undefined}
-            title={item.aside ? 'My AI engineering profile, for hiring teams' : undefined}
             aria-current={active === item.href ? 'page' : undefined}
             onClick={() => setOpen(false)}
           >

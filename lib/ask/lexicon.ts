@@ -1,10 +1,9 @@
 /**
- * What the engine knows about words: concept groups (so "cost", "kati" and
- * "मूल्य" all find prices), business types, packages, companies, and every
- * technology with honest evidence of where I used it, or a plain "not listed".
+ * What the engine knows about words: concept groups (so "internship", "worked"
+ * and "company" all reach experience), companies, and every technology with
+ * honest evidence of where I used it, or a plain "not listed".
  */
 import { stem } from './text.ts'
-import type { IndustryName, PackageName } from './types.ts'
 
 /**
  * Concept groups. Any word in a group also adds a hidden `~group` token, in
@@ -12,26 +11,15 @@ import type { IndustryName, PackageName } from './types.ts'
  * different word for the same idea.
  */
 export const CONCEPTS: Record<string, string[]> = {
-  price: ['price', 'prices', 'pricing', 'cost', 'costs', 'costing', 'rate', 'rates', 'fee', 'fees', 'charge', 'charges', 'budget', 'rupee', 'rupees', 'rs', 'npr', 'paisa', 'kati', 'dam', 'mulya', 'amount', 'expensive', 'cheap', 'cheaper', 'cheapest', 'afford', 'affordable', 'quote', 'quotation', 'money', 'package', 'packages', 'plan', 'plans', 'कति', 'मूल्य', 'पैसा', 'दाम', 'शुल्क'],
-  payment: ['pay', 'paid', 'paying', 'payment', 'payments', 'esewa', 'khalti', 'fonepay', 'bank', 'transfer', 'advance', 'deposit', 'installment', 'instalment', 'receipt', 'tirnu', 'bhuktani', 'भुक्तानी'],
-  time: ['long', 'time', 'timeline', 'days', 'day', 'weeks', 'week', 'fast', 'quick', 'quickly', 'soon', 'ready', 'deadline', 'duration', 'din', 'hapta', 'samay', 'live', 'launch', 'समय', 'दिन'],
-  contact: ['contact', 'reach', 'whatsapp', 'phone', 'number', 'call', 'email', 'message', 'dm', 'meet', 'meeting', 'talk', 'sampark', 'viber', 'सम्पर्क', 'फोन'],
-  website: ['website', 'websites', 'site', 'sites', 'webpage', 'web', 'online', 'homepage', 'landing', 'वेबसाइट'],
-  hotel: ['hotel', 'hotels', 'guesthouse', 'guesthouses', 'homestay', 'homestays', 'resort', 'resorts', 'lodge', 'lodges', 'room', 'rooms', 'accommodation', 'hostel', 'होटल'],
-  cafe: ['cafe', 'cafes', 'restaurant', 'restaurants', 'coffee', 'bakery', 'bakeries', 'cake', 'cakes', 'momo', 'menu', 'menus', 'food', 'eatery', 'bar', 'pub', 'canteen', 'क्याफे', 'रेस्टुरेन्ट'],
-  trek: ['trek', 'treks', 'trekking', 'tour', 'tours', 'travel', 'agency', 'agencies', 'paragliding', 'itinerary', 'itineraries', 'trip', 'trips', 'adventure', 'rafting', 'tourism', 'ट्रेक'],
-  job: ['job', 'jobs', 'hire', 'hiring', 'role', 'roles', 'position', 'vacancy', 'opening', 'employ', 'employment', 'career', 'recruit', 'recruiting', 'recruiter', 'candidate', 'junior', 'fulltime', 'remote'],
+  contact: ['contact', 'reach', 'email', 'message', 'dm', 'meet', 'meeting', 'talk', 'linkedin', 'github', 'call', 'phone'],
+  job: ['job', 'jobs', 'hire', 'hiring', 'role', 'roles', 'position', 'vacancy', 'opening', 'employ', 'employment', 'career', 'recruit', 'recruiting', 'recruiter', 'candidate', 'junior', 'fulltime', 'remote', 'internship'],
   experience: ['experience', 'experiences', 'worked', 'internship', 'internships', 'intern', 'company', 'companies', 'employer', 'employers', 'previous', 'history'],
   education: ['education', 'degree', 'university', 'college', 'study', 'studied', 'graduate', 'graduated', 'graduation', 'school', 'bsc', 'csit', 'bachelor', 'bachelors', 'qualification', 'academic', 'gpa', 'percentage', 'marks', 'plustwo'],
   skill: ['skill', 'skills', 'stack', 'tools', 'tool', 'technologies', 'technology', 'tech', 'familiar', 'proficient', 'expertise', 'expert', 'capabilities', 'framework', 'frameworks'],
-  project: ['project', 'projects', 'built', 'portfolio', 'example', 'examples', 'sample', 'samples', 'previous', 'past', 'case'],
-  language: ['language', 'languages', 'nepali', 'chinese', 'korean', 'hindi', 'english', 'japanese', 'translate', 'translation', 'multilingual', 'bhasa', 'भाषा'],
-  own: ['own', 'owner', 'ownership', 'owns', 'belong', 'belongs', 'rights', 'domain', 'domains'],
-  care: ['care', 'maintenance', 'maintain', 'update', 'updates', 'updating', 'support', 'monthly', 'month', 'hosting', 'host', 'changes', 'edit', 'editing'],
+  project: ['project', 'projects', 'built', 'portfolio', 'example', 'examples', 'case', 'system'],
   ai: ['ai', 'llm', 'llms', 'gpt', 'chatgpt', 'genai', 'generative', 'ml', 'nlp', 'gemini', 'openai', 'model', 'models', 'agent', 'agents', 'agentic'],
-  retrieval: ['rag', 'retrieval', 'embedding', 'embeddings', 'vector', 'vectors', 'pgvector', 'semantic', 'hybrid', 'rerank', 'reranking', 'chunking', 'rrf', 'bm25', 'hnsw'],
-  location: ['where', 'location', 'located', 'based', 'pokhara', 'lakeside', 'nepal', 'address', 'office', 'city', 'kaha', 'ठाउँ'],
-  google: ['google', 'googlemaps', 'maps', 'map', 'seo', 'search', 'ranking', 'rank', 'business profile'],
+  retrieval: ['rag', 'retrieval', 'embedding', 'embeddings', 'vector', 'vectors', 'pgvector', 'semantic', 'hybrid', 'rerank', 'reranking', 'chunking', 'chunk', 'chunks', 'rrf', 'bm25', 'hnsw', 'search'],
+  location: ['where', 'location', 'located', 'based', 'pokhara', 'nepal', 'city', 'live', 'from'],
 }
 
 /** stem → concept names, built once. Exact surface words are checked too. */
@@ -48,19 +36,6 @@ export const conceptOf: Map<string, string[]> = (() => {
   }
   return m
 })()
-
-export const INDUSTRY_WORDS: Record<string, IndustryName> = {
-  hotel: 'hotels', hotels: 'hotels', guesthouse: 'hotels', guesthouses: 'hotels', homestay: 'hotels', resort: 'hotels', lodge: 'hotels', hostel: 'hotels', rooms: 'hotels', होटल: 'hotels',
-  cafe: 'cafes', cafes: 'cafes', restaurant: 'cafes', restaurants: 'cafes', coffee: 'cafes', bakery: 'cafes', bakeries: 'cafes', cake: 'cafes', cakes: 'cafes', momo: 'cafes', eatery: 'cafes', bar: 'cafes', pub: 'cafes', क्याफे: 'cafes',
-  trek: 'treks', treks: 'treks', trekking: 'treks', tour: 'treks', tours: 'treks', travel: 'treks', agency: 'treks', agencies: 'treks', paragliding: 'treks', rafting: 'treks', ट्रेक: 'treks',
-}
-export const BAKERY_WORDS = new Set(['bakery', 'bakeries', 'cake', 'cakes', 'pastry', 'bakers'])
-
-export const PACKAGE_WORDS: Record<string, PackageName> = {
-  starter: 'Starter', basic: 'Starter', cheapest: 'Starter', smallest: 'Starter', simplest: 'Starter', onepage: 'Starter',
-  business: 'Business', standard: 'Business', middle: 'Business', popular: 'Business',
-  signature: 'Signature', premium: 'Signature', custom: 'Signature', fanciest: 'Signature', biggest: 'Signature', top: 'Signature', luxury: 'Signature',
-}
 
 export const COMPANY_WORDS: Record<string, 'fusemachines' | 'sanima'> = {
   fusemachines: 'fusemachines', fusemachine: 'fusemachines', fuse: 'fusemachines',
@@ -81,7 +56,7 @@ export type Tech = {
 
 const ai = 'I worked on LLM integration with structured generation and validation on the Content Generation System at Fusemachines, and built a Gemini cover-letter generator at Sanima Bank.'
 const cgsStack = (thing: string) => `${thing} is part of the Content Generation System stack at Fusemachines, and I worked in that codebase as an AI Engineering intern.`
-const web = 'This site is built with Next.js, React and TypeScript and hosted on Vercel, and so are the business websites I make.'
+const web = 'This site is built with Next.js, React and TypeScript and hosted on Vercel.'
 
 export const TECHS: Tech[] = [
   { label: 'Python', aliases: ['python', 'py'], evidence: 'Python is my main language: the FastAPI services on the Content Generation System at Fusemachines, and the Gemini cover-letter generator at Sanima Bank.', sources: ['fusemachines', 'skills'] },
@@ -100,9 +75,9 @@ export const TECHS: Tech[] = [
   { label: 'GitHub Actions', aliases: ['ci', 'cd', 'cicd', 'actions'], evidence: cgsStack('GitHub Actions'), sources: ['cgs'] },
   { label: 'Git and GitHub', aliases: ['git', 'github'], evidence: 'Yes, every day. My code is on GitHub at github.com/subtlegrain.', sources: ['skills'] },
   { label: 'Docling', aliases: ['docling', 'ocr', 'pypdfium2'], evidence: 'The Content Generation System ingests documents with Docling and pypdfium2, and my Sanima Bank cover-letter generator reads PDF CVs.', sources: ['cgs', 'cover-letter'] },
-  { label: 'NLP and search', aliases: ['nlp', 'bm25', 'tfidf', 'tokenization', 'stemming', 'searchengine'], evidence: 'I wrote the search and question-answering engine on this site: tokenising, stemming, synonyms, typo correction, BM25F ranking and intent detection, all running in the browser.', sources: ['ask-engine'] },
+  { label: 'NLP and search', aliases: ['nlp', 'bm25', 'tfidf', 'tokenization', 'stemming', 'searchengine'], evidence: 'I wrote the retrieval and answering engine behind the chat on this site: tokenising, stemming, synonyms, typo correction, BM25F ranking and intent detection, all running in the browser.', sources: ['ask-engine'] },
   { label: 'Next.js and React', aliases: ['nextjs', 'react', 'reactjs', 'frontend'], evidence: web, sources: ['skills'] },
-  { label: 'TypeScript and JavaScript', aliases: ['typescript', 'ts', 'javascript', 'js', 'html', 'css'], evidence: `${web} The search engine you're using right now is written in TypeScript.`, sources: ['skills', 'ask-engine'] },
+  { label: 'TypeScript and JavaScript', aliases: ['typescript', 'ts', 'javascript', 'js', 'html', 'css'], evidence: `${web} The chat engine you're talking to right now is written in TypeScript.`, sources: ['skills', 'ask-engine'] },
   { label: 'Vercel', aliases: ['vercel'], evidence: web, sources: ['skills'] },
   { label: 'Networking', aliases: ['networking', 'network', 'networks'], evidence: 'At Sanima Bank I worked with IT operations and networking basics.', sources: ['sanima'] },
 
@@ -127,9 +102,9 @@ export const TECHS: Tech[] = [
   { label: 'C++', aliases: ['cplusplus'], evidence: null, sources: [], nearest: 'Python and TypeScript' },
   { label: 'C#', aliases: ['csharp', 'dotnet'], evidence: null, sources: [], nearest: 'Python and TypeScript' },
   { label: 'PHP', aliases: ['php', 'laravel'], evidence: null, sources: [], nearest: 'Python and TypeScript' },
-  { label: 'WordPress', aliases: ['wordpress', 'wix', 'shopify', 'squarespace'], evidence: null, sources: [], nearest: 'custom sites built with Next.js, where prices live in a Google Sheet you edit', notListed: 'I don’t use WordPress or website builders. I build each site myself with Next.js, and the prices live in a Google Sheet you can edit, so you don’t need to learn a dashboard.' },
+  { label: 'WordPress', aliases: ['wordpress', 'wix', 'shopify', 'squarespace'], evidence: null, sources: [], nearest: 'Next.js and React' },
   { label: 'Vue and Angular', aliases: ['vue', 'vuejs', 'angular', 'svelte'], evidence: null, sources: [], nearest: 'React and Next.js' },
-  { label: 'Mobile apps', aliases: ['flutter', 'android', 'ios', 'kotlin', 'swift', 'app', 'apps'], evidence: null, sources: [], nearest: 'websites built mobile-first that work like an app on a phone', notListed: 'I don’t build mobile apps. Every website I make is built for phones first, loads fast on mobile data, and can be saved to a phone’s home screen like an app.' },
+  { label: 'Mobile apps', aliases: ['flutter', 'android', 'ios', 'kotlin', 'swift', 'app', 'apps'], evidence: null, sources: [], nearest: 'Python backends and web front ends in React' },
   { label: 'Kafka', aliases: ['kafka', 'rabbitmq'], evidence: null, sources: [], nearest: 'asynchronous FastAPI services and Redis' },
   { label: 'GraphQL', aliases: ['graphql'], evidence: null, sources: [], nearest: 'REST APIs with FastAPI' },
   { label: 'Node.js', aliases: ['nodejs', 'node', 'express'], evidence: null, sources: [], nearest: 'Python backends with FastAPI, and TypeScript on the web side' },

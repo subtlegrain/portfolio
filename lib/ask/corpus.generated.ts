@@ -5,12 +5,11 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "bio",
     "section": null,
-    "text": "I'm Sudip Khatri, a 23-year-old computer science graduate based in Lakeside, Pokhara, Nepal.",
+    "text": "I'm Sudip Khatri, a 23-year-old AI engineer and Python backend developer from Pokhara, Nepal.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
-    "url": "/#about",
-    "audience": "both",
+    "url": "/",
     "tags": [
       "sudip",
       "khatri",
@@ -20,20 +19,18 @@ export const contentPassages: SourcePassage[] = [
       "introduce",
       "background",
       "pokhara",
-      "lakeside",
       "nepal",
       "age"
     ]
   },
   {
-    "id": "bio#two-kinds-of-work",
-    "section": "Two kinds of work",
-    "text": "I do two things. For Pokhara businesses I design and build websites for hotels, guesthouses, cafés, bakeries and trek agencies, where every enquiry lands on WhatsApp. For hiring teams I'm an AI engineer and Python backend developer who builds LLM applications, retrieval systems and the services around them.",
+    "id": "bio#what-i-do",
+    "section": "What I do",
+    "text": "I build LLM applications, retrieval systems and the backend services around them. Most recently I worked on the Content Generation System at Fusemachines Nepal as an AI Engineering intern.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
-    "url": "/#about",
-    "audience": "both",
+    "url": "/",
     "tags": [
       "sudip",
       "khatri",
@@ -43,20 +40,18 @@ export const contentPassages: SourcePassage[] = [
       "introduce",
       "background",
       "pokhara",
-      "lakeside",
       "nepal",
       "age"
     ]
   },
   {
-    "id": "bio#working-with-me",
-    "section": "Working with me",
-    "text": "You deal with me directly, in person or online, in Nepali or English. I'm in Lakeside, so I can meet Pokhara business owners at their café, hotel or office.",
+    "id": "bio#where-i-work",
+    "section": "Where I work",
+    "text": "I'm based in Pokhara, Nepal, and open to junior roles, remote or in Nepal. I work in English and Nepali.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
-    "url": "/#about",
-    "audience": "both",
+    "url": "/",
     "tags": [
       "sudip",
       "khatri",
@@ -66,7 +61,6 @@ export const contentPassages: SourcePassage[] = [
       "introduce",
       "background",
       "pokhara",
-      "lakeside",
       "nepal",
       "age"
     ]
@@ -78,8 +72,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
-    "url": "/#about",
-    "audience": "both",
+    "url": "/",
     "tags": [
       "sudip",
       "khatri",
@@ -89,7 +82,6 @@ export const contentPassages: SourcePassage[] = [
       "introduce",
       "background",
       "pokhara",
-      "lakeside",
       "nepal",
       "age"
     ]
@@ -102,7 +94,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "education",
     "title": "Education",
     "url": "/ai#education",
-    "audience": "employers",
     "tags": [
       "education",
       "degree",
@@ -132,7 +123,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "education",
     "title": "Education",
     "url": "/ai#education",
-    "audience": "employers",
     "tags": [
       "education",
       "degree",
@@ -162,7 +152,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "experience",
     "title": "AI Engineering Intern, Fusemachines Nepal",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "fusemachines",
       "internship",
@@ -184,7 +173,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "experience",
     "title": "AI Engineering Intern, Fusemachines Nepal",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "fusemachines",
       "internship",
@@ -206,7 +194,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "experience",
     "title": "AI Engineering Intern, Fusemachines Nepal",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "fusemachines",
       "internship",
@@ -228,7 +215,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "experience",
     "title": "Core IT Intern, Sanima Bank",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "sanima",
       "bank",
@@ -250,7 +236,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "experience",
     "title": "Core IT Intern, Sanima Bank",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "sanima",
       "bank",
@@ -272,7 +257,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "experience",
     "title": "Core IT Intern, Sanima Bank",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "sanima",
       "bank",
@@ -289,104 +273,100 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "ask-engine",
     "section": null,
-    "text": "The Ask box on this site is a search and question-answering engine I wrote in TypeScript. It runs entirely in your browser: no server, no API and no language model. Your question never leaves your device.",
+    "text": "Ask is the chat on this site. I wrote its retrieval and answering engine from scratch in TypeScript, and it runs entirely in your browser: no server, no API and no language model. Your messages never leave your device.",
     "docId": "ask-engine",
     "type": "project",
-    "title": "The Ask box on this site",
+    "title": "Ask, the chat on this site",
     "url": "/ask",
-    "audience": "both",
     "tags": [
       "ask",
+      "chat",
       "search",
       "this site",
       "chatbot",
       "nlp",
       "bm25",
       "how does this work",
-      "how does search work",
       "engine",
       "assistant",
       "bot",
-      "ai",
-      "offline"
+      "offline",
+      "retrieval"
     ],
     "date": "2026"
   },
   {
     "id": "ask-engine#how-it-works",
     "section": "How it works",
-    "text": "The site's content is written as markdown files and compiled into the page's JavaScript when the site is built. When you ask something, the engine normalises the text, strips accents, stems words and expands synonyms, including romanised Nepali such as \"kati\" and \"paisa\". It corrects typos against its own vocabulary, ranks passages with BM25F plus a bonus when your words appear close together, and recognises what you're asking for, such as a price, a timeline or a skill.",
+    "text": "This site's content is written as markdown files and compiled into the page when the site is built. When you send a message, the engine normalises the text, stems words, expands synonyms and corrects typos against its own vocabulary. It ranks passages with BM25F across titles, tags and text, adds a bonus when your words appear close together, and works out what you're asking, such as a skill check, my experience or a project detail.",
     "docId": "ask-engine",
     "type": "project",
-    "title": "The Ask box on this site",
+    "title": "Ask, the chat on this site",
     "url": "/ask",
-    "audience": "both",
     "tags": [
       "ask",
+      "chat",
       "search",
       "this site",
       "chatbot",
       "nlp",
       "bm25",
       "how does this work",
-      "how does search work",
       "engine",
       "assistant",
       "bot",
-      "ai",
-      "offline"
+      "offline",
+      "retrieval"
     ],
     "date": "2026"
   },
   {
     "id": "ask-engine#how-it-answers",
     "section": "How it answers",
-    "text": "For prices, packages, timelines, contact details and skills it answers from the same data the pages use, so the answer can't drift from the site. For anything else it picks the best sentences from the best passages and links each one to its source. It remembers the topic, so \"and Signature?\" or \"how long does it take?\" follow on from your last question. Every answer can show exactly how it was found.",
+    "text": "For experience, skills, education and contact details it answers from structured data, so it can't drift from the site. For anything else it picks the best sentences from the best passages and cites them. It remembers the topic, so \"and Django?\" follows on from \"Do you know LangGraph?\". The answer is written out word by word like a chat, but it is retrieved, not generated, so it can't make things up: if the content doesn't cover something, it says so.",
     "docId": "ask-engine",
     "type": "project",
-    "title": "The Ask box on this site",
+    "title": "Ask, the chat on this site",
     "url": "/ask",
-    "audience": "both",
     "tags": [
       "ask",
+      "chat",
       "search",
       "this site",
       "chatbot",
       "nlp",
       "bm25",
       "how does this work",
-      "how does search work",
       "engine",
       "assistant",
       "bot",
-      "ai",
-      "offline"
+      "offline",
+      "retrieval"
     ],
     "date": "2026"
   },
   {
     "id": "ask-engine#why-build-it-this-way",
     "section": "Why build it this way",
-    "text": "It costs nothing to run, answers in about a millisecond, works on slow mobile data once the page has loaded, and can't make things up: if the content doesn't say it, the engine says so and offers to send your question to me on WhatsApp.",
+    "text": "It costs nothing to run, answers in under a millisecond, and every answer can show exactly how it was found.",
     "docId": "ask-engine",
     "type": "project",
-    "title": "The Ask box on this site",
+    "title": "Ask, the chat on this site",
     "url": "/ask",
-    "audience": "both",
     "tags": [
       "ask",
+      "chat",
       "search",
       "this site",
       "chatbot",
       "nlp",
       "bm25",
       "how does this work",
-      "how does search work",
       "engine",
       "assistant",
       "bot",
-      "ai",
-      "offline"
+      "offline",
+      "retrieval"
     ],
     "date": "2026"
   },
@@ -398,7 +378,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -426,7 +405,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -454,7 +432,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -482,7 +459,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -510,7 +486,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -538,7 +513,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -561,12 +535,11 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "cgs#document-ingestion",
     "section": "Document ingestion",
-    "text": "Uploaded documents go through Docling layout processing, heading-aware HybridChunking into token-bounded chunks of about 512 tokens with heading paths, then embedding into PostgreSQL with pgvector. This ingestion subsystem is implemented but not wired into the active LMS authoring workflow.",
+    "text": "Uploaded documents go through Docling layout processing, heading-aware HybridChunking into token-bounded chunks with a chunk size of about 512 tokens and heading paths, then embedding into PostgreSQL with pgvector. This ingestion subsystem is implemented but not wired into the active LMS authoring workflow.",
     "docId": "cgs",
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -594,7 +567,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Content Generation System (CGS)",
     "url": "/about",
-    "audience": "employers",
     "tags": [
       "cgs",
       "content generation",
@@ -622,7 +594,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "project",
     "title": "Cover-letter generator on the Gemini API",
     "url": "/ai#experience",
-    "audience": "employers",
     "tags": [
       "cover letter",
       "gemini",
@@ -637,118 +608,6 @@ export const contentPassages: SourcePassage[] = [
     "date": "2026, at Sanima Bank"
   },
   {
-    "id": "mount-sky",
-    "section": null,
-    "text": "Mount Sky Travel and Adventure is a travel agency in Lakeside, Pokhara. I designed their website: 4 pages and a shared footer. The design is complete and the site is launching soon.",
-    "docId": "mount-sky",
-    "type": "project",
-    "title": "Mount Sky Travel and Adventure website",
-    "url": "/work/mount-sky",
-    "audience": "clients",
-    "tags": [
-      "mount sky",
-      "work",
-      "portfolio",
-      "case study",
-      "travel agency",
-      "trek",
-      "tour",
-      "paragliding",
-      "muktinath",
-      "sightseeing",
-      "example",
-      "previous work",
-      "past work",
-      "client",
-      "clients"
-    ],
-    "date": "2026, design complete, launching soon"
-  },
-  {
-    "id": "mount-sky#the-problem",
-    "section": "The problem",
-    "text": "Travellers had to message the office about every tour, ticket and vehicle. There was nowhere to compare options, see an itinerary or book outside office hours.",
-    "docId": "mount-sky",
-    "type": "project",
-    "title": "Mount Sky Travel and Adventure website",
-    "url": "/work/mount-sky",
-    "audience": "clients",
-    "tags": [
-      "mount sky",
-      "work",
-      "portfolio",
-      "case study",
-      "travel agency",
-      "trek",
-      "tour",
-      "paragliding",
-      "muktinath",
-      "sightseeing",
-      "example",
-      "previous work",
-      "past work",
-      "client",
-      "clients"
-    ],
-    "date": "2026, design complete, launching soon"
-  },
-  {
-    "id": "mount-sky#the-approach",
-    "section": "The approach",
-    "text": "Every service has a clear page, every page ends in a WhatsApp or call button, and booking is open 24/7. The agency's registration with the Department of Tourism and NTB sits at the top to build trust.",
-    "docId": "mount-sky",
-    "type": "project",
-    "title": "Mount Sky Travel and Adventure website",
-    "url": "/work/mount-sky",
-    "audience": "clients",
-    "tags": [
-      "mount sky",
-      "work",
-      "portfolio",
-      "case study",
-      "travel agency",
-      "trek",
-      "tour",
-      "paragliding",
-      "muktinath",
-      "sightseeing",
-      "example",
-      "previous work",
-      "past work",
-      "client",
-      "clients"
-    ],
-    "date": "2026, design complete, launching soon"
-  },
-  {
-    "id": "mount-sky#the-pages",
-    "section": "The pages",
-    "text": "A home page with every service on one screen. Pokhara sightseeing with half-day and full-day options and each stop in order: Davis Fall, Gupteshwor Cave, Pumdikot and the Peace Pagoda. Tandem paragliding from Sarangkot, laid out step by step from the jeep ride to landing in Lakeside. A two-day Pokhara to Jomsom, Kagbeni and Muktinath tour with a route map of 9 stops. And an office, phones and map block shared by every page.",
-    "docId": "mount-sky",
-    "type": "project",
-    "title": "Mount Sky Travel and Adventure website",
-    "url": "/work/mount-sky",
-    "audience": "clients",
-    "tags": [
-      "mount sky",
-      "work",
-      "portfolio",
-      "case study",
-      "travel agency",
-      "trek",
-      "tour",
-      "paragliding",
-      "muktinath",
-      "sightseeing",
-      "example",
-      "previous work",
-      "past work",
-      "client",
-      "clients"
-    ],
-    "date": "2026, design complete, launching soon"
-  },
-  {
     "id": "skills#llm-applications-and-agents",
     "section": "LLM applications and agents",
     "text": "Multi-step AI workflows, graph orchestration with LangGraph, LLM API integration including Gemini and OpenAI-compatible APIs, structured generation and validation, and workflow state.",
@@ -756,7 +615,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "skills",
     "title": "Skills and tools",
     "url": "/ai#capabilities",
-    "audience": "employers",
     "tags": [
       "skills",
       "stack",
@@ -777,7 +635,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "skills",
     "title": "Skills and tools",
     "url": "/ai#capabilities",
-    "audience": "employers",
     "tags": [
       "skills",
       "stack",
@@ -798,7 +655,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "skills",
     "title": "Skills and tools",
     "url": "/ai#capabilities",
-    "audience": "employers",
     "tags": [
       "skills",
       "stack",
@@ -814,12 +670,11 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "skills#web",
     "section": "Web",
-    "text": "Websites for businesses built with Next.js, React and TypeScript, hosted on Vercel, with Google Sheets for prices owners edit themselves.",
+    "text": "This site is built with Next.js, React and TypeScript and hosted on Vercel.",
     "docId": "skills",
     "type": "skills",
     "title": "Skills and tools",
     "url": "/ai#capabilities",
-    "audience": "employers",
     "tags": [
       "skills",
       "stack",
@@ -840,7 +695,6 @@ export const contentPassages: SourcePassage[] = [
     "type": "skills",
     "title": "Skills and tools",
     "url": "/ai#capabilities",
-    "audience": "employers",
     "tags": [
       "skills",
       "stack",
@@ -851,228 +705,6 @@ export const contentPassages: SourcePassage[] = [
       "experience with",
       "languages",
       "frameworks"
-    ]
-  },
-  {
-    "id": "studio-faq#is-the-price-really-fixed",
-    "section": "Is the price really fixed?",
-    "text": "Yes. After the free demo you get a written price and timeline. It only changes if you ask for something new, and I tell you the cost before doing it.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#what-else-will-i-pay-for",
-    "section": "What else will I pay for?",
-    "text": "Only your domain name. A .com.np domain is free for registered Nepali businesses; a .com costs a yearly fee. Hosting on the setup I use is free.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#how-do-i-pay",
-    "section": "How do I pay?",
-    "text": "By bank transfer, eSewa or Khalti. You pay 50% to start, after you approve the demo and the written price, and 50% at launch, when the site is live on your domain and you're happy with it. You get a receipt for every payment.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#what-about-changes-after-launch",
-    "section": "What about changes after launch?",
-    "text": "Small fixes in the first month are free. After that, the care plan covers regular updates, or I quote each change before doing it.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#who-owns-the-website",
-    "section": "Who owns the website?",
-    "text": "You do. The domain, the website and the content are in your name, whether or not you keep the care plan.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#do-you-make-websites-in-nepali-or-other-languages",
-    "section": "Do you make websites in Nepali or other languages?",
-    "text": "Yes. Business sites come in English plus one more language, and Signature sites in up to 4 languages, such as Nepali, Chinese or Korean for the guests you get.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#will-my-business-show-up-on-google-maps-and-google-search",
-    "section": "Will my business show up on Google Maps and Google search?",
-    "text": "Yes. Every package sets up your Google Business Profile, so your hours, menu or rooms, photos and WhatsApp button show on Google Maps. Business adds basic Google search setup, and Signature adds a news page that helps you show up on Google.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#will-my-website-work-on-phones",
-    "section": "Will my website work on phones?",
-    "text": "Yes. Every site is built for mobile first and loads fast on mobile data, because that's how most guests find you.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "studio-faq#do-you-work-outside-pokhara",
-    "section": "Do you work outside Pokhara?",
-    "text": "I'm based in Lakeside and focus on Pokhara businesses, so I can meet you in person. If you're somewhere else, message me on WhatsApp and we can talk it through.",
-    "docId": "studio-faq",
-    "type": "faq",
-    "title": "Questions about working with me",
-    "url": "/pricing",
-    "audience": "clients",
-    "tags": [
-      "faq",
-      "question"
-    ]
-  },
-  {
-    "id": "process#free-demo",
-    "section": "Free demo",
-    "text": "Days 1 to 3. Send me your business name and I make a demo with your name, menu or rooms. If you don't like it, you owe nothing.",
-    "docId": "process",
-    "type": "studio",
-    "title": "How a website project works",
-    "url": "/#how",
-    "audience": "clients",
-    "tags": [
-      "process",
-      "how it works",
-      "steps",
-      "timeline",
-      "how long",
-      "start",
-      "begin",
-      "demo",
-      "launch",
-      "days",
-      "weeks",
-      "next"
-    ]
-  },
-  {
-    "id": "process#make-it-yours",
-    "section": "Make it yours",
-    "text": "Days 3 to 5. Tell me what to change. You get a fixed price and timeline in writing before any work starts.",
-    "docId": "process",
-    "type": "studio",
-    "title": "How a website project works",
-    "url": "/#how",
-    "audience": "clients",
-    "tags": [
-      "process",
-      "how it works",
-      "steps",
-      "timeline",
-      "how long",
-      "start",
-      "begin",
-      "demo",
-      "launch",
-      "days",
-      "weeks",
-      "next"
-    ]
-  },
-  {
-    "id": "process#launch",
-    "section": "Launch",
-    "text": "Days 5 to 10. Domain, Google Maps, WhatsApp and printed QR codes, all set up. Most sites are live in about 10 days.",
-    "docId": "process",
-    "type": "studio",
-    "title": "How a website project works",
-    "url": "/#how",
-    "audience": "clients",
-    "tags": [
-      "process",
-      "how it works",
-      "steps",
-      "timeline",
-      "how long",
-      "start",
-      "begin",
-      "demo",
-      "launch",
-      "days",
-      "weeks",
-      "next"
-    ]
-  },
-  {
-    "id": "process#keep-it-fresh",
-    "section": "Keep it fresh",
-    "text": "Every month. Edit prices in Google Sheets yourself, or let me do it on the care plan.",
-    "docId": "process",
-    "type": "studio",
-    "title": "How a website project works",
-    "url": "/#how",
-    "audience": "clients",
-    "tags": [
-      "process",
-      "how it works",
-      "steps",
-      "timeline",
-      "how long",
-      "start",
-      "begin",
-      "demo",
-      "launch",
-      "days",
-      "weeks",
-      "next"
     ]
   }
 ]

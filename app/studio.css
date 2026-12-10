@@ -663,3 +663,15 @@ body:has(.sk) { margin: 0; background: #7a63a8; }
 @media (prefers-reduced-motion: reduce) {
   .sk *, .sk *::before, .sk *::after { animation: none !important; transition: none !important; }
 }
+
+/* Projects on the AI profile */
+.proj-main { border: 2px solid var(--ink); border-radius: 22px; padding: clamp(22px, 3vw, 34px); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+.proj-main h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.proj-main > p { color: var(--soft); max-width: 60ch; margin-bottom: 22px; }
+.proj-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.proj-cards article { border: 1.5px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start; background: #fff; }
+.proj-cards h3 { font-size: 1.2rem; }
+.proj-cards .btn { justify-self: start; margin-top: 6px; }
+.proj-meta { font-size: .85rem; color: var(--soft); }
+.proj-stack { font-size: .88rem; font-weight: 500; color: var(--frame); }
+@media (max-width: 760px) { .proj-cards { grid-template-columns: 1fr; } }

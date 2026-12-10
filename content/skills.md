@@ -3,7 +3,6 @@ id: skills
 type: skills
 title: Skills and tools
 url: /ai#capabilities
-audience: employers
 tags: [skills, stack, tools, technologies, tech, know, experience with, languages, frameworks]
 ---
 ## LLM applications and agents
@@ -16,7 +15,7 @@ Document ingestion and chunking, embeddings and pgvector, dense, sparse and hybr
 Python, FastAPI and REST APIs, PostgreSQL, SQLAlchemy and Pydantic. On CGS I also worked in a codebase that uses Alembic migrations, Docker, Redis and GitHub Actions.
 
 ## Web
-Websites for businesses built with Next.js, React and TypeScript, hosted on Vercel, with Google Sheets for prices owners edit themselves.
+This site is built with Next.js, React and TypeScript and hosted on Vercel.
 
 ## Roles I'm looking for
 AI and automation engineering, Python backend development, LLM applications, agents and RAG, and workflow automation and API integrations. I'm open to junior roles, remote or in Nepal.

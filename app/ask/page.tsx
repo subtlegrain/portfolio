@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { AskPageClient } from '@/components/ask/ask-page'
-import { PageShell } from '@/components/studio/page-shell'
+import { StudioFooter } from '@/components/studio/studio-footer'
+import { StudioNav } from '@/components/studio/studio-nav'
 import { getSiteUrl } from '@/lib/site'
 
-const title = 'Ask a question'
-const description = 'Ask about website prices, timelines and what’s included, or about my AI engineering experience. Answers come from this site, in your browser.'
+const title = 'Ask about my work'
+const description = 'Chat about my AI engineering experience, projects and skills. Answers come from this site and run in your browser.'
 
 export const metadata: Metadata = {
   title,
@@ -16,12 +17,19 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageShell active="/ask" crumbs={[{ href: '/', label: 'Home' }, { label: 'Ask a question' }]}>
-      <section className="ask-page-hero">
-        <h1>Ask me anything about my work</h1>
-        <p>Prices, timelines, what a site for your business includes, or my AI engineering experience. Type in English, romanised Nepali or नेपाली. Answers come from this site, and nothing you type leaves your browser.</p>
-      </section>
-      <AskPageClient />
-    </PageShell>
+    <div className="sk">
+      <a className="skip" href="#main">Skip to content</a>
+      <div className="sheet">
+        <StudioNav />
+        <main id="main">
+          <section className="ask-page-hero">
+            <h1>Ask about my work</h1>
+            <p>Chat about my experience, projects and skills. It answers only from what’s on this site, and nothing you type leaves your browser.</p>
+          </section>
+          <AskPageClient />
+        </main>
+        <StudioFooter />
+      </div>
+    </div>
   )
 }

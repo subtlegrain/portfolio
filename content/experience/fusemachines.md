@@ -3,7 +3,6 @@ id: fusemachines
 type: experience
 title: AI Engineering Intern, Fusemachines Nepal
 url: /ai#experience
-audience: employers
 date: Aug 2026 to Nov 2026
 tags: [fusemachines, internship, intern, ai engineering, latest job, recent job, current, last job, cgs]
 ---

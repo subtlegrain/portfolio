@@ -16,8 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const contentDir = join(root, 'content')
 const outFile = join(root, 'lib', 'ask', 'corpus.generated.ts')
 
-const TYPES = new Set(['bio', 'experience', 'project', 'education', 'skills', 'studio', 'faq'])
-const AUDIENCES = new Set(['clients', 'employers', 'both'])
+const TYPES = new Set(['bio', 'experience', 'project', 'education', 'skills', 'faq'])
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -74,15 +73,14 @@ const seenIds = new Set()
 for (const file of walk(contentDir).sort()) {
   const rel = relative(root, file)
   const { data, body } = parseFrontmatter(readFileSync(file, 'utf8'), rel)
-  for (const k of ['id', 'type', 'title', 'url', 'audience']) {
+  for (const k of ['id', 'type', 'title', 'url']) {
     if (!data[k] || typeof data[k] !== 'string') throw new Error(`${rel}: frontmatter needs "${k}"`)
   }
   if (!TYPES.has(data.type)) throw new Error(`${rel}: type must be one of ${[...TYPES].join(', ')}`)
-  if (!AUDIENCES.has(data.audience)) throw new Error(`${rel}: audience must be clients, employers or both`)
   if (seenIds.has(data.id)) throw new Error(`${rel}: id "${data.id}" is used twice`)
   seenIds.add(data.id)
   const tags = Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : []
-  const base = { docId: data.id, type: data.type, title: data.title, url: data.url, audience: data.audience, tags, ...(data.date ? { date: data.date } : {}) }
+  const base = { docId: data.id, type: data.type, title: data.title, url: data.url, tags, ...(data.date ? { date: data.date } : {}) }
 
   const level = data.type === 'faq' ? '###' : '##'
   const parts = body.split(new RegExp(`^${level}\\s+`, 'm'))

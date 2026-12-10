@@ -1,35 +1,35 @@
-# Ask: in-browser search and question answering
+# Ask: a chat about my work that runs in the browser
 
-The Ask box (⌘K / Ctrl+K on every page, and `/ask`) answers questions about the
-site without a server, an API or a language model. Everything runs in the
-visitor's browser from data bundled into the site.
+The Ask chat (⌘K / Ctrl+K on every page, and `/ask`) answers questions about my
+work without a server, an API or a language model. Everything runs in the
+visitor's browser from data bundled into the site. Replies are written out word
+by word like a chat, but they are retrieved, not generated, so they can't invent facts.
 
 ## Pipeline
 
 1. **Content**: `content/**/*.md` (bio, experience, projects, FAQ) is compiled
    by `scripts/build-ask-index.mjs` into `corpus.generated.ts`, one passage per
-   `##` section. Prices, packages and business-page FAQs are generated from
-   `lib/studio.ts` and `lib/industries.ts` in `corpus.ts`, so answers always match the pages.
+   `##` section. Contact details come from `lib/profile.ts`.
 2. **Text** (`text.ts`): normalisation (accents, Devanagari digits, "next.js",
    "e-sewa"), tokenising, a light stemmer, stop words in English and romanised
    Nepali, Damerau-Levenshtein distance, and money parsing ("25k", "20 hajar", "1 lakh").
-3. **Lexicon** (`lexicon.ts`): concept groups, so "cost", "kati" and "मूल्य" all
-   reach prices; business types, packages, companies; and every technology with
-   evidence of where I used it, or an honest "not listed".
+3. **Lexicon** (`lexicon.ts`): concept groups, so "internship", "worked" and
+   "company" all reach experience; companies; and every technology with evidence
+   of where I used it, or an honest "not listed".
 4. **Index** (`search.ts`): an inverted index with BM25F over title, tags and
    text, a proximity bonus from the smallest window covering the query's words,
    query-coverage weighting, typo correction against the index's own vocabulary,
    and prefix completion for search-as-you-type.
 5. **Intents** (`intents.ts`): weighted patterns plus concept evidence pick what
-   is being asked (price, timeline, skill check…), entities say what it's about,
-   and follow-ups ("and Signature?") carry the topic over.
+   is being asked (skill check, experience, a project detail…), entities say what
+   it's about, and follow-ups ("and Django?") carry the topic over.
 6. **Answers** (`engine.ts`): direct answers built from data for common intents,
    otherwise the best sentences from the top passages (with redundancy removed)
    and their sources. Below a confidence threshold it says it doesn't know and
-   offers to send the question to me. Every answer carries a trace of how it was found.
+   offers to email the question to me. Every answer carries a trace of how it was found.
 
 ## Quality
 
-`pnpm ask:eval` runs 88 realistic questions (typos, romanised Nepali,
-follow-ups, skills I must not claim) and fails if intent accuracy, source
+`pnpm ask:eval` runs 49 realistic questions (typos, follow-ups, CGS details,
+skills I must not claim, off-topic questions) and fails if intent accuracy, source
 accuracy or answer facts drop below the bar, or if it makes any false claim.

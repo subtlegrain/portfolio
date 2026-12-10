@@ -1,4 +1,4 @@
-import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/studio'
+import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/profile'
 import { AskBar } from '@/components/ask/ask'
 import { Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
@@ -17,20 +17,10 @@ export function AiProfile() {
     <div className="sk">
       <a className="skip" href="#main">Skip to content</a>
       <div className="sheet">
-        <StudioNav
-          items={[
-            { href: '#experience', label: 'Experience' },
-            { href: '#projects', label: 'Project' },
-            { href: '#capabilities', label: 'Skills' },
-            { href: '#education', label: 'Education' },
-            { href: '/', label: 'Websites' },
-          ]}
-          cta={{ href: '#contact', label: 'Contact me' }}
-          split={3}
-        />
+        <StudioNav />
         <main id="main">
           <section className="hero hero-ai" id="home">
-            <div className="hero-tags"><span>For hiring teams</span><span>Open to junior roles</span></div>
+            <div className="hero-tags"><span>Open to junior roles</span><span>Remote or in Nepal</span></div>
             <Sparkle size={26} className="tw deco" style={{ left: '6%', top: 60 }} />
             <Sparkle size={30} className="tw deco" style={{ right: '20%', top: 200, animationDelay: '-1.2s' }} />
             <h1>
@@ -51,7 +41,7 @@ export function AiProfile() {
                 <a className="btn btn-pop" href="/about">Read the CGS case study</a>
               </div>
             </div>
-            <AskBar audience="employers" label="Ask about my experience, projects or skills" chips={['What did you do at Fusemachines?', 'Do you know LangGraph?', 'How does this search work?']} />
+            <AskBar label="Ask me anything about my work" chips={['What did you do at Fusemachines?', 'Do you know LangGraph?', 'How does this chat work?']} />
           </section>
 
           <section className="block" id="experience" aria-labelledby="exp-title">
@@ -71,21 +61,36 @@ export function AiProfile() {
           </section>
 
           <section className="block" id="projects" aria-labelledby="proj-title">
-            <div className="block-head">
-              <h2 id="proj-title">Content Generation System</h2>
-              <p>An asynchronous backend that turns an instructor’s requirements and reference material into course content.</p>
+            <div className="block-head"><h2 id="proj-title">Projects</h2></div>
+            <article className="proj-main" aria-labelledby="cgs-title">
+              <h3 id="cgs-title">Content Generation System</h3>
+              <p>An asynchronous backend at Fusemachines Nepal that turns an instructor’s requirements and reference material into course content.</p>
+              <ol className="pipeline" aria-label="How CGS generates content">
+                {pipeline.map((p, i) => (<li key={p}><span>{i + 1}</span>{p}</li>))}
+              </ol>
+              <dl className="facts">
+                <div><dt>My role</dt><dd>Contributor to backend and AI workflow engineering. I did not build or own the whole system.</dd></div>
+                <div><dt>Stack</dt><dd>Python, FastAPI, LangGraph, LLM APIs, Pydantic, PostgreSQL, pgvector</dd></div>
+                <div><dt>Code</dt><dd>Company-owned and private. The case study explains the architecture.</dd></div>
+              </dl>
+              <a className="btn btn-outline" href="/about">Read the technical case study</a>
+            </article>
+            <div className="proj-cards">
+              <article>
+                <p className="proj-meta">Sanima Bank, 2026</p>
+                <h3>Cover-letter generator</h3>
+                <p>Takes a PDF CV and a job description and drafts a cover letter tailored to that job, using the Gemini API.</p>
+                <p className="proj-stack">Python, Gemini API, PDF parsing</p>
+              </article>
+              <article>
+                <p className="proj-meta">This site, 2026</p>
+                <h3>Ask, a chat that runs in your browser</h3>
+                <p>A retrieval and answering engine I wrote from scratch: BM25F ranking, stemming, typo correction, intent detection and grounded, cited answers. No server and no API.</p>
+                <p className="proj-stack">TypeScript, information retrieval, NLP</p>
+                <a className="btn btn-outline" href="/ask">Try it</a>
+              </article>
             </div>
-            <ol className="pipeline" aria-label="How CGS generates content">
-              {pipeline.map((p, i) => (<li key={p}><span>{i + 1}</span>{p}</li>))}
-            </ol>
-            <dl className="facts">
-              <div><dt>My role</dt><dd>Contributor to backend and AI workflow engineering. I did not build or own the whole system.</dd></div>
-              <div><dt>Stack</dt><dd>Python, FastAPI, LangGraph, LLM APIs, Pydantic, PostgreSQL, pgvector</dd></div>
-              <div><dt>Code</dt><dd>Company-owned and private. The case study explains the architecture.</dd></div>
-            </dl>
-            <a className="btn btn-outline" href="/about">Read the technical case study</a>
           </section>
-
           <section className="block" id="capabilities" aria-labelledby="cap-title">
             <div className="block-head"><h2 id="cap-title">What I work with</h2></div>
             <div className="caps">

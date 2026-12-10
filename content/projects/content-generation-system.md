@@ -3,7 +3,6 @@ id: cgs
 type: project
 title: Content Generation System (CGS)
 url: /about
-audience: employers
 date: 2026, at Fusemachines Nepal
 tags: [cgs, content generation, course, lms, rag, retrieval, langgraph, agent, agents, pipeline, case study, architecture, pgvector, embeddings, hybrid search]
 ---
@@ -25,7 +24,7 @@ Preflight, optional web research, blueprint, writing, quiz audit, critic, revisi
 Retrieval runs two paths and fuses them. Dense retrieval embeds the query and searches pgvector with cosine distance over an HNSW index. Sparse retrieval uses PostgreSQL full-text search with a GIN index and ts_rank_cd ranking, not BM25. Reciprocal Rank Fusion with k = 60 combines the two lists, with optional cross-encoder reranking.
 
 ## Document ingestion
-Uploaded documents go through Docling layout processing, heading-aware HybridChunking into token-bounded chunks of about 512 tokens with heading paths, then embedding into PostgreSQL with pgvector. This ingestion subsystem is implemented but not wired into the active LMS authoring workflow.
+Uploaded documents go through Docling layout processing, heading-aware HybridChunking into token-bounded chunks with a chunk size of about 512 tokens and heading paths, then embedding into PostgreSQL with pgvector. This ingestion subsystem is implemented but not wired into the active LMS authoring workflow.
 
 ## My role
 I contributed to backend and AI workflow engineering. I did not build or own the whole system, and the code is private to the company. The case study at /about covers the architecture in detail, including what is implemented, partial or proposed.
