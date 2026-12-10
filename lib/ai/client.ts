@@ -2,6 +2,7 @@
  * Full AI mode, in the browser. Uses Chrome's built-in Gemini Nano when it's
  * already on the device (no download from this site), otherwise Qwen3 0.6B on
  * WebGPU (about 570 MB the first time, then cached by the browser).
+ * The model only rephrases the engine's replies in my voice (see persona.ts).
  * Phones and browsers without WebGPU keep the instant retrieval replies.
  */
 import { SYSTEM_PROMPT, type ChatMessage } from './persona.ts'
