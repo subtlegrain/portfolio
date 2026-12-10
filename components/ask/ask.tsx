@@ -224,8 +224,8 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
 
   const updateBot = (id: number, fn: (x: Bot) => Bot) => setMsgs((m) => m.map((x) => (x.id === id && x.role === 'assistant' ? fn(x) : x)))
 
-  /** Asks the language model to rephrase the engine's reply in my voice. */
-  const writeWithAi = (id: number, q: string, answer: Answer) => {
+  /** Asks the language model to reply in my voice, from the facts the engine found. */
+  const writeWithAi = (id: number, q: string, answer: Answer, history: { q: string; a: string }[]) => {
     const m = aiRef.current!
     const ctrl = new AbortController()
     abort.current = ctrl
@@ -242,7 +242,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
       updateBot(id, (x) => ({ ...x, bubbles, b: bubbles.length - 1, shown: Infinity, phase: 'done', stopped: false }))
       abort.current = null
     }
-    m.generate(m.persona.buildMessages(q, answer), (t) => { if (!ctrl.signal.aborted) show(m.persona.clean(t), 'writing') }, ctrl.signal)
+    m.generate(m.persona.buildMessages(q, answer, history), (t) => { if (!ctrl.signal.aborted) show(m.persona.clean(t), 'writing') }, ctrl.signal)
       .then(finish)
       .catch(() => finish(''))
   }
@@ -275,7 +275,13 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
           : { id: botId, role: 'assistant', answer, bubbles, b: 0, shown: 0, phase: 'typing' },
     ])
     if (useAi) {
-      writeWithAi(botId, q, answer)
+      const history: { q: string; a: string }[] = []
+      let lastQ = ''
+      for (const x of msgs) {
+        if (x.role === 'user') lastQ = x.text
+        else if (x.role === 'assistant' && x.phase === 'done' && lastQ) history.push({ q: lastQ, a: x.bubbles.join('\n\n') })
+      }
+      writeWithAi(botId, q, answer, history)
     }
     if (reduce && !useAi) setAnnounce(answer.text)
     setInput('')
