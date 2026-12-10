@@ -6,28 +6,21 @@
  * to ask their own. Clicking it grows the full chat out of the window.
  */
 import { useEffect, useRef, useState } from 'react'
-import { Sparkle } from '@/components/studio/sparkle'
-import { loadAsk, openAsk } from './ask'
+import { Avatar, loadAsk, openAsk } from './ask'
 
 const DEMO = [
+  'Do you want to work with us?',
   'What did you do at Fusemachines?',
-  'Do you know LangGraph?',
   'Do you know Django?',
-  'How does the CGS retrieval work?',
+  'Do you know LangGraph?',
 ]
 
-type Step = { q: string; typed: number; phase: 'typing' | 'thinking' | 'writing' | 'shown'; words: string[]; shown: number }
+type Step = { q: string; typed: number; phase: 'typing' | 'thinking' | 'writing' | 'shown'; bubbles: string[][]; b: number; shown: number }
 
-/** The first sentences of a reply, plain text, about two lines' worth for the card. */
-function preview(text: string): string {
-  const plain = text.replace(/\*\*/g, '').replace(/^- /gm, '').split(/\n{2,}/).join(' ')
-  const sentences = plain.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [plain]
-  let out = ''
-  for (const s of sentences) {
-    if (out && (out + s).length > 230) break
-    out += s
-  }
-  return out.trim()
+/** The first two bubbles of a reply, as plain text, short enough for the card. */
+function preview(text: string): string[] {
+  return text.replace(/\*\*/g, '').split(/\n{2,}/).filter((b) => !b.startsWith('- ')).slice(0, 2)
+    .map((b) => (b.length > 170 ? `${b.slice(0, b.lastIndexOf(' ', 165))}…` : b))
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -58,27 +51,30 @@ export function HeroChat() {
       const engine = await loadAsk()
       if (cancelled) return
       const q = DEMO[index % DEMO.length]
-      const words = preview(engine.ask(q, {}).answer.text).match(/\S+\s*/g) ?? []
-      if (reduced) { setStep({ q, typed: q.length, phase: 'shown', words, shown: words.length }); return }
+      const bubbles = preview(engine.ask(q, {}).answer.text).map((b) => b.match(/\S+\s*/g) ?? [])
+      const last = bubbles.length - 1
+      if (reduced) { setStep({ q, typed: q.length, phase: 'shown', bubbles, b: last, shown: bubbles[last].length }); return }
       for (let i = 1; i <= q.length; i++) {
         if (cancelled) return
-        setStep({ q, typed: i, phase: 'typing', words, shown: 0 })
+        setStep({ q, typed: i, phase: 'typing', bubbles, b: 0, shown: 0 })
         await wait(32 + Math.random() * 40)
       }
       await wait(250)
-      if (cancelled) return
-      setStep({ q, typed: q.length, phase: 'thinking', words, shown: 0 })
-      await wait(750)
-      for (let i = 1; i <= words.length; i++) {
+      for (let b = 0; b <= last; b++) {
         if (cancelled) return
-        setStep({ q, typed: q.length, phase: 'writing', words, shown: i })
-        await wait(35 + Math.random() * 45)
+        setStep({ q, typed: q.length, phase: 'thinking', bubbles, b, shown: 0 })
+        await wait(b === 0 ? 800 : 450)
+        for (let i = 1; i <= bubbles[b].length; i++) {
+          if (cancelled) return
+          setStep({ q, typed: q.length, phase: 'writing', bubbles, b, shown: i })
+          await wait(28 + Math.random() * 34)
+        }
       }
       if (cancelled) return
-      setStep({ q, typed: q.length, phase: 'shown', words, shown: words.length })
-      await wait(3200)
+      setStep({ q, typed: q.length, phase: 'shown', bubbles, b: last, shown: bubbles[last].length })
+      await wait(3400)
       if (cancelled) return
-      setPast({ q, a: words.join('') })
+      setPast({ q, a: bubbles[0].join('') })
       setIndex((n) => n + 1)
     }
     void run()
@@ -98,38 +94,43 @@ export function HeroChat() {
       onBlurCapture={() => setPaused(false)}
     >
       <div className="hero-chat-head">
-        <span className="chat-avatar" aria-hidden="true"><Sparkle size={14} color="#fff" /></span>
+        <span className="chat-head-avatar"><Avatar size={40} /><i className="live-dot" aria-hidden="true" /></span>
         <div>
-          <strong>Ask about my work</strong>
-          <span><i className="live-dot" aria-hidden="true" />Live, running in your browser</span>
+          <strong>Sudip</strong>
+          <span>AI version of me, replies instantly</span>
         </div>
       </div>
 
       <div className="hero-chat-body" aria-hidden="true">
         {past ? (
           <div className="hc-past" key={past.q}>
-            <p className="hc-user">{past.q}</p>
-            <p className="hc-bot">{past.a}</p>
+            <div className="msg msg--user"><div className="bubble">{past.q}</div></div>
+            <div className="msg msg--bot"><Avatar /><div className="msg-body"><div className="bubble">{past.a}</div></div></div>
           </div>
         ) : null}
-        {step ? (
+        {step && step.phase !== 'typing' ? (
           <>
-            {!asking ? <p className="hc-user">{step.q}</p> : null}
-            {step.phase === 'thinking' ? <p className="hc-thinking">Thinking<span className="dots"><i /><i /><i /></span></p> : null}
-            {step.phase === 'writing' || step.phase === 'shown' ? (
-              <p className="hc-bot">{step.words.slice(0, step.shown).join('')}{step.phase === 'writing' ? <span className="caret" /> : null}</p>
-            ) : null}
+            <div className="msg msg--user hc-in"><div className="bubble">{step.q}</div></div>
+            <div className="msg msg--bot">
+              <Avatar />
+              <div className="msg-body">
+                {step.bubbles.slice(0, step.phase === 'thinking' ? step.b : step.b + 1).map((w, i) => (
+                  <div className="bubble hc-in" key={i}>
+                    {i === step.b && step.phase === 'writing' ? <>{w.slice(0, step.shown).join('')}<span className="caret" /></> : w.join('')}
+                  </div>
+                ))}
+                {step.phase === 'thinking' ? <div className="bubble bubble--typing"><span className="dots"><i /><i /><i /></span></div> : null}
+              </div>
+            </div>
           </>
-        ) : (
-          <p className="hc-thinking">Starting up<span className="dots"><i /><i /><i /></span></p>
-        )}
+        ) : null}
       </div>
 
-      <p className="sr-only">A chat that answers questions about Sudip’s experience, projects and skills from this site. Use the button below to open it.</p>
+      <p className="sr-only">Chat with an AI version of Sudip about his experience, projects and skills. Use the button below to start.</p>
 
       <button type="button" className="hero-chat-input" onClick={() => open()} onPointerEnter={() => void loadAsk()}>
         <span className={asking ? 'hc-typing' : 'hc-placeholder'}>
-          {asking ? <>{step!.q.slice(0, step!.typed)}<span className="caret" /></> : 'Ask your own question'}
+          {asking ? <>{step!.q.slice(0, step!.typed)}<span className="caret" /></> : 'Message Sudip'}
         </span>
         <span className="hero-chat-send" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>

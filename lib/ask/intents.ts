@@ -11,6 +11,9 @@ type Rule = { intent: Intent; re: RegExp; w: number }
 
 const RULES: Rule[] = [
   { intent: 'greeting', re: /^(hi+|hello+|hey+|namaste|namaskar|hola|yo|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/, w: 3 },
+  { intent: 'howareyou', re: /\bhow (are|r) (you|u)\b|\bhow('?s| is) it going\b|\bwhat'?s up\b|\bhow do you do\b|\bkasto (cha|chha)\b/, w: 3.4 },
+  { intent: 'interest', re: /\b(want|like|love|interested|keen|open) to (work|join|collaborate) (with|for) (us|our|me|my)\b|\bwork (with|for) us\b|\bjoin (us|our team|my team)\b|\b(are|r) (you|u) interested\b|\bcan we (talk|chat|schedule|set up|have)\b|\b(schedule|set up|book) (a |an )?(call|interview|meeting|chat)\b|\binterview\b|\bwe(?:'re| are) hiring\b|\bwe have (a|an) (role|opening|position|job)\b|\bwould you (consider|be interested)\b|\b(job )?offer\b/, w: 4.4 },
+  { intent: 'salary', re: /\b(salary|salaries|compensation|ctc|pay expectations?|expected pay|expected salary|how much do you (charge|expect|want)|stipend|package expectation)\b/, w: 4.6 },
   { intent: 'thanks', re: /\b(thanks|thank you|thank u|thx|ty|dhanyabad|dhanyavad|धन्यवाद|great|awesome|perfect|nice|cool)\b/, w: 2.6 },
   { intent: 'bye', re: /\b(bye|goodbye|see you|see ya|later|cya)\b/, w: 2.6 },
 
@@ -63,7 +66,7 @@ export function detectIntent(query: string, ctx: AskContext): IntentResult {
   for (const r of RULES) if (r.re.test(t)) add(r.intent, r.w)
 
   // Small talk only wins when the message is mostly small talk.
-  for (const i of ['greeting', 'thanks', 'bye'] as Intent[]) if (scores.has(i) && content.length > 3) scores.set(i, (scores.get(i) ?? 0) - 2.5)
+  for (const i of ['greeting', 'howareyou', 'thanks', 'bye'] as Intent[]) if (scores.has(i) && content.length > 3) scores.set(i, (scores.get(i) ?? 0) - 2.5)
 
   // Concept evidence: a word that means "skills" or "education" nudges that intent.
   const concepts = new Set(content.flatMap((tok) => conceptOf.get(tok.surface) ?? conceptOf.get(tok.stem) ?? []))

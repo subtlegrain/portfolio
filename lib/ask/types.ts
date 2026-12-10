@@ -33,7 +33,7 @@ export type Hit = {
 }
 
 export type Intent =
-  | 'greeting' | 'thanks' | 'bye' | 'contact' | 'location' | 'languages'
+  | 'greeting' | 'howareyou' | 'thanks' | 'bye' | 'interest' | 'salary' | 'contact' | 'location' | 'languages'
   | 'about' | 'pitch' | 'hire' | 'experience' | 'education' | 'skill_check' | 'skills' | 'projects' | 'cv'
   | 'engine' | 'search'
 

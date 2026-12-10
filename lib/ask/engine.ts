@@ -37,20 +37,22 @@ const BOOST: Partial<Record<Intent, (p: SourcePassage) => number>> = {
 }
 
 const FOLLOWUPS: Partial<Record<Intent, string[]>> = {
-  greeting: ['What did you do at Fusemachines?', 'What are your skills?', 'How does this chat work?'],
+  greeting: ['What did you do at Fusemachines?', 'Do you want to work with us?', 'What are your skills?'],
+  interest: ['Why should we hire you?', 'What did you do at Fusemachines?', 'Can I see your CV?'],
+  salary: ['Are you open to remote roles?', 'Can I see your CV?', 'Why should we hire you?'],
   contact: ['Are you open to remote roles?', 'Can I see your CV?', 'What did you do at Fusemachines?'],
   location: ['Are you open to remote roles?', 'How can I contact you?', 'What are your skills?'],
   languages: ['Where are you based?', 'How can I contact you?', 'What are your skills?'],
   about: ['What did you do at Fusemachines?', 'What are your skills?', 'Why should we hire you?'],
-  pitch: ['What did you do at Fusemachines?', 'How does this chat work?', 'Can I see your CV?'],
+  pitch: ['What did you do at Fusemachines?', 'Why should we hire you?', 'Can I see your CV?'],
   hire: ['What did you do at Fusemachines?', 'What are your skills?', 'Can I see your CV?'],
   experience: ['How does the CGS retrieval work?', 'What are your skills?', 'Where did you study?'],
   education: ['What did you do at Fusemachines?', 'What are your skills?', 'Are you open to remote roles?'],
   skill_check: ['What are your skills?', 'What did you do at Fusemachines?', 'Can I see your CV?'],
   skills: ['Do you know LangGraph?', 'How does the CGS retrieval work?', 'Are you open to remote roles?'],
-  projects: ['How does the CGS retrieval work?', 'How does this chat work?', 'What are your skills?'],
+  projects: ['How does the CGS retrieval work?', 'Why should we hire you?', 'What are your skills?'],
   cv: ['What did you do at Fusemachines?', 'Are you open to remote roles?', 'How can I contact you?'],
-  engine: ['Do you know NLP?', 'What are your skills?', 'What did you do at Fusemachines?'],
+  engine: ['What did you do at Fusemachines?', 'What are your skills?', 'Why should we hire you?'],
 }
 
 type Draft = { kind: Answer['kind']; text: string; actions: Action[]; sources: Answer['sources']; confidence: number; followups?: string[] }
@@ -81,111 +83,115 @@ export function createEngine() {
   }
 
   function experience(e: Entities): Draft {
-    if (e.company) {
-      const id = e.company === 'fusemachines' ? 'fusemachines' : 'sanima'
-      const ps = doc(id)
-      const d = ps[0]
+    if (e.company === 'fusemachines') {
       return {
         kind: 'direct',
-        text: ps.map((p) => p.text).join('\n\n'),
-        actions: [e.company === 'fusemachines' ? link('Read the CGS case study', '/about') : link('See my experience', '/#experience')],
-        sources: src(d), confidence: 0.94,
+        text: [
+          'At Fusemachines Nepal I was an AI Engineering intern, from August to November 2026.',
+          'I worked on the backend of their Content Generation System, which turns an instructor’s brief and PDFs into course content. My work was Python and FastAPI services, LangGraph workflows, LLM integration, structured generation and validation, and document ingestion and retrieval.',
+          'To be clear about my part: I contributed to the backend and AI workflows. I didn’t build or own the whole system, and the code is private, so I wrote up the architecture as a case study instead.',
+        ].join('\n\n'),
+        actions: [link('Read the CGS case study', '/about')],
+        sources: src(first('fusemachines')), confidence: 0.94,
+        followups: ['How does the CGS retrieval work?', 'Do you know LangGraph?', 'What did you do at Sanima Bank?'],
       }
     }
-    const f = first('fusemachines')
-    const s = first('sanima')
+    if (e.company === 'sanima') {
+      return {
+        kind: 'direct',
+        text: [
+          'At Sanima Bank I was a Core IT intern, from June to August 2026.',
+          'The main thing I built there was a cover-letter generator on the Gemini API. You give it a PDF CV and a job description, and it drafts a letter tailored to that job.',
+          'I also worked with IT operations and picked up networking basics.',
+        ].join('\n\n'),
+        actions: [link('See my experience', '/#experience')],
+        sources: src(first('sanima')), confidence: 0.94,
+        followups: ['What did you do at Fusemachines?', 'Have you used Gemini?', 'What are your skills?'],
+      }
+    }
     return {
       kind: 'direct',
-      text: `I've done two internships, both building with LLMs:\n\n${bullets([
-        `**${f?.title}** (${f?.date}): backend engineering on the Content Generation System, with Python and FastAPI services, LangGraph workflows, LLM integration, and document ingestion and retrieval.`,
-        `**${s?.title}** (${s?.date}): I built a cover-letter generator on the Gemini API that drafts a tailored letter from a PDF CV and a job description.`,
-      ])}`,
-      actions: [link('Read the CGS case study', '/about'), cv],
-      sources: [...src(f), ...src(s)], confidence: 0.93,
+      text: `Two internships so far, both hands-on with LLMs:\n\n${bullets([
+        '**Fusemachines Nepal**, Aug to Nov 2026: backend engineering on their Content Generation System, with FastAPI services, LangGraph workflows and retrieval.',
+        '**Sanima Bank**, Jun to Aug 2026: I built a cover-letter generator on the Gemini API.',
+      ])}\n\nWant me to go deeper into either one?`,
+      actions: [cv],
+      sources: [...src(first('fusemachines')), ...src(first('sanima'))], confidence: 0.93,
+      followups: ['What did you do at Fusemachines?', 'What did you do at Sanima Bank?', 'What are your skills?'],
     }
   }
 
   function skillCheck(e: Entities): Draft | null {
     const tech = TECHS.find((t) => t.label === e.tech)
     if (!tech) return null
-    if (tech.evidence) {
-      return { kind: 'direct', text: `Yes. ${tech.evidence}`, actions: [link('See my skills', '/#capabilities')], sources: tech.sources.flatMap((d) => src(first(d))), confidence: 0.92 }
-    }
+    if (tech.evidence) return { kind: 'direct', text: `Yes! ${tech.evidence}`, actions: [], sources: tech.sources.flatMap((d) => src(first(d))), confidence: 0.92 }
     return {
       kind: 'direct',
-      text: tech.notListed ?? `${tech.label} isn't something I've listed, so I won't claim it. The closest thing I've worked with is ${tech.nearest}.`,
+      text: tech.notListed ?? `Honestly, ${tech.label} isn’t on my list of skills, and I’d rather not oversell myself.\n\nThe closest thing I’ve worked with is ${tech.nearest}.`,
       actions: [], sources: [], confidence: 0.86,
     }
   }
 
   function direct(intent: Intent, e: Entities, q: string): Draft | null {
     const qn = q.toLowerCase()
+    const say = (text: string, extra: Partial<Draft> = {}): Draft => ({ kind: 'direct', text, actions: [], sources: [], confidence: 0.94, ...extra })
     switch (intent) {
       case 'greeting':
-        return { kind: 'smalltalk', text: 'Namaste! I can tell you about my experience, projects and skills. What would you like to know?', actions: [], sources: [], confidence: 0.99 }
+        return say('Hey! I’m Sudip, or at least the AI version of me.\n\nAsk me anything about my work: what I built at Fusemachines, the stack I use, or whether I’d fit your team.', { kind: 'smalltalk' })
+      case 'howareyou':
+        return say('Doing well, thanks for asking!\n\nWhat brings you here? Hiring, or just looking around?', { kind: 'smalltalk', followups: ['We’re hiring', 'What did you do at Fusemachines?', 'What are your skills?'] })
       case 'thanks':
-        return { kind: 'smalltalk', text: "You're welcome. Anything else you'd like to know?", actions: [], sources: [], confidence: 0.99 }
+        return say('Anytime! Anything else you’d like to know?', { kind: 'smalltalk' })
       case 'bye':
-        return { kind: 'smalltalk', text: 'Thanks for stopping by. If you have a role in mind, email me any time.', actions: [email()], sources: [], confidence: 0.99 }
+        return say('Thanks for stopping by! If something here clicked, my inbox is always open.', { kind: 'smalltalk', actions: [email()] })
+      case 'interest':
+        return say('I’d love to hear more!\n\nI’m looking for junior roles in AI engineering or Python backend work, remote or in Nepal.\n\nTell me a bit about the team and the role over email, and the real me will get back to you quickly.', {
+          actions: [{ label: 'Email Sudip', href: `mailto:${EMAIL}?subject=${encodeURIComponent('A role you might like')}`, kind: 'email' }, cv],
+          followups: ['Why should we hire you?', 'What did you do at Fusemachines?', 'What are your skills?'],
+        })
+      case 'salary':
+        return say('Happy to talk about that once we both know it’s a good fit.\n\nSend me the role details over email and we can take it from there.', { actions: [email()] })
       case 'contact':
-        return {
-          kind: 'direct',
-          text: `Email is the best way to reach me: **${EMAIL}**.\n\nYou can also find me on LinkedIn (${LINKEDIN.replace('https://', '')}) and GitHub (${GITHUB.replace('https://', '')}).`,
-          actions: [email(), link('LinkedIn', LINKEDIN), cv], sources: src(P('contact')), confidence: 0.95,
-        }
+        return say(`Email’s the best way to reach me: **${EMAIL}**. I read everything myself.\n\nI’m also on LinkedIn and GitHub if you want to look around.`, { actions: [email(), link('LinkedIn', LINKEDIN), link('GitHub', GITHUB)], sources: src(P('contact')) })
       case 'location':
-        return passageReply(['bio#where-i-work'], { actions: [email()] })
+        return say('I’m based in Pokhara, Nepal.\n\nI’m open to junior roles either remote or in Nepal, so location shouldn’t get in the way.', { sources: src(P('bio#where-i-work')) })
       case 'languages':
-        return passageReply(['bio#where-i-work'])
+        return say('Yes, I work in both English and Nepali.', { sources: src(P('bio#where-i-work')) })
       case 'about':
-        return passageReply(['bio', 'bio#what-i-do'], { actions: [cv] })
+        return say('I’m Sudip, a 23-year-old AI engineer and Python backend developer from Pokhara, Nepal.\n\nI build LLM applications, retrieval systems and the backend services around them. Most recently I was an AI Engineering intern at Fusemachines, working on their Content Generation System.\n\nAnything specific you’d like to dig into?', { actions: [cv], sources: src(P('bio')), followups: ['What did you do at Fusemachines?', 'What are your skills?', 'Why should we hire you?'] })
       case 'pitch':
-        return {
-          kind: 'direct',
-          text: `Here are the facts, so you can judge for yourself:\n\n${bullets([
-            "I've worked on a real LLM backend: the Content Generation System at Fusemachines, with FastAPI, LangGraph workflows, and retrieval on pgvector and PostgreSQL full-text search.",
-            "I've built an LLM tool end to end: a Gemini cover-letter generator at Sanima Bank that reads a PDF CV and a job description.",
-            'I wrote the engine behind this chat, from tokeniser to ranking, with no libraries.',
-            "I'm clear about what I contributed and what I didn't. The CGS case study marks each part as implemented, partial or proposed.",
-          ])}`,
-          actions: [cv, link('Read the CGS case study', '/about'), email()],
-          sources: [...src(first('fusemachines')), ...src(first('sanima')), ...src(first('ask-engine'))], confidence: 0.9,
-        }
+        return say(`Fair question. Here’s what I’d point to:\n\n${bullets([
+          'I’ve worked on a real LLM backend: the Content Generation System at Fusemachines, with FastAPI, LangGraph workflows, and retrieval on pgvector and PostgreSQL.',
+          'I’ve built an LLM tool end to end: a Gemini cover-letter generator at Sanima Bank.',
+          'I built this chat myself, from the tokeniser to the ranking.',
+          'I’m upfront about what I did and didn’t do. My CGS case study marks each part as implemented, partial or proposed.',
+        ])}\n\nBut honestly, the best way to judge is a conversation.`, { actions: [cv, email()], sources: [...src(first('fusemachines')), ...src(first('sanima'))], confidence: 0.9 })
       case 'hire':
-        return passageReply(['skills#roles-i-m-looking-for'], { actions: [email(), cv, link('LinkedIn', LINKEDIN)] })
+        return say(`I’m looking for junior roles in:\n\n${bullets(['AI and automation engineering', 'Python backend development', 'LLM applications, agents and RAG', 'Workflow automation and API integrations'])}\n\nRemote or in Nepal both work for me. Got something in mind?`, { actions: [email(), cv], sources: src(P('skills#roles-i-m-looking-for')), followups: ['We’re hiring', 'Why should we hire you?', 'What are your skills?'] })
       case 'experience':
         return experience(e)
-      case 'education': {
-        const marks = /\b(gpa|percentage|marks|grade|grades|score|cgpa)\b/.test(qn)
-        const ps = doc('education')
-        return {
-          kind: 'direct',
-          text: marks
-            ? 'My BSc CSIT transcript percentage is **74.5%**. I graduated from Tribhuvan University in 2026.'
-            : `I graduated in 2026 with a BSc in Computer Science and Information Technology from Tribhuvan University.\n\n${bullets(ps.map((p) => `**${p.section}**: ${p.text}`))}`,
-          actions: [link('See my education', '/#education')], sources: src(ps[0]), confidence: 0.94,
-        }
-      }
+      case 'education':
+        return /\b(gpa|percentage|marks|grade|grades|score|cgpa)\b/.test(qn)
+          ? say('74.5% in my BSc CSIT, from Tribhuvan University in 2026.', { sources: src(first('education')) })
+          : say('I did my BSc in Computer Science and Information Technology (CSIT) at Trinity International College, under Tribhuvan University, and graduated in 2026 with 74.5%.\n\nBefore that, +2 Science at Khwopa Higher Secondary School.', { sources: src(first('education')) })
       case 'skill_check':
         return skillCheck(e)
-      case 'skills': {
-        const ps = doc('skills').filter((p) => p.section && !/roles/i.test(p.section))
-        return { kind: 'direct', text: `Mostly LLM applications, retrieval and Python backends:\n\n${bullets(ps.map((p) => `**${p.section}**: ${p.text}`))}`, actions: [link('See my skills', '/#capabilities'), cv], sources: src(ps[0]), confidence: 0.93 }
-      }
-      case 'projects': {
-        const docs = ['cgs', 'cover-letter', 'ask-engine'].map(first).filter(Boolean) as SourcePassage[]
-        return { kind: 'direct', text: `Here's what I've built:\n\n${bullets(docs.map((d) => `**${d.title}**: ${sentences(d.text)[0]}`))}`, actions: [link('Read the CGS case study', '/about')], sources: docs.flatMap(src), confidence: 0.92 }
-      }
+      case 'skills':
+        return say(`My core is LLM applications, retrieval and Python backends:\n\n${bullets([
+          '**LLMs and agents**: LangGraph workflows, LLM API integration (Gemini and OpenAI-compatible), structured generation and validation',
+          '**Retrieval**: document ingestion and chunking, embeddings with pgvector, hybrid search with Reciprocal Rank Fusion',
+          '**Backend**: Python, FastAPI, PostgreSQL, SQLAlchemy and Pydantic',
+        ])}\n\nAsk me about any one and I’ll tell you where I’ve used it.`, { actions: [cv], sources: src(first('skills')), followups: ['Do you know LangGraph?', 'Do you know FastAPI?', 'Do you know Django?'] })
+      case 'projects':
+        return say(`The ones I’d show you first:\n\n${bullets([
+          '**Content Generation System** at Fusemachines: an async backend that turns an instructor’s brief and PDFs into course content.',
+          '**Cover-letter generator** at Sanima Bank: a Gemini tool that tailors a letter to a CV and a job description.',
+          '**This chat**: I built the engine behind it myself.',
+        ])}\n\nWhich one should I tell you more about?`, { actions: [link('Read the CGS case study', '/about')], sources: ['cgs', 'cover-letter', 'ask-engine'].flatMap((d) => src(first(d))), followups: ['How does the CGS retrieval work?', 'Tell me about the cover letter generator', 'What did you do at Fusemachines?'] })
       case 'cv':
-        return { kind: 'direct', text: "Here's my CV as a PDF. It covers my Fusemachines and Sanima Bank internships, my projects and my BSc CSIT.", actions: [{ label: 'Open my CV (PDF)', href: CV_URL, kind: 'download' }, email()], sources: [], confidence: 0.96 }
-      case 'engine': {
-        const ps = doc('ask-engine')
-        return {
-          kind: 'direct',
-          text: [...ps.slice(0, 3).map((p) => p.text), `Right now it's searching ${passages.length} passages and ${index.vocab.size.toLocaleString('en')} words, and it built its index in ${buildMs.toFixed(1)} ms when you opened this chat. Open "How this was answered" under any reply to see the working.`].join('\n\n'),
-          actions: [], sources: src(ps[0]), confidence: 0.95,
-        }
-      }
+        return say('Here you go! It covers both internships, my projects and my degree.', { actions: [{ label: 'Open my CV (PDF)', href: CV_URL, kind: 'download' }, email()] })
+      case 'engine':
+        return say('I’m an AI version of Sudip. I built the engine behind me myself, and I only know what’s on this portfolio.\n\nFor anything else, the real me is one email away.', { actions: [email()], sources: src(first('ask-engine')), followups: ['What did you do at Fusemachines?', 'What are your skills?', 'Why should we hire you?'] })
       default:
         return null
     }
@@ -246,7 +252,7 @@ export function createEngine() {
     const hits = index.search(terms, { prior, limit: 12 })
     const stems = new Set(terms.map((t) => t.stem))
 
-    let draft: Draft | null = ranked[0].score >= 2 || ['greeting', 'thanks', 'bye'].includes(intent) ? direct(intent, entities, fixed) : null
+    let draft: Draft | null = ranked[0].score >= 2 || ['greeting', 'howareyou', 'thanks', 'bye'].includes(intent) ? direct(intent, entities, fixed) : null
     if (!draft) {
       const ex = extractive(hits, stems)
       if (ex) {
@@ -254,6 +260,8 @@ export function createEngine() {
         // Confidence: a strong score, most of the message's words matched, and not only through typo guesses.
         const typed = terms.filter((t) => t.via === 'typed' && !t.stem.startsWith('~'))
         const typedHit = typed.length ? typed.filter((t) => top.matched.includes(t.stem)).length / typed.length : 0
+        const openers = ['Sure.', 'Good question.', 'Happy to explain.', 'Here’s how it works.']
+        if (top.passage.type === 'project') ex.text = `${openers[[...q].reduce((a, c) => a + c.charCodeAt(0), 0) % openers.length]}\n\n${ex.text}`
         draft = { ...ex, confidence: Math.min(0.92, (top.score / (top.score + 2.4)) * (0.3 + 0.7 * top.parts.coverage) * (0.35 + 0.65 * typedHit) * 2) }
         if (ranked[0].score < 2) intent = 'search'
       }
@@ -262,9 +270,9 @@ export function createEngine() {
       const fixes = tokens.filter((t) => t.note)
       draft = {
         kind: 'unsure',
-        text: `${fixes.length ? `I couldn't find a clear answer, even reading ${fixes.map((f) => `"${f.surface}" as ${f.note!.replace(/^read as /, '')}`).join(' and ')}.` : "I don't have that on this site, and I'd rather not guess."} This chat only knows what's on my portfolio: my experience, projects, skills and education.\n\nIf it's something you'd like to ask me directly, email me and I'll reply myself.`,
-        actions: [{ label: 'Email this question', href: `mailto:${EMAIL}?subject=${encodeURIComponent('A question from your site')}&body=${encodeURIComponent(q)}`, kind: 'email' }],
-        sources: hits.slice(0, 2).flatMap((h) => src(h.passage)),
+        text: 'Hmm, I don’t have a good answer for that, and I’d rather not make something up.\n\nI mostly know about my work: my experience, projects, skills and education. For anything else, the real me can answer over email.',
+        actions: [{ label: 'Ask the real me', href: `mailto:${EMAIL}?subject=${encodeURIComponent('A question from your site')}&body=${encodeURIComponent(q)}`, kind: 'email' }],
+        sources: [],
         followups: SUGGESTIONS.slice(0, 3),
         confidence: draft?.confidence ?? 0,
       }

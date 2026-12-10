@@ -24,8 +24,8 @@ const cases: Case[] = [
   { q: 'tell me about your sanima bank internship', intent: 'experience', source: 'sanima', has: ['Gemini'] },
   { q: 'work experience', intent: 'experience', has: ['Fusemachines', 'Sanima'] },
   { q: 'where have you worked', intent: 'experience', has: ['Fusemachines'] },
-  { q: 'did you build the whole system?', has: ['did not build or own'] },
-  { q: ['What did you do at Fusemachines?', 'what was your role there?'], has: ['did not build or own'] },
+  { q: 'did you build the whole system?', has: ['build or own'] },
+  { q: ['What did you do at Fusemachines?', 'what was your role there?'], has: ['build or own'] },
 
   // Skills, honestly
   { q: 'Do you know LangGraph?', intent: 'skill_check', has: ['Yes'] },
@@ -35,12 +35,12 @@ const cases: Case[] = [
   { q: 'have you used gemini', intent: 'skill_check', has: ['Gemini API'] },
   { q: 'do you know python', intent: 'skill_check', has: ['main language'] },
   { q: 'react?', intent: 'skill_check', has: ['Next.js'] },
-  { q: 'Do you know Django?', intent: 'skill_check', has: ['isn’t something I’ve listed'.replace(/’/g, "'")], not: ['Yes.'] },
-  { q: ['Do you know LangGraph?', 'and django?'], intent: 'skill_check', not: ['Yes.'] },
-  { q: 'have you used AWS', intent: 'skill_check', not: ['Yes.'] },
-  { q: 'do you know machine learning', intent: 'skill_check', has: ['applied side'], not: ['Yes.'] },
-  { q: 'kubernetes?', intent: 'skill_check', not: ['Yes.'] },
-  { q: 'pytorch', intent: 'skill_check', not: ['Yes.'] },
+  { q: 'Do you know Django?', intent: 'skill_check', has: ['isn’t on my list'], not: ['Yes'] },
+  { q: ['Do you know LangGraph?', 'and django?'], intent: 'skill_check', not: ['Yes'] },
+  { q: 'have you used AWS', intent: 'skill_check', not: ['Yes'] },
+  { q: 'do you know machine learning', intent: 'skill_check', has: ['applied side'], not: ['Yes'] },
+  { q: 'kubernetes?', intent: 'skill_check', not: ['Yes'] },
+  { q: 'pytorch', intent: 'skill_check', not: ['Yes'] },
   { q: 'What are your skills?', intent: 'skills', has: ['LangGraph'] },
   { q: 'tech stack', intent: 'skills' },
 
@@ -56,7 +56,7 @@ const cases: Case[] = [
   { q: 'tell me about the cover letter generator', source: 'cover-letter', has: ['PDF CV'] },
 
   // Role, education, contact
-  { q: 'Are you open to remote roles?', intent: 'hire', has: ['remote'] },
+  { q: 'Are you open to remote roles?', intent: 'hire', has: ['emote or in Nepal'] },
   { q: 'what roles are you looking for', intent: 'hire', has: ['Python backend'] },
   { q: 'why should we hire you', intent: 'pitch' },
   { q: 'Where did you study?', intent: 'education', has: ['Tribhuvan'] },
@@ -69,13 +69,20 @@ const cases: Case[] = [
   { q: 'tell me about yourself', intent: 'about', has: ['Sudip'] },
 
   // The chat itself, and small talk
-  { q: 'How does this chat work?', intent: 'engine', has: ['in your browser'] },
-  { q: 'are you chatgpt?', intent: 'engine', has: ['no language model'] },
+  { q: 'How does this chat work?', intent: 'engine', has: ['AI version'] },
+  { q: 'are you chatgpt?', intent: 'engine', has: ['AI version'] },
+  { q: 'Do you want to work with us?', intent: 'interest', has: ['love to hear more'] },
+  { q: 'we have an opening for an AI engineer, are you interested?', intent: 'interest' },
+  { q: 'can we schedule an interview', intent: 'interest' },
+  { q: 'what are your salary expectations', intent: 'salary', not: ['Rs', '$'] },
+  { q: 'how are you?', intent: 'howareyou' },
+  { q: 'hey how is it going', intent: 'howareyou' },
   { q: 'namaste', intent: 'greeting' },
   { q: 'thank you!', intent: 'thanks' },
 
   // Things it should admit it doesn't know
   { q: 'what is the weather in pokhara today', unsure: true },
+  { q: 'what is your favourite food', unsure: true },
   { q: 'how much for a cafe website', unsure: true },
   { q: 'best momo in lakeside?', unsure: true },
   { q: 'xyzzy plugh', unsure: true },

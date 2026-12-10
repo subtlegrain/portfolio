@@ -87,10 +87,10 @@ export function AiProfile() {
               </article>
               <article>
                 <p className="proj-meta">This site, 2026</p>
-                <h3>Ask, a chat that runs in your browser</h3>
-                <p>A retrieval and answering engine I wrote from scratch: BM25F ranking, stemming, typo correction, intent detection and grounded, cited answers. No server and no API.</p>
+                <h3>An AI version of me</h3>
+                <p>The chat on this site. I wrote the engine behind it from scratch, so it answers questions about my work in my own voice and never makes things up.</p>
                 <p className="proj-stack">TypeScript, information retrieval, NLP</p>
-                <a className="btn btn-outline" href="/ask">Try it</a>
+                <a className="btn btn-outline" href="/ask">Chat with me</a>
               </article>
             </div>
           </section>

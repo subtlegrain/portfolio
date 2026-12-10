@@ -1,16 +1,16 @@
 'use client'
 
 /**
- * Ask: a chat about my work. A ⌘K / Ctrl+K dialog on every page, and a full page at /ask.
- * Replies come from lib/ask, which runs in the browser. They are written out word by
- * word like a chat, but they are retrieved from this site's content, not generated.
+ * Chat with Sudip: an AI version of me that answers questions about my work.
+ * A ⌘K / Ctrl+K dialog on every page, and a full page at /ask. Replies come from
+ * lib/ask, which runs in the browser and only knows what's on this site.
  */
 import { track } from '@vercel/analytics'
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import type { Answer, AskContext, Engine } from '@/lib/ask/engine'
 import { SUGGESTIONS } from '@/lib/ask/suggestions'
 import { Sparkle } from '@/components/studio/sparkle'
-import { AnswerTrace } from './ask-trace'
+import { PHOTO } from '@/lib/profile'
 
 let loading: Promise<Engine> | null = null
 /** Loads the engine and builds its index once per visit. Safe to call often. */
@@ -151,15 +151,31 @@ export function AskRoot() {
   )
 }
 
+/** My photo in a small circle: the face of the chat. */
+export function Avatar({ size = 30 }: { size?: number }) {
+  return (
+    <span className="persona-avatar" style={{ width: size, height: size }} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={PHOTO} alt="" style={{ width: size * 1.56, marginLeft: -size * 0.28, marginTop: size * 0.04 }} />
+    </span>
+  )
+}
+
 type Msg =
   | { id: number; role: 'user'; text: string }
-  | { id: number; role: 'assistant'; q: string; answer: Answer; phase: 'thinking' | 'writing' | 'done'; shown: number; stopped?: boolean }
+  | { id: number; role: 'assistant'; answer: Answer; bubbles: string[]; b: number; shown: number; phase: 'typing' | 'writing' | 'done'; stopped?: boolean }
 
 /** Splits a reply into words and the spaces after them, which is how it's written out. */
 const pieces = (text: string) => text.match(/\S+\s*/g) ?? []
+/** Each paragraph of a reply becomes its own chat bubble. */
+const toBubbles = (text: string) => text.split(/\n{2,}/).map((t) => t.trim()).filter(Boolean)
 
 function ArrowUp() {
   return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+}
+
+function Typing() {
+  return <div className="bubble bubble--typing" aria-label="Sudip is typing"><span className="dots"><i /><i /><i /></span></div>
 }
 
 export function Chat({ request, embedded = false, onClose }: { request?: { q: string; n: number }; embedded?: boolean; onClose?: () => void }) {
@@ -190,12 +206,14 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
     if (msgs.some((m) => m.role === 'assistant' && m.phase !== 'done')) return
     const { answer, context } = engine.ask(q, ctx)
     setCtx(context)
+    const bubbles = toBubbles(answer.text)
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const total = pieces(answer.text).length
     setMsgs((m) => [
       ...m,
       { id: nextId.current++, role: 'user', text: q },
-      { id: nextId.current++, role: 'assistant', q, answer, phase: reduce ? 'done' : 'thinking', shown: reduce ? total : 0 },
+      reduce
+        ? { id: nextId.current++, role: 'assistant', answer, bubbles, b: bubbles.length - 1, shown: Infinity, phase: 'done' }
+        : { id: nextId.current++, role: 'assistant', answer, bubbles, b: 0, shown: 0, phase: 'typing' },
     ])
     if (reduce) setAnnounce(answer.text)
     setInput('')
@@ -208,7 +226,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
     }
   }, [engine, ctx, msgs, embedded])
 
-  // Ask a message passed in from outside (an example chip, or ?q= on /ask).
+  // Send a message passed in from outside (an example chip, or ?q= on /ask).
   useEffect(() => {
     if (request?.q) send(request.q)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -219,27 +237,32 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
     if (engine && queued.current) { const q = queued.current; queued.current = undefined; send(q) }
   }, [engine, send])
 
-  // Thinking, then writing the reply out a few words at a time.
+  // Typing, then each bubble written out, then a short pause and the next bubble.
   const active = msgs.find((m): m is Extract<Msg, { role: 'assistant' }> => m.role === 'assistant' && m.phase !== 'done')
   useEffect(() => {
     if (!active) return
-    if (active.phase === 'thinking') {
-      const delay = 380 + Math.min(500, active.answer.text.length * 1.2)
-      const t = setTimeout(() => setMsgs((m) => m.map((x) => (x.id === active.id && x.role === 'assistant' ? { ...x, phase: 'writing' } : x))), delay)
+    const update = (fn: (x: Extract<Msg, { role: 'assistant' }>) => Extract<Msg, { role: 'assistant' }>) =>
+      setMsgs((m) => m.map((x) => (x.id === active.id && x.role === 'assistant' ? fn(x) : x)))
+    if (active.phase === 'typing') {
+      const len = active.bubbles[active.b]?.length ?? 0
+      const t = setTimeout(() => update((x) => ({ ...x, phase: 'writing' })), (active.b === 0 ? 600 : 380) + Math.min(450, len * 1.5))
       return () => clearTimeout(t)
     }
-    const total = pieces(active.answer.text).length
-    const step = Math.max(1, Math.ceil(total / 110))
-    const t = setTimeout(() => {
-      setMsgs((m) => m.map((x) => {
-        if (x.id !== active.id || x.role !== 'assistant') return x
-        const shown = Math.min(total, x.shown + step + (Math.random() < 0.3 ? 1 : 0))
-        if (shown >= total) { setAnnounce(x.answer.text); return { ...x, shown, phase: 'done' } }
-        return { ...x, shown }
-      }))
-    }, 22 + Math.random() * 26)
+    const total = pieces(active.bubbles[active.b]).length
+    const t = setTimeout(() => update((x) => {
+      const shown = Math.min(total, x.shown + 1 + (Math.random() < 0.35 ? 1 : 0))
+      if (shown < total) return { ...x, shown }
+      if (x.b < x.bubbles.length - 1) return { ...x, b: x.b + 1, shown: 0, phase: 'typing' }
+      return { ...x, shown, phase: 'done' }
+    }), 18 + Math.random() * 22)
     return () => clearTimeout(t)
   }, [active])
+
+  // Tell screen readers the whole reply once it's finished, not word by word.
+  const lastDone = [...msgs].reverse().find((m) => m.role === 'assistant' && m.phase === 'done')
+  useEffect(() => {
+    if (lastDone && lastDone.role === 'assistant') setAnnounce(lastDone.answer.text)
+  }, [lastDone?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Follow the reply as it's written, unless the reader has scrolled up.
   useEffect(() => {
@@ -277,33 +300,35 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   return (
     <div className={embedded ? 'chat chat--embedded' : 'chat'}>
       <header className="chat-head">
-        <span className="chat-avatar" aria-hidden="true"><Sparkle size={16} color="#fff" /></span>
+        <span className="chat-head-avatar"><Avatar size={38} /><i className="live-dot" aria-hidden="true" /></span>
         <div className="chat-title">
-          <strong>Ask about my work</strong>
-          <span>Runs in your browser. Nothing you type is sent anywhere.</span>
+          <strong>Sudip</strong>
+          <span>AI version of me, replies instantly</span>
         </div>
         {msgs.length ? <button type="button" className="chat-new" onClick={reset} disabled={busy}>New chat</button> : null}
         {onClose ? <button type="button" className="chat-close" onClick={onClose}><span aria-hidden="true">Esc</span><span className="sr-only">Close</span></button> : null}
       </header>
 
       <div className="chat-scroll" ref={scroller} onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }}>
-        {msgs.length === 0 ? (
-          <div className="chat-hello">
-            <span className="chat-hello-mark" aria-hidden="true"><Sparkle size={30} color="#fff" /></span>
-            <h2>What would you like to know?</h2>
-            <p>Ask about my experience, projects or skills. I answer only from what’s on this site.</p>
-            <ul className="chat-starters">
-              {SUGGESTIONS.slice(0, 4).map((s) => (<li key={s}><button type="button" onClick={() => send(s)}>{s}</button></li>))}
-            </ul>
-            {failed ? <p className="chat-error">The chat didn’t load. Refresh the page and try again.</p> : null}
+        <div className="chat-log">
+          <p className="chat-day">Today</p>
+          <div className="msg msg--bot msg--welcome">
+            <Avatar />
+            <div className="msg-body">
+              <div className="bubble">Hey! I’m Sudip, or at least the AI version of me.</div>
+              <div className="bubble">Ask me anything about my work: what I built at Fusemachines, the stack I use, or whether I’d fit your team.</div>
+              {msgs.length === 0 ? (
+                <ul className="chat-quick" aria-label="Suggested questions">
+                  {SUGGESTIONS.slice(0, 4).map((s) => (<li key={s}><button type="button" onClick={() => send(s)}>{s}</button></li>))}
+                </ul>
+              ) : null}
+              {failed ? <div className="bubble bubble--error">I couldn’t load just now. Refresh the page and try again.</div> : null}
+            </div>
           </div>
-        ) : (
-          <div className="chat-log">
-            {msgs.map((m, i) => m.role === 'user'
-              ? <div key={m.id} className="msg msg--user"><p>{m.text}</p></div>
-              : <AssistantMsg key={m.id} m={m} last={i === msgs.length - 1} onSend={send} onGo={go} />)}
-          </div>
-        )}
+          {msgs.map((m, i) => m.role === 'user'
+            ? <div key={m.id} className="msg msg--user"><div className="bubble">{m.text}</div></div>
+            : <BotMsg key={m.id} m={m} last={i === msgs.length - 1} onSend={send} onGo={go} />)}
+        </div>
       </div>
 
       <form className="chat-composer" onSubmit={(e) => { e.preventDefault(); send(input) }}>
@@ -317,13 +342,13 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (!busy) send(input) }
             else if (e.key === 'Escape' && input) { e.preventDefault(); e.stopPropagation(); setInput('') }
           }}
-          placeholder="Message Sudip’s portfolio"
+          placeholder="Message Sudip"
           aria-label="Message"
           maxLength={300}
           enterKeyHint="send"
         />
         {busy
-          ? <button type="button" className="chat-send chat-send--stop" onClick={stop} aria-label="Stop writing"><span /></button>
+          ? <button type="button" className="chat-send chat-send--stop" onClick={stop} aria-label="Stop"><span /></button>
           : <button type="submit" className="chat-send" disabled={!input.trim()} aria-label="Send"><ArrowUp /></button>}
       </form>
       <p className="sr-only" aria-live="polite">{announce}</p>
@@ -331,91 +356,57 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   )
 }
 
-function AssistantMsg({ m, last, onSend, onGo }: {
+function BotMsg({ m, last, onSend, onGo }: {
   m: Extract<Msg, { role: 'assistant' }>
   last: boolean
   onSend: (q: string) => void
   onGo: (url: string) => void
 }) {
-  const [copied, setCopied] = useState(false)
-  const [how, setHow] = useState(false)
   const a = m.answer
-  const all = pieces(a.text)
-  const text = m.phase === 'done' && !m.stopped ? a.text : all.slice(0, m.shown).join('')
   const done = m.phase === 'done'
-
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(a.text); setCopied(true); setTimeout(() => setCopied(false), 1600) } catch { /* clipboard blocked */ }
-  }
-
+  const finished = done && !m.stopped
+  // Bubbles already written, then the one being written now.
+  const upTo = finished ? m.bubbles.length : m.phase === 'typing' ? m.b : m.b + 1
   return (
     <div className={`msg msg--bot${a.kind === 'unsure' ? ' msg--unsure' : ''}`}>
-      <span className="chat-avatar" aria-hidden="true"><Sparkle size={14} color="#fff" /></span>
+      <Avatar />
       <div className="msg-body">
-        {m.phase === 'thinking' ? (
-          <p className="msg-thinking" aria-label="Thinking">Thinking<span className="dots"><i /><i /><i /></span></p>
-        ) : (
-          <div className="msg-text"><Markdown text={text} cursor={m.phase === 'writing'} /></div>
-        )}
-        {m.stopped ? <p className="msg-stopped">Stopped.</p> : null}
-        {done && !m.stopped ? (
-          <div className="msg-after">
-            {a.actions.length ? (
-              <div className="msg-actions">
-                {a.actions.map((x) => (
-                  <a key={x.href + x.label} className="msg-action" href={x.href}
-                    {...(x.kind === 'download' || x.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    onClick={(e) => { if (x.kind === 'link' && x.href.startsWith('/')) { e.preventDefault(); onGo(x.href) } }}>{x.label}</a>
-                ))}
-              </div>
-            ) : null}
-            {a.sources.length ? (
-              <div className="msg-sources">
-                <span>{a.kind === 'unsure' ? 'Closest pages' : 'Sources'}</span>
-                {a.sources.map((s) => (<a key={s.id} href={s.url} onClick={(e) => { e.preventDefault(); onGo(s.url) }}>{s.section ?? s.title}</a>))}
-              </div>
-            ) : null}
-            <div className="msg-tools">
-              <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
-              <button type="button" aria-expanded={how} onClick={() => setHow((v) => !v)}>How this was answered</button>
-            </div>
-            {how ? <AnswerTrace answer={a} /> : null}
-            {last && a.followups.length ? (
-              <ul className="chat-followups" aria-label="Suggested questions">
-                {a.followups.map((f) => (<li key={f}><button type="button" onClick={() => onSend(f)}>{f}</button></li>))}
-              </ul>
-            ) : null}
+        {m.bubbles.slice(0, upTo).map((text, i) => {
+          const current = !finished && i === m.b
+          const shown = current ? pieces(text).slice(0, m.shown).join('') : text
+          return <div key={i} className="bubble"><Markdown text={shown} cursor={current && m.phase === 'writing'} /></div>
+        })}
+        {m.phase === 'typing' ? <Typing /> : null}
+        {finished && a.actions.length ? (
+          <div className="msg-actions">
+            {a.actions.map((x) => (
+              <a key={x.href + x.label} className="msg-action" href={x.href}
+                {...(x.kind === 'download' || x.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                onClick={(e) => { if (x.kind === 'link' && x.href.startsWith('/')) { e.preventDefault(); onGo(x.href) } }}>{x.label}</a>
+            ))}
           </div>
+        ) : null}
+        {finished && last && a.followups.length ? (
+          <ul className="chat-quick" aria-label="Suggested questions">
+            {a.followups.map((f) => (<li key={f}><button type="button" onClick={() => onSend(f)}>{f}</button></li>))}
+          </ul>
         ) : null}
       </div>
     </div>
   )
 }
 
-/** Renders the light markdown the engine writes: paragraphs, "- " lists and **bold**. Safe with half-written text. */
+/** Renders the light markdown in a bubble: "- " lists and **bold**. Safe with half-written text. */
 function Markdown({ text, cursor }: { text: string; cursor: boolean }) {
   const inline = (s: string) => {
     const parts = s.split('**')
     if (parts.length % 2 === 0) parts[parts.length - 2] += parts.pop() ?? '' // an unfinished **bold** shows as plain text for now
     return parts.map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : <Fragment key={i}>{p}</Fragment>))
   }
-  const blocks = text.replace(/\s+$/, '').split(/\n{2,}/)
   const caret = cursor ? <span className="caret" aria-hidden="true" /> : null
-  return (
-    <>
-      {blocks.map((b, i) => {
-        const lastBlock = i === blocks.length - 1
-        const lines = b.split('\n')
-        if (lines.every((l) => l.startsWith('- '))) {
-          return (
-            <ul key={i}>
-              {lines.map((l, j) => (<li key={j}>{inline(l.slice(2))}{lastBlock && j === lines.length - 1 ? caret : null}</li>))}
-            </ul>
-          )
-        }
-        return <p key={i}>{lines.map((l, j) => (<Fragment key={j}>{j ? <br /> : null}{inline(l)}</Fragment>))}{lastBlock ? caret : null}</p>
-      })}
-      {!blocks.join('') && cursor ? <p>{caret}</p> : null}
-    </>
-  )
+  const lines = text.replace(/\s+$/, '').split('\n')
+  if (lines.length && lines.every((l) => l.startsWith('- '))) {
+    return <ul>{lines.map((l, j) => (<li key={j}>{inline(l.slice(2))}{j === lines.length - 1 ? caret : null}</li>))}</ul>
+  }
+  return <p>{lines.map((l, j) => (<Fragment key={j}>{j ? <br /> : null}{inline(l)}</Fragment>))}{caret}</p>
 }
