@@ -3,6 +3,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    // The old website-studio pages now point to the AI engineering profile.
+    return ['/ai', '/hotels', '/cafes', '/treks', '/pricing', '/work/:path*'].map((source) => ({ source, destination: '/', permanent: true }))
+  },
   async headers() {
     return [
       {

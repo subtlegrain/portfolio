@@ -1,4 +1,4 @@
-import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/studio'
+import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/profile'
 import { Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
@@ -16,38 +16,31 @@ export function AiProfile() {
     <div className="sk">
       <a className="skip" href="#main">Skip to content</a>
       <div className="sheet">
-        <StudioNav
-          items={[
-            { href: '#experience', label: 'Experience' },
-            { href: '#projects', label: 'Project' },
-            { href: '#capabilities', label: 'Skills' },
-            { href: '#education', label: 'Education' },
-            { href: '/', label: 'Websites' },
-          ]}
-          cta={{ href: '#contact', label: 'Contact me' }}
-          split={3}
-        />
+        <StudioNav />
         <main id="main">
-          <section className="hero hero-ai" id="home">
-            <div className="hero-tags"><span>For hiring teams</span><span>Open to junior roles</span></div>
-            <Sparkle size={26} className="tw deco" style={{ left: '6%', top: 60 }} />
-            <Sparkle size={30} className="tw deco" style={{ right: '20%', top: 200, animationDelay: '-1.2s' }} />
-            <h1>
-              AI engineer{' '}
-              <span className="hero-pill">
-                <span className="hero-face">
+          <section className="hero2 hero2--solo" id="home" aria-labelledby="hero-title">
+            <div className="hero2-copy">
+              <p className="hero2-hello">
+                <span className="hero2-face">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={PHOTO} alt="" width={122} height={222} />
+                  <img src={PHOTO} alt="" width={72} height={131} />
                 </span>
-                <Sparkle size={40} color="#fff" className="spin" />
-              </span>{' '}
-              and Python backend developer
-            </h1>
-            <div className="hero-foot">
-              <p className="hero-lede">I build LLM applications, retrieval systems and the backend services around them. Most recently I worked on the Content Generation System at Fusemachines Nepal.</p>
-              <div className="about-actions">
+                Hi, I’m Sudip Khatri
+              </p>
+              <h1 id="hero-title">AI engineer and Python backend developer</h1>
+              <p className="hero2-lede">I build LLM applications, retrieval systems and the backend services around them. Most recently, the Content Generation System at Fusemachines Nepal.</p>
+              <ul className="hero2-proof">
+                <li><strong>AI Engineering Intern</strong><span>Fusemachines Nepal, 2026</span></li>
+                <li><strong>LangGraph, RAG, FastAPI</strong><span>pgvector and PostgreSQL</span></li>
+                <li><strong>Open to junior roles</strong><span>Remote or in Nepal</span></li>
+              </ul>
+              <div className="hero2-actions">
                 <a className="btn btn-pop btn-yellow" href={CV_URL} target="_blank" rel="noreferrer">View CV (PDF)</a>
                 <a className="btn btn-pop" href="/about">Read the CGS case study</a>
+                <span className="hero2-links">
+                  <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+                  <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+                </span>
               </div>
             </div>
           </section>
@@ -69,21 +62,36 @@ export function AiProfile() {
           </section>
 
           <section className="block" id="projects" aria-labelledby="proj-title">
-            <div className="block-head">
-              <h2 id="proj-title">Content Generation System</h2>
-              <p>An asynchronous backend that turns an instructor’s requirements and reference material into course content.</p>
+            <div className="block-head"><h2 id="proj-title">Projects</h2></div>
+            <article className="proj-main" aria-labelledby="cgs-title">
+              <h3 id="cgs-title">Content Generation System</h3>
+              <p>An asynchronous backend at Fusemachines Nepal that turns an instructor’s requirements and reference material into course content.</p>
+              <ol className="pipeline" aria-label="How CGS generates content">
+                {pipeline.map((p, i) => (<li key={p}><span>{i + 1}</span>{p}</li>))}
+              </ol>
+              <dl className="facts">
+                <div><dt>My role</dt><dd>Contributor to backend and AI workflow engineering. I did not build or own the whole system.</dd></div>
+                <div><dt>Stack</dt><dd>Python, FastAPI, LangGraph, LLM APIs, Pydantic, PostgreSQL, pgvector</dd></div>
+                <div><dt>Code</dt><dd>Company-owned and private. The case study explains the architecture.</dd></div>
+              </dl>
+              <a className="btn btn-outline" href="/about">Read the technical case study</a>
+            </article>
+            <div className="proj-cards">
+              <article>
+                <p className="proj-meta">Sanima Bank, 2026</p>
+                <h3>Cover-letter generator</h3>
+                <p>Takes a PDF CV and a job description and drafts a cover letter tailored to that job, using the Gemini API.</p>
+                <p className="proj-stack">Python, Gemini API, PDF parsing</p>
+              </article>
+              <article>
+                <p className="proj-meta">This site, 2026</p>
+                <h3>An AI version of me</h3>
+                <p>The chat on this site. I wrote the engine behind it from scratch, so it answers questions about my work in my own voice and never makes things up.</p>
+                <p className="proj-stack">TypeScript, information retrieval, NLP</p>
+                <a className="btn btn-outline" href="/ask">Chat with me</a>
+              </article>
             </div>
-            <ol className="pipeline" aria-label="How CGS generates content">
-              {pipeline.map((p, i) => (<li key={p}><span>{i + 1}</span>{p}</li>))}
-            </ol>
-            <dl className="facts">
-              <div><dt>My role</dt><dd>Contributor to backend and AI workflow engineering. I did not build or own the whole system.</dd></div>
-              <div><dt>Stack</dt><dd>Python, FastAPI, LangGraph, LLM APIs, Pydantic, PostgreSQL, pgvector</dd></div>
-              <div><dt>Code</dt><dd>Company-owned and private. The case study explains the architecture.</dd></div>
-            </dl>
-            <a className="btn btn-outline" href="/about">Read the technical case study</a>
           </section>
-
           <section className="block" id="capabilities" aria-labelledby="cap-title">
             <div className="block-head"><h2 id="cap-title">What I work with</h2></div>
             <div className="caps">

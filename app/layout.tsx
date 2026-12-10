@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Instrument_Serif, Lexend, Manrope } from 'next/font/google'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
 import './studio.css'
+import './ask.css'
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
