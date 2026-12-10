@@ -8,7 +8,6 @@
 import { track } from '@vercel/analytics'
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import type { Answer, AskContext, Engine } from '@/lib/ask/engine'
-import type { AiState } from '@/lib/ai/client'
 import { SUGGESTIONS } from '@/lib/ask/suggestions'
 import { Sparkle } from '@/components/studio/sparkle'
 import { PHOTO } from '@/lib/profile'
@@ -18,14 +17,6 @@ let loading: Promise<Engine> | null = null
 export function loadAsk(): Promise<Engine> {
   loading ??= import('@/lib/ask/engine').then((m) => m.createEngine())
   return loading
-}
-
-type AiModule = typeof import('@/lib/ai/client') & { persona: typeof import('@/lib/ai/persona') }
-let aiLoading: Promise<AiModule> | null = null
-/** Full AI mode's controller and prompt rules, loaded only when the chat opens. */
-function loadAi(): Promise<AiModule> {
-  aiLoading ??= Promise.all([import('@/lib/ai/client'), import('@/lib/ai/persona')]).then(([c, persona]) => ({ ...c, persona }))
-  return aiLoading
 }
 
 /** Opens the chat from anywhere, optionally sending a message straight away.
@@ -172,9 +163,7 @@ export function Avatar({ size = 30 }: { size?: number }) {
 
 type Msg =
   | { id: number; role: 'user'; text: string }
-  | { id: number; role: 'notice' }
-  | { id: number; role: 'assistant'; answer: Answer; bubbles: string[]; b: number; shown: number; phase: 'typing' | 'writing' | 'done'; stopped?: boolean; ai?: boolean }
-type Bot = Extract<Msg, { role: 'assistant' }>
+  | { id: number; role: 'assistant'; answer: Answer; bubbles: string[]; b: number; shown: number; phase: 'typing' | 'writing' | 'done'; stopped?: boolean }
 
 /** Splits a reply into words and the spaces after them, which is how it's written out. */
 const pieces = (text: string) => text.match(/\S+\s*/g) ?? []
@@ -201,51 +190,8 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   const scroller = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const stick = useRef(true)
-  const [ai, setAi] = useState<AiState | null>(null)
-  const aiRef = useRef<AiModule | null>(null)
-  const abort = useRef<AbortController | null>(null)
 
   const busy = msgs.some((m) => m.role === 'assistant' && m.phase !== 'done')
-
-  // Full AI mode: find out whether this device can run it, and follow its progress.
-  useEffect(() => {
-    let unsub = () => {}
-    loadAi().then((m) => { aiRef.current = m; unsub = m.subscribe(setAi); void m.detect() }).catch(() => {})
-    return () => unsub()
-  }, [])
-
-  const switchOnAi = () => {
-    const m = aiRef.current
-    if (!m) return
-    setMsgs((x) => (x.some((y) => y.role === 'notice') ? x : [...x, { id: nextId.current++, role: 'notice' }]))
-    stick.current = true
-    void m.start()
-  }
-
-  const updateBot = (id: number, fn: (x: Bot) => Bot) => setMsgs((m) => m.map((x) => (x.id === id && x.role === 'assistant' ? fn(x) : x)))
-
-  /** Asks the language model to reply in my voice, from the facts the engine found. */
-  const writeWithAi = (id: number, q: string, answer: Answer, history: { q: string; a: string }[]) => {
-    const m = aiRef.current!
-    const ctrl = new AbortController()
-    abort.current = ctrl
-    const facts = m.persona.factsFor(answer)
-    const show = (text: string, phase: Bot['phase']) => {
-      const bubbles = toBubbles(text)
-      updateBot(id, (x) => ({ ...x, bubbles, b: Math.max(0, bubbles.length - 1), shown: Infinity, phase: bubbles.length ? phase : x.phase }))
-    }
-    // Anything the facts don't support is replaced by the engine's own answer.
-    const finish = (raw: string) => {
-      const text = m.persona.clean(raw)
-      const ok = text && m.persona.check(text, facts).ok
-      const bubbles = toBubbles(ok ? text : answer.text)
-      updateBot(id, (x) => ({ ...x, bubbles, b: bubbles.length - 1, shown: Infinity, phase: 'done', stopped: false }))
-      abort.current = null
-    }
-    m.generate(m.persona.buildMessages(q, answer, history), (t) => { if (!ctrl.signal.aborted) show(m.persona.clean(t), 'writing') }, ctrl.signal)
-      .then(finish)
-      .catch(() => finish(''))
-  }
 
   useEffect(() => {
     let alive = true
@@ -262,37 +208,23 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
     setCtx(context)
     const bubbles = toBubbles(answer.text)
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const useAi = ai?.status === 'ready' && !!aiRef.current && !aiRef.current.persona.lockedToEngine(answer)
-    const userId = nextId.current++
-    const botId = nextId.current++
     setMsgs((m) => [
       ...m,
-      { id: userId, role: 'user', text: q },
-      useAi
-        ? { id: botId, role: 'assistant', answer, bubbles: [], b: 0, shown: Infinity, phase: 'typing', ai: true }
-        : reduce
-          ? { id: botId, role: 'assistant', answer, bubbles, b: bubbles.length - 1, shown: Infinity, phase: 'done' }
-          : { id: botId, role: 'assistant', answer, bubbles, b: 0, shown: 0, phase: 'typing' },
+      { id: nextId.current++, role: 'user', text: q },
+      reduce
+        ? { id: nextId.current++, role: 'assistant', answer, bubbles, b: bubbles.length - 1, shown: Infinity, phase: 'done' }
+        : { id: nextId.current++, role: 'assistant', answer, bubbles, b: 0, shown: 0, phase: 'typing' },
     ])
-    if (useAi) {
-      const history: { q: string; a: string }[] = []
-      let lastQ = ''
-      for (const x of msgs) {
-        if (x.role === 'user') lastQ = x.text
-        else if (x.role === 'assistant' && x.phase === 'done' && lastQ) history.push({ q: lastQ, a: x.bubbles.join('\n\n') })
-      }
-      writeWithAi(botId, q, answer, history)
-    }
-    if (reduce && !useAi) setAnnounce(answer.text)
+    if (reduce) setAnnounce(answer.text)
     setInput('')
     stick.current = true
-    track('ask', { intent: answer.intent, kind: answer.kind, mode: useAi ? 'ai' : 'engine' })
+    track('ask', { intent: answer.intent, kind: answer.kind })
     if (embedded) {
       const url = new URL(window.location.href)
       url.searchParams.set('q', q)
       window.history.replaceState(null, '', url)
     }
-  }, [engine, ctx, msgs, embedded, ai]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [engine, ctx, msgs, embedded])
 
   // Send a message passed in from outside (an example chip, or ?q= on /ask).
   useEffect(() => {
@@ -306,7 +238,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   }, [engine, send])
 
   // Typing, then each bubble written out, then a short pause and the next bubble.
-  const active = msgs.find((m): m is Bot => m.role === 'assistant' && m.phase !== 'done' && !m.ai)
+  const active = msgs.find((m): m is Extract<Msg, { role: 'assistant' }> => m.role === 'assistant' && m.phase !== 'done')
   useEffect(() => {
     if (!active) return
     const update = (fn: (x: Extract<Msg, { role: 'assistant' }>) => Extract<Msg, { role: 'assistant' }>) =>
@@ -339,7 +271,6 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   }, [msgs])
 
   const stop = () => {
-    if (abort.current) { abort.current.abort(); inputRef.current?.focus(); return } // the model's reply is checked and kept as far as it got
     setMsgs((m) => m.map((x) => (x.role === 'assistant' && x.phase !== 'done' ? { ...x, phase: 'done', stopped: true } : x)))
     inputRef.current?.focus()
   }
@@ -372,9 +303,8 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
         <span className="chat-head-avatar"><Avatar size={38} /><i className="live-dot" aria-hidden="true" /></span>
         <div className="chat-title">
           <strong>Sudip</strong>
-          <span>{ai?.status === 'ready' ? 'AI version of me, thinking on your device' : 'AI version of me, replies instantly'}</span>
+          <span>AI version of me, replies instantly</span>
         </div>
-        <AiSwitch ai={ai} onStart={switchOnAi} onOff={() => aiRef.current?.turnOff()} />
         {msgs.length ? <button type="button" className="chat-new" onClick={reset} disabled={busy}>New chat</button> : null}
         {onClose ? <button type="button" className="chat-close" onClick={onClose}><span aria-hidden="true">Esc</span><span className="sr-only">Close</span></button> : null}
       </header>
@@ -397,9 +327,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
           </div>
           {msgs.map((m, i) => m.role === 'user'
             ? <div key={m.id} className="msg msg--user"><div className="bubble">{m.text}</div></div>
-            : m.role === 'notice'
-              ? <AiNotice key={m.id} ai={ai} onRetry={switchOnAi} />
-              : <BotMsg key={m.id} m={m} last={i === msgs.length - 1} onSend={send} onGo={go} />)}
+            : <BotMsg key={m.id} m={m} last={i === msgs.length - 1} onSend={send} onGo={go} />)}
         </div>
       </div>
 
@@ -429,7 +357,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
 }
 
 function BotMsg({ m, last, onSend, onGo }: {
-  m: Bot
+  m: Extract<Msg, { role: 'assistant' }>
   last: boolean
   onSend: (q: string) => void
   onGo: (url: string) => void
@@ -438,7 +366,7 @@ function BotMsg({ m, last, onSend, onGo }: {
   const done = m.phase === 'done'
   const finished = done && !m.stopped
   // Bubbles already written, then the one being written now.
-  const upTo = finished ? m.bubbles.length : m.phase === 'typing' ? (m.ai ? m.bubbles.length : m.b) : m.b + 1
+  const upTo = finished ? m.bubbles.length : m.phase === 'typing' ? m.b : m.b + 1
   return (
     <div className={`msg msg--bot${a.kind === 'unsure' ? ' msg--unsure' : ''}`}>
       <Avatar />
@@ -481,48 +409,4 @@ function Markdown({ text, cursor }: { text: string; cursor: boolean }) {
     return <ul>{lines.map((l, j) => (<li key={j}>{inline(l.slice(2))}{j === lines.length - 1 ? caret : null}</li>))}</ul>
   }
   return <p>{lines.map((l, j) => (<Fragment key={j}>{j ? <br /> : null}{inline(l)}</Fragment>))}{caret}</p>
-}
-
-const mb = (bytes: number) => Math.round(bytes / 1e6)
-
-/** The switch in the chat header that turns full AI mode on. Hidden where it can't run. */
-function AiSwitch({ ai, onStart, onOff }: { ai: AiState | null; onStart: () => void; onOff: () => void }) {
-  if (!ai || ai.status === 'checking' || ai.status === 'unsupported') return null
-  if (ai.status === 'loading') {
-    const pct = ai.total ? Math.min(99, Math.round((ai.loaded / ai.total) * 100)) : 0
-    return <span className="ai-switch is-loading" style={{ ['--pct' as string]: `${pct}%` }} role="status">Loading AI {pct}%</span>
-  }
-  if (ai.status === 'ready') {
-    return <button type="button" className="ai-switch is-on" onClick={onOff} title="Switch back to instant replies"><Sparkle size={12} />Full AI on</button>
-  }
-  return (
-    <button type="button" className="ai-switch" onClick={onStart} title={ai.backend === 'nano' ? 'Uses the AI model built into Chrome' : 'Downloads a small AI model to your browser, once'}>
-      <Sparkle size={12} />{ai.status === 'error' ? 'Retry full AI' : 'Full AI'}
-    </button>
-  )
-}
-
-/** The card in the conversation while the model downloads, then a short confirmation. */
-function AiNotice({ ai, onRetry }: { ai: AiState | null; onRetry: () => void }) {
-  if (!ai) return null
-  const nano = ai.backend === 'nano'
-  if (ai.status === 'ready') {
-    return <div className="ai-notice is-ready"><Sparkle size={14} />Full AI is on. I’ll write every reply from here, right on your device.</div>
-  }
-  if (ai.status === 'error') {
-    return (
-      <div className="ai-notice is-error">
-        Full AI couldn’t start on this device, so I’ll keep replying the quick way.
-        <button type="button" onClick={onRetry}>Try again</button>
-      </div>
-    )
-  }
-  const pct = ai.total ? Math.min(99, Math.round((ai.loaded / ai.total) * 100)) : 0
-  return (
-    <div className="ai-notice" role="status">
-      <p>{nano ? 'Starting the AI built into your browser…' : `Downloading my AI model: ${mb(ai.loaded)} of about ${mb(ai.total)} MB. It’s saved in your browser, so this only happens once.`}</p>
-      {!nano ? <span className="ai-progress"><span style={{ width: `${pct}%` }} /></span> : null}
-      <p className="ai-notice-sub">Keep chatting while it loads. I’ll switch over when it’s ready.</p>
-    </div>
-  )
 }

@@ -55,7 +55,7 @@ const FOLLOWUPS: Partial<Record<Intent, string[]>> = {
   engine: ['What did you do at Fusemachines?', 'What are your skills?', 'Why should we hire you?'],
 }
 
-type Draft = { kind: Answer['kind']; text: string; actions: Action[]; sources: Answer['sources']; confidence: number; followups?: string[]; locked?: boolean }
+type Draft = { kind: Answer['kind']; text: string; actions: Action[]; sources: Answer['sources']; confidence: number; followups?: string[] }
 
 const bullets = (items: string[]) => items.map((i) => `- ${i}`).join('\n')
 const email = (label = 'Email me'): Action => ({ label, href: `mailto:${EMAIL}`, kind: 'email' })
@@ -127,7 +127,6 @@ export function createEngine() {
     if (tech.evidence) return { kind: 'direct', text: `Yes! ${tech.evidence}`, actions: [], sources: tech.sources.flatMap((d) => src(first(d))), confidence: 0.92 }
     return {
       kind: 'direct',
-      locked: true,
       text: tech.notListed ?? `Honestly, ${tech.label} isn’t on my list of skills, and I’d rather not oversell myself.\n\nThe closest thing I’ve worked with is ${tech.nearest}.`,
       actions: [], sources: [], confidence: 0.86,
     }
@@ -281,12 +280,8 @@ export function createEngine() {
     }
 
     const followups = (draft.followups ?? FOLLOWUPS[intent] ?? SUGGESTIONS.slice(0, 3)).filter((f) => f.toLowerCase() !== q.toLowerCase()).slice(0, 3)
-    // The passages behind this answer: the ones it cites, then the best search hits.
-    const cited = draft.sources.map((s) => byId.get(s.id)?.text).filter(Boolean) as string[]
-    const grounding = [...new Set([...cited, ...hits.slice(0, 3).map((h) => h.passage.text)])].slice(0, 4)
     const answer: Answer = {
-      intent, kind: draft.kind, text: draft.text, actions: draft.actions, confidence: draft.confidence, followups, context: grounding,
-      ...(draft.locked ? { locked: true } : {}),
+      intent, kind: draft.kind, text: draft.text, actions: draft.actions, confidence: draft.confidence, followups,
       sources: [...new Map(draft.sources.map((s) => [s.id, s])).values()].slice(0, 4),
       trace: {
         ms: now() - t0, query: q, tokens,

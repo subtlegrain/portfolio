@@ -8,7 +8,6 @@
  */
 import { createEngine } from '../lib/ask/engine.ts'
 import type { AskContext } from '../lib/ask/types.ts'
-import { check, factsFor, lockedToEngine } from '../lib/ai/persona.ts'
 
 type Case = {
   q: string | string[] // an array is a conversation; only the last message is checked
@@ -126,25 +125,5 @@ console.log(`  no false claims       ${pct(notOk, notN)}  (${notOk}/${notN})`)
 console.log(`  admits when unsure    ${pct(unsureOk, unsureN)}  (${unsureOk}/${unsureN})`)
 console.log(`  reply time            median ${times[Math.floor(times.length / 2)].toFixed(2)} ms, p95 ${times[Math.floor(times.length * 0.95)].toFixed(2)} ms (index built in ${engine.stats.buildMs.toFixed(1)} ms)`)
 
-// Full AI mode's guardrail: model replies the facts don't support must be rejected.
-const fuse = engine.ask('What did you do at Fusemachines?', {}).answer
-const guard: [string, string, boolean][] = [
-  ['grounded reply', 'I was an AI Engineering intern at Fusemachines Nepal from August to November 2026, on the Content Generation System backend.', true],
-  ['invented duration', 'I worked at Fusemachines for 18 months.', false],
-  ['unlisted skill', 'I built the backend with Django.', false],
-  ['wrong email', 'Email me at sudip@example.com.', false],
-  ['invented link', 'See https://example.com/sudip for more.', false],
-]
-let guardOk = 0
-for (const [name, reply, want] of guard) {
-  const got = check(reply, factsFor(fuse)).ok
-  if (got === want) guardOk++
-  else failures.push(`✗ guardrail: ${name} (got ${got ? 'accepted' : 'rejected'})`)
-}
-const lockOk = lockedToEngine(engine.ask('Do you know Django?', {}).answer) && !lockedToEngine(fuse)
-if (!lockOk) failures.push('✗ guardrail: unlisted skills must keep the engine’s exact reply')
-console.log(`  AI guardrail          ${guardOk + (lockOk ? 1 : 0)}/${guard.length + 1} checks`)
-if (failures.some((f) => f.includes('guardrail'))) console.log(failures.filter((f) => f.includes('guardrail')).join('\n'))
-
-const passed = guardOk === guard.length && lockOk && notOk === notN && unsureOk === unsureN && intentOk / intentN >= 0.9 && hasOk / hasN >= 0.9 && srcOk / srcN >= 0.85
+const passed = notOk === notN && unsureOk === unsureN && intentOk / intentN >= 0.9 && hasOk / hasN >= 0.9 && srcOk / srcN >= 0.85
 if (!passed) { console.error('\nBelow the quality bar.'); process.exit(1) }
