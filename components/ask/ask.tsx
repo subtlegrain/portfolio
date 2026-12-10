@@ -100,12 +100,10 @@ export function AskRoot() {
     requestAnimationFrame(() => d?.querySelector<HTMLTextAreaElement>('.chat-input')?.focus())
   }, [])
 
-  // The floating button appears once the page has scrolled past the first screen.
+  // The assistant button slides in shortly after the page loads and stays on the side.
   useEffect(() => {
-    const onScroll = () => setOrb(window.scrollY > window.innerHeight * 0.6)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const t = setTimeout(() => setOrb(true), 600)
+    return () => clearTimeout(t)
   }, [])
 
   useEffect(() => {
@@ -141,8 +139,8 @@ export function AskRoot() {
         aria-label="Chat about my work"
         tabIndex={orb ? 0 : -1}
       >
-        <Sparkle size={20} color="#fff" />
-        <span>Ask me</span>
+        <Avatar size={34} />
+        <span className="ask-orb-label">Ask my AI</span>
       </button>
       <dialog ref={ref} className="ask-dialog" aria-label="Chat about Sudip’s work" onClick={(e) => { if (e.target === ref.current) ref.current?.close() }}>
         {mounted ? <Chat request={request} onClose={() => ref.current?.close()} /> : null}

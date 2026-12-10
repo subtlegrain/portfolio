@@ -1,5 +1,4 @@
 import { CV_URL, EMAIL, GITHUB, LINKEDIN, PHOTO } from '@/lib/profile'
-import { HeroChat } from '@/components/ask/hero-chat'
 import { Sparkle } from './sparkle'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
@@ -19,7 +18,7 @@ export function AiProfile() {
       <div className="sheet">
         <StudioNav />
         <main id="main">
-          <section className="hero2" id="home" aria-labelledby="hero-title">
+          <section className="hero2 hero2--solo" id="home" aria-labelledby="hero-title">
             <div className="hero2-copy">
               <p className="hero2-hello">
                 <span className="hero2-face">
@@ -44,7 +43,6 @@ export function AiProfile() {
                 </span>
               </div>
             </div>
-            <HeroChat />
           </section>
 
           <section className="block" id="experience" aria-labelledby="exp-title">

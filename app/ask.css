@@ -15,14 +15,14 @@
 /* Dialog */
 html:has(.ask-dialog[open]) { overflow: hidden; }
 .ask-dialog {
-  padding: 0; margin: 6vh auto auto; width: min(820px, calc(100vw - 32px)); height: min(86vh, 820px);
+  padding: 0; margin: 0; inset: 16px 16px 16px auto; width: min(460px, calc(100vw - 32px)); height: auto; max-height: none;
   border: 2px solid var(--ink); border-radius: 16px; box-shadow: 8px 8px 0 var(--ink);
   background: #fff; color: var(--ink); overflow: hidden; font-family: var(--font); font-weight: 300; line-height: 1.55;
 }
-.ask-dialog[open] { display: flex; flex-direction: column; transform-origin: top left; }
+.ask-dialog[open] { position: fixed; display: flex; flex-direction: column; transform-origin: top left; }
 .ask-dialog.is-grown[open] { animation: ask-in .2s ease-out; }
-.ask-dialog::backdrop { background: rgba(45, 42, 53, .5); backdrop-filter: blur(3px); }
-@keyframes ask-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+.ask-dialog::backdrop { background: rgba(45, 42, 53, .22); }
+@keyframes ask-in { from { opacity: 0; transform: translateX(40px); } }
 
 /* Chat */
 .chat { display: flex; flex-direction: column; flex: 1; min-height: 0; background: #fff; }
@@ -41,6 +41,9 @@ html:has(.ask-dialog[open]) { overflow: hidden; }
 
 .chat-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: radial-gradient(circle at 1px 1px, #ece9f2 1px, transparent 0) 0 0 / 22px 22px; }
 .chat-log { display: grid; gap: 14px; padding: 18px clamp(12px, 4%, 30px) 22px; max-width: 720px; margin: 0 auto; }
+.ask-dialog .chat-log { padding: 16px 14px 20px; }
+.ask-dialog .msg-body { max-width: 92%; }
+.ask-dialog .chat-composer { width: calc(100% - 24px); margin-bottom: 12px; }
 .chat-day { justify-self: center; font-size: .74rem; font-weight: 500; color: var(--soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
 
 /* Messages and bubbles */
@@ -100,6 +103,9 @@ html:has(.ask-dialog[open]) { overflow: hidden; }
 .hero2-face img { display: block; width: 72px; max-width: none; height: auto; margin: 2px 0 0 -14px; }
 .hero2 h1 { margin-top: 18px; font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 600; max-width: 13ch; }
 .hero2-lede { margin-top: 20px; font-size: 1.12rem; font-weight: 300; color: var(--soft); max-width: 36em; }
+.hero2--solo { grid-template-columns: minmax(0, 1fr); }
+.hero2--solo h1 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); max-width: 17ch; }
+.hero2--solo .hero2-lede, .hero2--solo .hero2-proof { max-width: 760px; }
 .hero2-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 28px; border-top: 1.5px solid var(--line); }
 .hero2-proof li { display: grid; gap: 2px; padding: 14px 16px 0 0; }
 .hero2-proof li + li { padding-left: 16px; border-left: 1.5px solid var(--line); }
@@ -109,43 +115,21 @@ html:has(.ask-dialog[open]) { overflow: hidden; }
 .hero2-links { display: inline-flex; gap: 16px; margin-left: 6px; font-weight: 500; }
 .sk .hero2-links a { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 
-/* The live chat window in the hero */
-.hero-chat { display: grid; grid-template-rows: auto 1fr auto auto; gap: 12px; min-height: 440px; padding: 16px; border: 2px solid var(--ink); border-radius: 26px; background: #fff; box-shadow: 8px 8px 0 var(--ink); }
-.hero-chat-head { display: flex; align-items: center; gap: 12px; padding: 0 2px 12px; border-bottom: 1.5px solid var(--line); }
-.hero-chat-head div { display: grid; line-height: 1.25; }
-.hero-chat-head strong { font-weight: 600; font-size: 1.05rem; }
-.hero-chat-head span { font-size: .8rem; color: var(--soft); }
-.live-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(31, 143, 78, .5); animation: live 2s ease-out infinite; }
-@keyframes live { 70% { box-shadow: 0 0 0 7px rgba(31, 143, 78, 0); } 100% { box-shadow: 0 0 0 0 rgba(31, 143, 78, 0); } }
-.hero-chat-body { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: 250px; overflow: hidden; padding: 4px 2px; }
-.hero-chat-body .msg-body { max-width: 90%; }
-.hero-chat-body .bubble { font-size: .95rem; }
-.hc-past { display: flex; flex-direction: column; gap: 10px; opacity: .4; }
-.hc-past .bubble { animation: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.sk .hero-chat-input { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 6px 6px 16px; border: 2px solid var(--ink); border-radius: 20px; background: #fff; font: inherit; font-size: 1rem; text-align: left; color: var(--ink); cursor: text; transition: box-shadow .15s, transform .15s; }
-.sk .hero-chat-input:hover { box-shadow: 3px 3px 0 var(--orange); transform: translate(-1px, -1px); }
-.hc-placeholder { flex: 1; color: #9a95a6; }
-.hc-typing { flex: 1; font-weight: 400; }
-.hero-chat-send { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; flex: none; }
-.hero-chat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.sk .hero-chat-chips button { font: inherit; font-size: .8rem; color: var(--frame); background: #fff; border: 1.5px solid var(--lilac); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
-.sk .hero-chat-chips button:hover { background: #f4f0fb; border-color: var(--frame); }
-
 /* Floating button that opens the chat */
-.sk .ask-orb { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px 0 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-weight: 500; cursor: pointer; box-shadow: 4px 4px 0 var(--orange); transform: translateY(120%) scale(.6); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2, .9, .25, 1.2), opacity .2s; }
+.sk .ask-orb { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-weight: 500; cursor: pointer; box-shadow: 4px 4px 0 var(--orange); transform: translateY(120%) scale(.6); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2, .9, .25, 1.2), opacity .2s; }
 .sk .ask-orb.is-shown { transform: none; opacity: 1; pointer-events: auto; }
+.sk .ask-orb .persona-avatar { border-color: #fff; }
 .sk .ask-orb:hover { box-shadow: 6px 6px 0 var(--orange); }
 html:has(.ask-dialog[open]) .ask-orb { opacity: 0; pointer-events: none; }
 
 @media (max-width: 980px) {
   .hero2 { grid-template-columns: 1fr; }
   .hero2 h1 { max-width: 16ch; }
-  .hero-chat { min-height: 400px; }
 }
 @media (max-width: 760px) {
   .sk .nav-links .nav-ask { display: none; }
   .sk .nav-ask--compact { display: inline-flex; margin-left: auto; }
-  .ask-dialog { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  .ask-dialog { inset: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
   .msg-body { max-width: 92%; }
   .chat-composer { width: calc(100% - 20px); margin-bottom: 10px; }
   .chat--embedded { height: 78vh; min-height: 460px; }
@@ -153,9 +137,8 @@ html:has(.ask-dialog[open]) .ask-orb { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) {
   .hero2-proof { grid-template-columns: 1fr; }
   .hero2-proof li + li { padding-left: 0; border-left: 0; }
-  .hero-chat { padding: 12px; box-shadow: 5px 5px 0 var(--ink); }
-  .sk .ask-orb span { display: none; }
-  .sk .ask-orb { padding: 0; width: 52px; justify-content: center; right: 16px; bottom: 16px; }
+  .sk .ask-orb .ask-orb-label { display: none; }
+  .sk .ask-orb { padding: 0; width: 56px; height: 56px; justify-content: center; right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ask-dialog[open], .bubble, .msg-actions, .chat-quick, .caret, .dots i, .live-dot, .ask-orb { animation: none; transition: none; }
