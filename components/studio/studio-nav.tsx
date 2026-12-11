@@ -2,27 +2,24 @@
 
 import { useEffect, useState } from 'react'
 import { AskButton, AskRoot } from '@/components/ask/ask'
-import { Sparkle } from './sparkle'
 
 export type NavItem = { href: string; label: string }
 
 export const siteNav: NavItem[] = [
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#capabilities', label: 'Skills' },
-  { href: '/#education', label: 'Education' },
+  { href: '/#work', label: 'Work' },
+  { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'Case study' },
+  { href: '/#experience', label: 'Experience' },
 ]
 
 export function StudioNav({
   items = siteNav,
-  cta = { href: '/#contact', label: 'Contact me' },
+  cta = { href: '/#contact', label: 'Contact' },
   active,
 }: {
   items?: NavItem[]
   cta?: NavItem
   active?: string
-  split?: number
 }) {
   const [open, setOpen] = useState(false)
 
@@ -36,17 +33,12 @@ export function StudioNav({
   return (
     <header className="nav">
       <a className="nav-name" href="/" aria-label="Sudip Khatri, home">
-        <Sparkle size={26} color="#ffb35c" />
+        <i aria-hidden="true" />
         Sudip Khatri
       </a>
       <nav aria-label="Main" className={open ? 'nav-links is-open' : 'nav-links'} id="nav-links">
         {items.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            aria-current={active === item.href ? 'page' : undefined}
-            onClick={() => setOpen(false)}
-          >
+          <a key={item.href} href={item.href} aria-current={active === item.href ? 'page' : undefined} onClick={() => setOpen(false)}>
             {item.label}
           </a>
         ))}

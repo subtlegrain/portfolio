@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { AskPageClient } from '@/components/ask/ask-page'
-import { StudioFooter } from '@/components/studio/studio-footer'
-import { StudioNav } from '@/components/studio/studio-nav'
+import { SiteFrame } from '@/components/studio/site-frame'
 import { getSiteUrl } from '@/lib/site'
 
 const title = 'Ask about my work'
@@ -17,19 +16,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="sk">
-      <a className="skip" href="#main">Skip to content</a>
-      <div className="sheet">
-        <StudioNav />
-        <main id="main">
-          <section className="ask-page-hero">
-            <h1>Ask about my work</h1>
-            <p>Chat about my experience, projects and skills. It answers only from what’s on this site, and nothing you type leaves your browser.</p>
-          </section>
-          <AskPageClient />
-        </main>
-        <StudioFooter />
+    <SiteFrame active="/ask">
+      <section className="wrap page-head">
+        <h1>Ask about my work</h1>
+        <p>It answers only from what’s on this site, shows how it ranked each answer, and nothing you type leaves your browser.</p>
+      </section>
+      <div className="wrap">
+        <AskPageClient />
       </div>
-    </div>
+    </SiteFrame>
   )
 }

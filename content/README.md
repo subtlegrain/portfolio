@@ -9,7 +9,7 @@ Each file starts with frontmatter:
 ```
 ---
 id: short-unique-id
-type: bio | experience | project | education | skills | faq
+type: bio | experience | project | education | skills | faq | post
 title: Shown as the source name
 url: /page#anchor          (where "Open" takes the visitor)
 tags: [extra words people might search for]

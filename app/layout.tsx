@@ -1,29 +1,21 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Serif, Lexend, Manrope } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
 import './studio.css'
 import './ask.css'
 
-const instrumentSerif = Instrument_Serif({
+const geist = Geist({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
+  weight: ['400', '500', '600'],
+  variable: '--font-geist',
   display: 'swap',
 })
 
-const manrope = Manrope({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-manrope',
-  display: 'swap',
-})
-
-const lexend = Lexend({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-lexend',
+  weight: ['400', '500'],
+  variable: '--font-geist-mono',
   display: 'swap',
 })
 
@@ -39,14 +31,14 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
-  keywords: ['web design Pokhara', 'website for hotel Pokhara', 'cafe website Nepal', 'trekking agency website', 'Sudip Khatri'],
+  keywords: ['Sudip Khatri', 'AI engineer Nepal', 'LLM applications', 'RAG', 'Python backend developer', 'FastAPI', 'LangGraph'],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Sudip Khatri, websites for Pokhara businesses' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Sudip Khatri, AI engineer and Python backend developer' }],
     ...(siteUrl ? { url: '/' } : {}),
   },
   twitter: {
@@ -70,14 +62,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#7a63a8' },
-    { media: '(prefers-color-scheme: dark)', color: '#7a63a8' },
+    { media: '(prefers-color-scheme: light)', color: '#e9eaec' },
+    { media: '(prefers-color-scheme: dark)', color: '#141517' },
   ],
 }
 
 const themeScript = `(function(){try{var stored=window.localStorage.getItem('sk-theme');var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=stored==='light'||stored==='dark'?stored:(prefersDark?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='light';}})();`
-
-const neuralScript = `(function(){try{var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var done=false;var raw=window.sessionStorage.getItem('sk-neural-reveal');if(raw){try{var cached=JSON.parse(raw);done=!!(cached&&cached.version===1&&cached.decoded==='SUDIP KHATRI');}catch(e){}}document.documentElement.dataset.neural=(reduced||done)?'done':'fresh';}catch(e){document.documentElement.dataset.neural='fresh';}})();`
 
 export default function RootLayout({
   children,
@@ -87,12 +77,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${manrope.variable} ${lexend.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: neuralScript }} />
       </head>
       <body>
         {children}

@@ -2,7 +2,7 @@
 id: skills
 type: skills
 title: Skills and tools
-url: /ai#capabilities
+url: /#capabilities
 tags: [skills, stack, tools, technologies, tech, know, experience with, languages, frameworks]
 ---
 ## LLM applications and agents

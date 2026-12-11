@@ -173,7 +173,7 @@ export function createEngine() {
         return { kind: 'direct', text: `Mostly LLM applications, retrieval and Python backends:\n\n${bullets(ps.map((p) => `**${p.section}**: ${p.text}`))}`, actions: [link('See my skills', '/#capabilities'), cv], sources: src(ps[0]), confidence: 0.93 }
       }
       case 'projects': {
-        const docs = ['cgs', 'cover-letter', 'ask-engine'].map(first).filter(Boolean) as SourcePassage[]
+        const docs = ['cgs', 'hotel-pms', 'ask-engine', 'cover-letter'].map(first).filter(Boolean) as SourcePassage[]
         return { kind: 'direct', text: `Here's what I've built:\n\n${bullets(docs.map((d) => `**${d.title}**: ${sentences(d.text)[0]}`))}`, actions: [link('Read the CGS case study', '/about')], sources: docs.flatMap(src), confidence: 0.92 }
       }
       case 'cv':

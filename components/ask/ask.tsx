@@ -53,7 +53,7 @@ export function AskButton({ compact = false }: { compact?: boolean }) {
       aria-label="Chat about my work"
       aria-keyshortcuts="Control+K Meta+K"
     >
-      {compact ? <Sparkle size={16} /> : <><Sparkle size={14} /><span>Ask</span><kbd>{shortcut}</kbd></>}
+      {compact ? <span>Ask</span> : <><Sparkle size={14} /><span>Ask</span><kbd>{shortcut}</kbd></>}
     </button>
   )
 }

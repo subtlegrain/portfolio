@@ -1,0 +1,24 @@
+/* The case study's older tokens, mapped onto the site design system (studio.css). */
+.sk .case-study-site {
+  --surface: var(--paper);
+  --bg-elevated: var(--paper);
+  --ink-soft: var(--ink);
+  --muted: var(--soft);
+  --faint: var(--soft);
+  --inverse: var(--bg);
+  --inverse-bg: var(--ink);
+  --spotlight: color-mix(in srgb, var(--ink) 7%, transparent);
+  --focus: var(--accent);
+  --font-display: var(--font);
+  --font-body: var(--font);
+  --font-mono: var(--mono);
+  --radius: 10px;
+  --header-height: 0px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.sk .case-study-site h1, .sk .case-study-site h2, .sk .case-study-site h3, .sk .case-study-site h4 { font-family: var(--font); font-weight: 600; letter-spacing: -.02em; font-style: normal; }
+.sk .case-study-site em { font-style: normal; }
+/* No tracked capital labels: sentence case, normal spacing. */
+.sk .case-study-site * { text-transform: none; letter-spacing: normal; }
+.sk .case-study-site h1, .sk .case-study-site h2, .sk .case-study-site h3 { letter-spacing: -.02em; }
