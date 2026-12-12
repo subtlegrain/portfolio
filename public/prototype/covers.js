@@ -41,7 +41,7 @@ function ask(){
   <text x="140" y="152" style="${M}" font-size="34" fill="${INK}">how does cgs combine dense and sparse search?</text><rect x="1250" y="120" width="16" height="40" fill="${HOT}" class="ask-caret"/>
   ${ps.map((p,i)=>`<g transform="translate(90 ${260+i*76})"><text y="34" style="${M}" font-size="24" fill="${INK}" opacity=".7">${p[0]}</text><rect x="300" y="8" width="${p[1]*900}" height="36" rx="18" fill="${i?INK:HOT}" opacity="${i?.85-i*.13:1}" class="ask-bar" style="animation-delay:${i*.12}s"/><text x="${320+p[1]*900}" y="34" style="${M}" font-size="22" fill="${INK}">${p[2]}</text></g>`).join('')}
   <g transform="translate(90 670)"><rect width="900" height="230" rx="20" fill="${INK}"/><text x="40" y="70" style="font-family:'Switzer',sans-serif" font-size="32" fill="${PAPER}">Retrieval runs two paths and fuses them:</text><text x="40" y="114" style="font-family:'Switzer',sans-serif" font-size="32" fill="${PAPER}">dense pgvector search and full-text search.</text><rect x="40" y="152" width="300" height="46" rx="23" fill="none" stroke="${PAPER}" stroke-opacity=".5"/><text x="64" y="183" style="${M}" font-size="20" fill="${PAPER}">↳ CGS case study</text></g>
-  <text x="1510" y="840" text-anchor="end" style="${D}" font-size="220" fill="${INK}">49/49</text><text x="1505" y="895" text-anchor="end" style="${M}" font-size="26" fill="${INK}">checks passed · no model</text>`;
+  <text x="1510" y="840" text-anchor="end" style="${D}" font-size="220" fill="${INK}">53/53</text><text x="1505" y="895" text-anchor="end" style="${M}" font-size="26" fill="${INK}">checks passed · no model</text>`;
 }
 function letter(){
   return `<rect width="1600" height="1000" fill="#dcd9d1"/>

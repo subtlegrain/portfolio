@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sudip Khatri · home prototype</title>
 <meta name="robots" content="noindex">
 <script src="covers.js"></script>
+<script type="module">import { createEngine } from "./ask/ask/engine.js"; window.ASKENGINE = createEngine(); dispatchEvent(new Event("ask-ready"));</script>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Switzer;src:url(fonts/switzer-400.woff2) format('woff2');font-weight:400}
@@ -282,6 +283,14 @@ body.c-spot .ghost{opacity:.08}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
 .acts{display:flex;gap:6px;opacity:.75}
 .acts button{font-family:var(--mono);font-size:11px;padding:5px 9px;border-radius:8px;color:var(--dim)}.acts button:hover{background:var(--bg);color:var(--ink)}
+.acts2{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.acts2 a{display:inline-flex;align-items:center;gap:8px;background:#0b0b0a;color:#ece8df;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;transition:transform .25s var(--ease)}
+.acts2 a:hover{transform:translateY(-2px)}
+.acts2 a.email{background:var(--hot);color:#fff}
+.follow{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.follow button{border:1px dashed var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:var(--dim);transition:color .2s,border-color .2s}
+.follow button:hover{color:var(--ink);border-color:var(--ink);border-style:solid}
+.body a{color:var(--hot);text-decoration:underline;text-underline-offset:3px}
 .composer{display:flex;gap:10px;align-items:center;margin:0 max(20px,calc(50% - 380px)) 8px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:999px;background:var(--bg);transition:border-color .2s}
 .composer:focus-within{border-color:var(--ink)}
 .composer input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;padding:8px 0}
@@ -376,7 +385,7 @@ body.c-spot .torch{opacity:1}
   <article class="dcard" data-p="1"><div><span class="k">02 / Personal project / 2026</span><h3>Hotel PMS for Nepal</h3><p>Multi-tenant hotel software where the database enforces the rules: row-level security per hotel, idempotent commands, an append-only ledger.</p>
     <div class="stats"><div><div class="odo" data-v="563"></div><small>tests</small></div><div><div class="odo" data-v="400"></div><small>commits in three weeks</small></div></div><button class="pill open" data-p="1" style="background:#ece8df;color:#151412;box-shadow:none">Open case study</button></div><div class="shot" data-cover="1"></div></article>
   <article class="dcard" data-p="2"><div><span class="k">03 / This site / 2026</span><h3>Ask, a retrieval engine</h3><p>Search and answers in the browser with no model, so it cites its sources or admits it doesn't know. Graded on every build.</p>
-    <div class="stats"><div><div class="odo" data-v="49"></div><small>of 49 evals pass</small></div><div><div class="odo" data-v="0"></div><small>server calls</small></div></div><button class="pill black open" data-p="2">Open case study</button></div><div class="shot" data-cover="2"></div></article>
+    <div class="stats"><div><div class="odo" data-v="53"></div><small>of 53 evals pass</small></div><div><div class="odo" data-v="0"></div><small>server calls</small></div></div><button class="pill black open" data-p="2">Open case study</button></div><div class="shot" data-cover="2"></div></article>
   <div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div>
 </div></section>
 
@@ -393,16 +402,16 @@ body.c-spot .torch{opacity:1}
 <div class="key" data-l="LangGraph · FastAPI · pgvector"><div class="img" data-cover="0"></div><svg class="glyph" viewBox="0 0 56 56"><circle cx="14" cy="28" r="6"/><circle cx="42" cy="14" r="6"/><circle cx="42" cy="42" r="6"/><path d="M20 26l16-9M20 30l16 9"/></svg><b>Agents &amp; graphs</b></div>
 <div class="key" data-l="Row-level security · append-only ledger"><div class="img" data-cover="1"></div><svg class="glyph" viewBox="0 0 56 56"><path d="M10 16c0-4 36-4 36 0v24c0 4-36 4-36 0z"/><path d="M10 16c0 4 36 4 36 0M10 28c0 4 36 4 36 0"/></svg><b>Postgres</b></div>
 <div class="key" data-l="BM25F · hybrid · RRF k = 60"><div class="img" data-cover="2"></div><svg class="glyph" viewBox="0 0 56 56"><circle cx="24" cy="24" r="12"/><path d="M33 33l12 12"/></svg><b>Retrieval</b></div>
-<div class="key" data-l="49 / 49 evals · graded on every build"><div class="img" data-cover="2"></div><svg class="glyph" viewBox="0 0 56 56"><path d="M14 8h28v40l-5-3-5 3-4-3-5 3-5-3-4 3z"/><path d="M20 18h16M20 26h16M20 34h9"/></svg><b>Evals</b></div>
+<div class="key" data-l="53 / 53 evals · graded on every build"><div class="img" data-cover="2"></div><svg class="glyph" viewBox="0 0 56 56"><path d="M14 8h28v40l-5-3-5 3-4-3-5 3-5-3-4 3z"/><path d="M20 18h16M20 26h16M20 34h9"/></svg><b>Evals</b></div>
 </div></section>
 
 <section id="receipts"><div class="rcpt">
-  <div class="copy"><h2>Answers with receipts</h2><p>Every build of this site runs the agent against 49 questions and prints the result. Scroll here and it prints live; click the paper to tear it off.</p></div>
+  <div class="copy"><h2>Answers with receipts</h2><p>Every build of this site runs the agent against 53 questions and prints the result. Scroll here and it prints live; click the paper to tear it off.</p></div>
   <div class="printer"><div class="paperwrap" id="pw"><div class="paper" id="paper">
     <div class="c">ASK ENGINE · EVAL RUN</div><div class="c">Kathmandu · build #214</div><hr>
-    <div class="row2"><span>Intent accuracy</span><span>35/35</span></div><div class="row2"><span>Right source in top 3</span><span>18/18</span></div><div class="row2"><span>Reply has the facts</span><span>38/38</span></div><div class="row2"><span>No false claims</span><span>4/4</span></div><div class="row2"><span>Admits when unsure</span><span>4/4</span></div><hr>
-    <div class="row2"><span>Median answer</span><span>0.14 ms</span></div><div class="row2"><span>Server calls</span><span>0</span></div><hr>
-    <div class="big">49 / 49</div><div class="c">CHECKS PASSED</div><div class="bar"></div><div class="c">thank you for reading the receipts</div>
+    <div class="row2"><span>Intent accuracy</span><span>38/38</span></div><div class="row2"><span>Right source in top 3</span><span>11/11</span></div><div class="row2"><span>Reply has the facts</span><span>42/42</span></div><div class="row2"><span>No false claims</span><span>6/6</span></div><div class="row2"><span>Admits when unsure</span><span>4/4</span></div><hr>
+    <div class="row2"><span>Median answer</span><span>0.08 ms</span></div><div class="row2"><span>Server calls</span><span>0</span></div><hr>
+    <div class="big">53 / 53</div><div class="c">CHECKS PASSED</div><div class="bar"></div><div class="c">thank you for reading the receipts</div>
     <span class="stamp" id="stamp">PASSED</span></div></div>
     <div class="device"><span class="mono">receipt printer</span><span class="led" id="led"></span></div></div>
 </div></section>
@@ -431,7 +440,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cla
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=[{t:'Content generation system',m:'Fusemachines Nepal · 2026 · AI engineering intern',img:'/projects/cgs.png',x:'An asynchronous backend that turns an instructor\'s brief and reference PDFs into structured course content for an LMS, in six stages from brief to LMS. Hybrid retrieval fuses dense pgvector search and PostgreSQL full-text search with Reciprocal Rank Fusion (k = 60).'},
 {t:'Hotel PMS for Nepal',m:'Personal project · 2026',img:'/blog/hotel-pms/01-rooms-board.png',x:'Multi-tenant hotel software where the database enforces the rules: row-level security per hotel, idempotent commands, an append-only ledger and encrypted guest data. 563 tests.'},
-{t:'Ask, a retrieval engine',m:'This site · 2026',img:'/projects/ask.png',x:'A search-and-answer engine that runs in your browser with no model and no server. It cites its sources or admits it doesn\'t know, and it is graded on 49 questions on every build.'},
+{t:'Ask, a retrieval engine',m:'This site · 2026',img:'/projects/ask.png',x:'A search-and-answer engine that runs in your browser with no model and no server. It cites its sources or admits it doesn\'t know, and it is graded on 53 questions on every build.'},
 {t:'Cover-letter generator',m:'Sanima Bank · 2026',img:'',x:'A cover-letter generator on the Gemini API that reads a PDF CV and a job description and drafts a tailored letter.'}];
 // switcher
 $$('.switch [data-s]').forEach(b=>b.onclick=()=>{document.body.dataset.surface=b.dataset.s;$$('.switch [data-s]').forEach(x=>x.classList.toggle('on',x===b))});
@@ -483,58 +492,57 @@ async function printReceipt(){if(printed)return;printed=true;const lines=[...pap
  pw.style.height=paper.offsetHeight+'px';led.classList.remove('on');setTimeout(()=>$('#stamp').classList.add('on'),250)}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)printReceipt()}),{threshold:.5}).observe($('.printer'));
 paper.onclick=()=>{paper.animate([{transform:'none'},{transform:'translate(60px,-120px) rotate(14deg)',opacity:0}],{duration:700,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).finished.then(()=>{pw.style.transition='none';pw.style.height=0;paper.getAnimations().forEach(a=>a.cancel());$('#stamp').classList.remove('on');void pw.offsetWidth;pw.style.transition='';printed=false;setTimeout(printReceipt,400)})};
-// chat agent: answers come from the site's own content; the real site wires this to the Ask engine
-const KB=[
- {k:/fusemach|intern|cgs|content gen|course|lms|langgraph|job|work(ed)? at|experience/i,
-  think:[['tokenise','<b>6</b> tokens, 2 stop words dropped'],['expand','+ <b>internship, course content</b>'],['rank','46 passages · top <b>cgs / overview</b> <span class="hot">2.41</span>'],['cite','confidence <b>0.90</b>']],
-  a:"I was an **AI engineering intern at Fusemachines Nepal** in 2026. I worked on the **Content Generation System**, an asynchronous backend that turns an instructor's brief and reference PDFs into structured course content for an LMS.\n\n- **Pipeline:** six stages, from brief to the LMS\n- **Stack:** FastAPI, LangGraph, Pydantic, PostgreSQL and pgvector\n- **Retrieval:** dense and full-text search fused with Reciprocal Rank Fusion (k = 60)",
-  src:[['CGS case study',0],['Experience','#contact']]},
- {k:/hotel|pms|secur|rls|row.level|ledger|tenant|guest/i,
-  think:[['tokenise','<b>5</b> tokens'],['expand','+ <b>row-level security, tenant</b>'],['rank','46 passages · top <b>pms / security</b> <span class="hot">2.63</span>'],['cite','confidence <b>0.94</b>']],
-  a:"The database enforces the rules, not just the app.\n\n- **Row-level security** in PostgreSQL keeps each hotel's data separate\n- **Idempotent commands**, so a retried request never books twice\n- An **append-only ledger** for money, so nothing is edited after the fact\n- **Encrypted** guest data\n\nIt has **563 tests**.",
-  src:[['Hotel PMS case study',1],['Blog: building a hotel PMS','#']]},
- {k:/\bask\b|llm|model|gpt|engine|retriev|bm25|this site|how do you work|eval/i,
-  think:[['tokenise','<b>5</b> tokens'],['expand','+ <b>language model, retrieval</b>'],['rank','46 passages · top <b>ask / engine</b> <span class="hot">2.55</span>'],['cite','confidence <b>0.92</b>']],
-  a:"No. I don't use a language model. I'm a **retrieval engine written in TypeScript** that runs entirely in your browser.\n\n- **BM25F** ranks the site's 46 passages for your question\n- The reply is built from the **best sentences of the top passage**, with its source\n- If nothing matches well enough, I **say I don't know**\n\nI'm graded on **49 questions** on every build and currently pass all 49.",
-  src:[['Ask case study',2],['Evals','#receipts']]},
- {k:/stack|skill|tech|python|typescript|language|tools|know/i,
-  think:[['tokenise','<b>3</b> tokens'],['expand','+ <b>skills, tools</b>'],['rank','46 passages · top <b>about / skills</b> <span class="hot">2.12</span>'],['cite','confidence <b>0.88</b>']],
-  a:"Mostly **Python** and **TypeScript**.\n\n- **AI and retrieval:** LangGraph, RAG, hybrid search, pgvector, evals\n- **Backend:** FastAPI, Pydantic, PostgreSQL\n- **Front end:** TypeScript and Next.js, which this site is built with",
-  src:[['About','#top'],['CGS case study',0]]},
- {k:/hire|role|open to|available|job search|contact|email|remote|work with/i,
-  think:[['tokenise','<b>4</b> tokens'],['expand','+ <b>availability, contact</b>'],['rank','46 passages · top <b>about / now</b> <span class="hot">2.30</span>'],['cite','confidence <b>0.91</b>']],
-  a:"Yes. I'm finishing a **three-month AI internship** and looking for my **first full-time role** in AI engineering, LLM applications or Python backends, **remote or in Kathmandu**.\n\nThe quickest way to reach me is email.",
-  src:[['Contact','#contact']]}];
-const UNSURE={think:[['tokenise','tokens ok'],['expand','no strong matches'],['rank','46 passages · best <b>0.31</b>, below the 0.6 bar'],['cite','<span class="hot">nothing to cite</span>']],
-  a:"I don't know that one. I only answer from the pages on this site, and nothing here covers it well enough to quote.\n\nTry asking about **my projects**, **my stack**, or **whether I'm open to roles**.",src:[]};
+// chat agent: the real Ask engine from lib/ask, compiled to plain JS. Retrieval only, no model, runs in the browser.
+const engineReady=new Promise(r=>{if(window.ASKENGINE)r(window.ASKENGINE);else addEventListener('ask-ready',()=>r(window.ASKENGINE),{once:true})});
+let actx={};
 const thread=$('#thread'),form=$('#composer'),input=$('#q'),send=$('#send');let gen=null;
+const AVI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg>';
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function md(t){const out=[];let list=null;t.split('\n').forEach(line=>{const b=esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*\*(.*)$/,'<strong>$1</strong>');
-  if(/^- /.test(line)){if(!list){list=[];out.push(list)}list.push('<li>'+b.slice(2)+'</li>')}else{list=null;if(line.trim())out.push('<p>'+b+'</p>')}});
+// site links -> prototype case pages where we have them
+const CASE_OF=u=>/\/work\/ask/.test(u)?2:/\/work\/hotel-pms/.test(u)?1:/^\/about/.test(u)?0:null;
+function md(t){const out=[];let list=null;t.split('\n').forEach(line=>{let b=esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*\*(.*)$/,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>');
+  if(/^\s*[-•] /.test(line)){if(!list){list=[];out.push(list)}list.push('<li>'+b.replace(/^\s*[-•] /,'')+'</li>')}else{list=null;if(line.trim())out.push('<p>'+b+'</p>')}});
   return out.map(x=>Array.isArray(x)?'<ul>'+x.join('')+'</ul>':x).join('')}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const toBottom=()=>thread.scrollTop=thread.scrollHeight;
+function linkFor(label,href,cls){const a=document.createElement('a');a.className=cls;a.textContent=label;const k=CASE_OF(href);
+ if(k!=null){a.href='#';a.addEventListener('click',e=>{e.preventDefault();closeAgent();openCase(k,e)})}
+ else if(/^\/#contact/.test(href)){a.href='#contact';a.addEventListener('click',()=>closeAgent())}
+ else{a.href=href;if(/^https?:/.test(href))a.target='_blank'}
+ return a}
+function thinkLines(tr,a){const L=[];
+ L.push(['read',tr.tokens.length?`<b>${tr.tokens.length}</b> key words · ${tr.tokens.slice(0,6).map(t=>esc(t.stem)).join(' ')}${tr.tokens.some(t=>t.note)?' · <span class="hot">typo fixed</span>':''}`:'only common words, so it reads the phrasing']);
+ L.push(['expand',tr.expansions.length?'+ '+tr.expansions.slice(0,4).map(x=>`<b>${esc(x.term)}</b>`).join(', '):'nothing to add']);
+ if(tr.intents[0])L.push(['intent',`<b>${esc(tr.intents[0].intent)}</b> ${tr.intents[0].score.toFixed(1)}`]);
+ L.push(['rank',tr.hits[0]?`${tr.passages} passages · top <b>${esc(tr.hits[0].title)}</b> <span class="hot">${tr.hits[0].score.toFixed(2)}</span>`:`${tr.passages} passages · nothing scored`]);
+ L.push(['answer',a.kind==='unsure'?`<span class="hot">not sure, so it won't guess</span> · ${a.confidence.toFixed(2)}`:`${esc(a.kind)} · confidence <b>${a.confidence.toFixed(2)}</b>`]);
+ return L}
 async function ask(q){
  if(gen)return;q=q.trim();if(!q)return;$('#empty')?.remove();input.value='';
  thread.insertAdjacentHTML('beforeend',`<div class="msg me"><div>${esc(q)}</div></div>`);
- const hit=KB.find(x=>x.k.test(q))||UNSURE;
- const m=document.createElement('div');m.className='msg bot';m.innerHTML=`<span class="av"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></span><div><details class="think live" open><summary><span class="chev">›</span><span class="lbl">Searching 46 passages…</span></summary><ol></ol></details><div class="body"></div><div class="cites"></div></div>`;
+ const m=document.createElement('div');m.className='msg bot';m.innerHTML=`<span class="av">${AVI}</span><div><details class="think live" open><summary><span class="chev">›</span><span class="lbl">Searching my pages…</span></summary><ol></ol></details><div class="body"></div><div class="cites"></div></div>`;
  thread.append(m);toBottom();const ol=m.querySelector('ol'),body=m.querySelector('.body'),think=m.querySelector('.think');
  let stop=false;gen={stop:()=>stop=true};send.classList.add('stop');
- const t0=performance.now();
- for(const [k,v] of hit.think){if(stop)break;await wait(reduced?0:380);ol.insertAdjacentHTML('beforeend',`<li>${k} · ${v}</li>`);toBottom()}
- const secs=((performance.now()-t0)/1000).toFixed(1);think.classList.remove('live');think.querySelector('.lbl').textContent=`Thought for ${secs}s`;await wait(reduced?0:250);think.open=false;
- let shown='';const words=hit.a.split(/(\s+)/);
- for(const w of words){if(stop)break;shown+=w;body.innerHTML=md(shown)+'<span class="caret"></span>';if(/\S/.test(w)){toBottom();await wait(reduced?0:14+Math.random()*38)}}
+ const eng=await engineReady;const {answer:a,context}=eng.ask(q,actx);actx=context;const tr=a.trace;
+ for(const [k,v] of thinkLines(tr,a)){if(stop)break;await wait(reduced?0:300);ol.insertAdjacentHTML('beforeend',`<li>${k} · ${v}</li>`);toBottom()}
+ think.classList.remove('live');think.querySelector('.lbl').textContent=`Searched ${tr.passages} passages in ${tr.ms<1?tr.ms.toFixed(2):tr.ms.toFixed(1)} ms`;await wait(reduced?0:250);think.open=false;
+ let shown='';const words=a.text.split(/(\s+)/);
+ for(const w of words){if(stop)break;shown+=w;body.innerHTML=md(shown)+'<span class="caret"></span>';if(/\S/.test(w)){toBottom();await wait(reduced?0:12+Math.random()*30)}}
  body.innerHTML=md(stop?shown+' …':shown);
- const cites=m.querySelector('.cites');hit.src.forEach(([label,target],i)=>{const a=document.createElement('a');a.href=typeof target==='number'?'#':target;a.textContent='↳ '+label;a.style.animationDelay=i*.1+'s';if(typeof target==='number')a.addEventListener('click',e=>{e.preventDefault();closeAgent();openCase(target,e)});cites.append(a)});
+ body.querySelectorAll('a[href]').forEach(x=>{const k=CASE_OF(x.getAttribute('href'));if(k!=null)x.addEventListener('click',e=>{e.preventDefault();closeAgent();openCase(k,e)})});
+ const cites=m.querySelector('.cites');
+ a.sources.forEach((src,i)=>{const el=linkFor('↳ '+(src.section?src.section:src.title),src.url,'');el.style.animationDelay=i*.08+'s';cites.append(el)});
+ if(a.actions.length){const row=document.createElement('div');row.className='acts2';a.actions.forEach(x=>row.append(linkFor(x.label,x.href,'act '+x.kind)));m.lastElementChild.append(row)}
+ if(a.followups.length){const row=document.createElement('div');row.className='follow';a.followups.forEach(f=>{const b=document.createElement('button');b.textContent=f;b.onclick=()=>ask(f);row.append(b)});m.lastElementChild.append(row)}
  m.lastElementChild.insertAdjacentHTML('beforeend','<div class="acts"><button data-a="copy">Copy</button><button data-a="again">Ask again</button></div>');
- m.querySelector('[data-a=copy]').onclick=e=>{navigator.clipboard?.writeText(hit.a.replace(/\*\*/g,''));e.target.textContent='Copied'};
+ m.querySelector('[data-a=copy]').onclick=e=>{navigator.clipboard?.writeText(a.text.replace(/\*\*/g,''));e.target.textContent='Copied'};
  m.querySelector('[data-a=again]').onclick=()=>ask(q);
  gen=null;send.classList.remove('stop');toBottom()}
 form.addEventListener('submit',e=>{e.preventDefault();if(gen){gen.stop();return}ask(input.value)});
-$$('.sugg button').forEach(b=>b.onclick=()=>ask(b.textContent));
-$('#chatnew').onclick=()=>{if(gen)gen.stop();thread.innerHTML=`<div class="empty" id="empty"><h3>What do you want to know?</h3><div class="sugg">${['What did you do at Fusemachines?','How is the hotel PMS secured?','Does the Ask engine use an LLM?',"What's your stack?",'Are you open to roles?'].map(t=>`<button>${t}</button>`).join('')}</div></div>`;$$('.sugg button').forEach(b=>b.onclick=()=>ask(b.textContent))};
+const SUGG=['Who are you?','What did you do at Fusemachines?','How is the hotel PMS secured?','Does the Ask engine use an LLM?',"What's your stack?",'Are you open to roles?'];
+function emptyState(){thread.innerHTML=`<div class="empty" id="empty"><h3>What do you want to know?</h3><div class="sugg">${SUGG.map(t=>`<button>${t}</button>`).join('')}</div></div>`;$$('.sugg button').forEach(b=>b.onclick=()=>ask(b.textContent))}
+emptyState();
+$('#chatnew').onclick=()=>{if(gen)gen.stop();actx={};emptyState()};
 // case overlay: T6 circle open, T2 curtain close
 const cs=$('#case');
 let curCase=0;
