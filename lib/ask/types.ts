@@ -1,6 +1,6 @@
 /** Shared types for the Ask engine. */
 
-export type PassageType = 'bio' | 'experience' | 'project' | 'education' | 'skills' | 'faq' | 'contact'
+export type PassageType = 'bio' | 'experience' | 'project' | 'education' | 'skills' | 'faq' | 'contact' | 'post'
 
 /** One searchable passage, as compiled from content/*.md or generated from lib/profile.ts. */
 export type SourcePassage = {
@@ -33,7 +33,7 @@ export type Hit = {
 }
 
 export type Intent =
-  | 'greeting' | 'howareyou' | 'thanks' | 'bye' | 'interest' | 'salary' | 'contact' | 'location' | 'languages'
+  | 'greeting' | 'thanks' | 'bye' | 'contact' | 'location' | 'languages'
   | 'about' | 'pitch' | 'hire' | 'experience' | 'education' | 'skill_check' | 'skills' | 'projects' | 'cv'
   | 'engine' | 'search'
 

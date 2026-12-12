@@ -11,16 +11,13 @@ type Rule = { intent: Intent; re: RegExp; w: number }
 
 const RULES: Rule[] = [
   { intent: 'greeting', re: /^(hi+|hello+|hey+|namaste|namaskar|hola|yo|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/, w: 3 },
-  { intent: 'howareyou', re: /\bhow (are|r) (you|u)\b|\bhow('?s| is) it going\b|\bwhat'?s up\b|\bhow do you do\b|\bkasto (cha|chha)\b/, w: 3.4 },
-  { intent: 'interest', re: /\b(want|like|love|interested|keen|open) to (work|join|collaborate) (with|for) (us|our|me|my)\b|\bwork (with|for) us\b|\bjoin (us|our team|my team)\b|\b(are|r) (you|u) interested\b|\bcan we (talk|chat|schedule|set up|have)\b|\b(schedule|set up|book) (a |an )?(call|interview|meeting|chat)\b|\binterview\b|\bwe(?:'re| are) hiring\b|\bwe have (a|an) (role|opening|position|job)\b|\bwould you (consider|be interested)\b|\b(job )?offer\b/, w: 4.4 },
-  { intent: 'salary', re: /\b(salary|salaries|compensation|ctc|pay expectations?|expected pay|expected salary|how much do you (charge|expect|want)|stipend|package expectation)\b/, w: 4.6 },
   { intent: 'thanks', re: /\b(thanks|thank you|thank u|thx|ty|dhanyabad|dhanyavad|धन्यवाद|great|awesome|perfect|nice|cool)\b/, w: 2.6 },
   { intent: 'bye', re: /\b(bye|goodbye|see you|see ya|later|cya)\b/, w: 2.6 },
 
   { intent: 'contact', re: /\b(contact|reach|phone|number|call|email|get in touch|talk to (you|sudip)|meet|meeting|linkedin|github|message you|dm)\b/, w: 3 },
   { intent: 'location', re: /\bwhere (are|r) (you|u)\b|\bwhere.*\b(based|from|live)\b|\blocated\b|\blocation\b|\brelocat\w*\b|\btime ?zone\b/, w: 3 },
   { intent: 'languages', re: /\b(speak|languages? (do|can) you)\b|\b(nepali|english|hindi)\b/, w: 2.4 },
-  { intent: 'about', re: /\bwho (are|r) (you|u)\b|\babout (you|yourself|sudip)\b|\bintroduce\b|\bwho is sudip\b|\byour background\b|^sudip\b|\bhow old\b|\byour age\b/, w: 3.2 },
+  { intent: 'about', re: /\bwho (are|r) (you|u)\b|\babout (you|yourself|sudip)\b|\bintroduce\b|\bwho is sudip\b|\byour (full )?name\b|\byour background\b|^sudip\b|\bhow old\b|\byour age\b/, w: 3.2 },
   { intent: 'pitch', re: /\bwhy (should|would|do) (we|i|you|anyone) (hire|choose|pick|work with)\b|\bwhat makes you (different|special|stand out|a good fit)\b|\bwhy you\b|\bwhy (choose|pick|hire) (you|sudip)\b|\bconvince me\b|\bstrengths?\b/, w: 4 },
   { intent: 'hire', re: /\b(hire|hiring|jobs?|vacanc\w+|open to|available|availability|looking for (work|a job|roles?|opportunit\w+)|full ?time|part ?time|freelanc\w*|remote|join (us|our|my)|salary|notice period|opportunit\w+|start date)\b|\b(?<!(your|my) )roles?\b(?! (there|at|in|on)\b)/, w: 2.6 },
   { intent: 'experience', re: /\b(your|my) (role|responsibilit\w+|contribution) (there|at|in|on)\b|\bwhat did you (do|work on|contribute)\b/, w: 3.6 },
@@ -66,7 +63,7 @@ export function detectIntent(query: string, ctx: AskContext): IntentResult {
   for (const r of RULES) if (r.re.test(t)) add(r.intent, r.w)
 
   // Small talk only wins when the message is mostly small talk.
-  for (const i of ['greeting', 'howareyou', 'thanks', 'bye'] as Intent[]) if (scores.has(i) && content.length > 3) scores.set(i, (scores.get(i) ?? 0) - 2.5)
+  for (const i of ['greeting', 'thanks', 'bye'] as Intent[]) if (scores.has(i) && content.length > 3) scores.set(i, (scores.get(i) ?? 0) - 2.5)
 
   // Concept evidence: a word that means "skills" or "education" nudges that intent.
   const concepts = new Set(content.flatMap((tok) => conceptOf.get(tok.surface) ?? conceptOf.get(tok.stem) ?? []))
@@ -76,7 +73,7 @@ export function detectIntent(query: string, ctx: AskContext): IntentResult {
   ]
   for (const [c, i, w] of nudge) if (concepts.has(c)) add(i, w)
 
-  const aboutAProject = /\b(cgs|content generation|cover[- ]letter|this (site|chat|engine)|pipeline [ab])\b/.test(t)
+  const aboutAProject = /\b(cgs|content generation|cover[- ]letter|this (site|chat|engine)|ask engine|the ask|hotel pms|pms|pipeline [ab])\b/.test(t)
   if (entities.tech && KNOW.test(t)) add('skill_check', aboutAProject ? 1.2 : 4.2)
   else if (entities.tech && content.length <= 2 && content.every((tok) => techByAlias.has(tok.surface) || /^(and|what|about)$/.test(tok.surface))) add('skill_check', 3.2)
   if (entities.company) add('experience', 2.6)

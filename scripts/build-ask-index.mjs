@@ -16,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const contentDir = join(root, 'content')
 const outFile = join(root, 'lib', 'ask', 'corpus.generated.ts')
 
-const TYPES = new Set(['bio', 'experience', 'project', 'education', 'skills', 'faq'])
+const TYPES = new Set(['bio', 'experience', 'project', 'education', 'skills', 'faq', 'post'])
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {

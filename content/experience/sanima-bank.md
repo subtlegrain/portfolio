@@ -2,7 +2,7 @@
 id: sanima
 type: experience
 title: Core IT Intern, Sanima Bank
-url: /ai#experience
+url: /#experience
 date: Jun 2026 to Aug 2026
 tags: [sanima, bank, banking, internship, intern, it, first job, gemini, cover letter]
 ---
