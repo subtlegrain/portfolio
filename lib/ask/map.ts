@@ -1,13 +1,13 @@
 /**
  * A 2D map of everything the Ask engine knows: each passage as a point, placed
  * by its TF-IDF word vector projected onto the two main directions of variation
- * (PCA by power iteration), plus each passage's nearest neighbours. Computed at
+ * (PCA by power iteration; the third direction gives depth), plus each passage's nearest neighbours. Computed at
  * build time; the hero draws it, and lights up what a question retrieves.
  */
 import { corpus } from './corpus.ts'
 import { tokenize } from './text.ts'
 
-export type MapNode = { id: string; docId: string; title: string; section: string | null; type: string; x: number; y: number }
+export type MapNode = { id: string; docId: string; title: string; section: string | null; type: string; x: number; y: number; z: number }
 export type MapData = { nodes: MapNode[]; edges: [number, number, number][] }
 
 function seeded(seed: number) {
@@ -40,7 +40,7 @@ export function buildMap(): MapData {
   // Two principal components by power iteration with deflation.
   const rand = seeded(7)
   const comps: Float64Array[] = []
-  for (let k = 0; k < 2; k++) {
+  for (let k = 0; k < 3; k++) {
     let w = new Float64Array(vocab.length).map(() => rand() - 0.5)
     for (let it = 0; it < 80; it++) {
       const s = C.map((v) => v.reduce((a, x, j) => a + x * w[j], 0))
@@ -58,12 +58,13 @@ export function buildMap(): MapData {
     const lo = Math.min(...vals), hi = Math.max(...vals)
     return (x: number) => (hi === lo ? 0.5 : (x - lo) / (hi - lo))
   }
-  const nx = norm(0), ny = norm(1)
+  const nx = norm(0), ny = norm(1), nz = norm(2)
   // A little seeded jitter so passages with identical words don't sit on one dot.
   const nodes: MapNode[] = ps.map((p, i) => ({
     id: p.id, docId: p.docId, title: p.title, section: p.section, type: p.type,
     x: 0.06 + 0.88 * nx(proj[i][0]) + (rand() - 0.5) * 0.03,
     y: 0.08 + 0.84 * ny(proj[i][1]) + (rand() - 0.5) * 0.03,
+    z: nz(proj[i][2]) + (rand() - 0.5) * 0.04,
   }))
 
   // Each passage joined to its two most similar passages (cosine on TF-IDF).

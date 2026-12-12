@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { AskPageClient } from '@/components/ask/ask-page'
 import { EvalTable } from '@/components/site/eval-table'
+import { Ink } from '@/components/site/ink'
 import { SiteFrame } from '@/components/studio/site-frame'
 import { runEval } from '@/lib/ask/eval'
 
@@ -32,6 +33,7 @@ export default function AskWorkPage() {
   return (
     <SiteFrame active="/#work">
       <section className="page-hero" data-blue-hero>
+        <Ink />
         <div className="wrap">
           <p className="crumbs"><a className="ul" href="/#work">Work</a><span aria-hidden="true">/</span><span>Ask engine</span></p>
           <h1>A chat that can’t make things up</h1>

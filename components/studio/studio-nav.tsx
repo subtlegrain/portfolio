@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AskRoot } from '@/components/ask/ask'
+import { Logo } from '@/components/site/logo'
 
 export type NavItem = { href: string; label: string }
 
@@ -54,7 +55,7 @@ export function StudioNav({ active }: { active?: string }) {
     <div className="topbar" ref={bar} data-over="page">
       <header className="nav wrap">
         <a className="nav-name" href="/" aria-label="Sudip Khatri, home">
-          <span className="nav-mark" aria-hidden="true">SK</span>
+          <Logo />
           <span className="nav-label">Sudip Khatri</span>
         </a>
         <nav aria-label="Main" className={open ? 'nav-links is-open' : 'nav-links'} id="nav-links">

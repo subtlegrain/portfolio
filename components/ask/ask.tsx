@@ -11,6 +11,7 @@ import type { Answer, AskContext, Engine } from '@/lib/ask/engine'
 import { SUGGESTIONS } from '@/lib/ask/suggestions'
 import { Sparkle } from '@/components/studio/sparkle'
 import { AnswerTrace } from './ask-trace'
+import { Logo } from '@/components/site/logo'
 
 let loading: Promise<Engine> | null = null
 /** Loads the engine and builds its index once per visit. Safe to call often. */
@@ -243,7 +244,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   return (
     <div className={embedded ? 'chat chat--embedded' : 'chat'}>
       <header className="chat-head">
-        <span className="chat-avatar" aria-hidden="true">SK</span>
+        <span className="chat-avatar" aria-hidden="true"><Logo size={34} /></span>
         <div className="chat-title">
           <strong>Sudip’s agent</strong>
           <span>Answers only from this site, in your browser.</span>
@@ -315,7 +316,7 @@ function AssistantMsg({ m, last, onSend, onGo }: {
 
   return (
     <div className={`msg msg--bot${a.kind === 'unsure' ? ' msg--unsure' : ''}`}>
-      <span className="chat-avatar" aria-hidden="true">SK</span>
+      <span className="chat-avatar" aria-hidden="true"><Logo size={34} /></span>
       <div className="msg-body">
         {m.phase === 'thinking' ? (
           <p className="msg-thinking" aria-label="Thinking">Thinking<span className="dots"><i /><i /><i /></span></p>

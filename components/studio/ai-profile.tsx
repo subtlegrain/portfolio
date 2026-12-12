@@ -1,7 +1,8 @@
 import { CopyEmail, LocalTime } from '@/components/site/contact'
 import { EvalTable } from '@/components/site/eval-table'
 import { OpenAgent } from '@/components/site/agent'
-import { Field, FieldLegend } from '@/components/site/field'
+import { Field } from '@/components/site/field'
+import { Ink } from '@/components/site/ink'
 import { Rail } from '@/components/site/motion'
 import { Story } from '@/components/site/story'
 import { StackExplorer, type Use } from '@/components/site/stack'
@@ -32,10 +33,6 @@ const uses: Use[] = [
   { id: 'cover', title: 'Cover-letter generator', where: 'Sanima Bank', what: 'PDF CV plus job description in, a tailored letter out, on the Gemini API.', skills: ['Python'] },
 ]
 
-function words(text: string, from = 0) {
-  return text.split(' ').flatMap((w, i) => [<span key={i} className="w" style={{ '--i': i + from } as React.CSSProperties}>{w}</span>, ' '])
-}
-
 export function AiProfile() {
   const map = buildMap()
   const ev = runEval()
@@ -58,15 +55,20 @@ export function AiProfile() {
   return (
     <SiteFrame>
       <section className="hero" id="intro" data-blue-hero aria-labelledby="hero-title">
+        <Ink />
         <Field map={map} />
         <div className="wrap hero-in">
           <div className="hero-top fade-in">
             <span className="status">Open to junior AI and backend roles</span>
-            <FieldLegend />
+            <span className="hero-hint">Drag the map · it lights up what my agent reads</span>
           </div>
           <div className="hero-main">
-            <h1 id="hero-title">{words('I build AI that')} <em>{words('shows its work.', 4)}</em></h1>
-            <p className="hero-lede fade-in">I’m Sudip Khatri, an AI engineer in Kathmandu. I build LLM applications, retrieval and the backend systems that keep them honest. The map is everything this site knows; ask my agent and watch it light up what it reads.</p>
+            <h1 id="hero-title" className="lines">
+              <span className="line"><span style={{ '--i': 0 } as React.CSSProperties}>I build AI</span></span>
+              <span className="line"><span style={{ '--i': 1 } as React.CSSProperties}>that <em>shows</em></span></span>
+              <span className="line"><span style={{ '--i': 2 } as React.CSSProperties}><em>its work.</em></span></span>
+            </h1>
+            <p className="hero-lede fade-in">I’m Sudip Khatri, an AI engineer in Kathmandu. I build LLM applications, retrieval and the backend systems that keep them honest. Every point in the map is something this site knows.</p>
             <div className="actions fade-in">
               <a className="btn btn-lime" href="#work" data-magnetic>See my work <span className="arr">↓</span></a>
               <OpenAgent className="btn">Ask my agent</OpenAgent>
@@ -272,6 +274,7 @@ export function AiProfile() {
       </section>
 
       <section className="contact band" id="contact" aria-labelledby="contact-title">
+        <Ink />
         <div className="wrap contact-in">
           <h2 id="contact-title" className="rv">Let’s build something <em>reliable.</em></h2>
           <div className="contact-row">
