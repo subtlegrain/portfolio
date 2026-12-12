@@ -335,7 +335,7 @@ body.c-blob .blob{opacity:1}
  body.c-blob .blob.pop{width:240px;height:240px;opacity:0;transition:width .5s var(--ease),height .5s var(--ease),opacity .5s ease}
  .torch{background:radial-gradient(circle 170px at var(--mx,50%) var(--my,40%),transparent 0,transparent 55%,rgba(8,8,7,.82) 100%)}
 }
-.blob.big{width:260px;height:260px}.blob.small{width:18px;height:18px}.blob.hide{opacity:0!important}
+.blob.big{width:260px;height:260px}.blob.away{opacity:0!important}.blob.small{width:18px;height:18px}.blob.hide{opacity:0!important}
 .torch{position:fixed;inset:0;pointer-events:none;z-index:70;opacity:0;transition:opacity .4s;background:radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),transparent 0,transparent 55%,rgba(8,8,7,.82) 100%)}
 body.c-spot .torch{opacity:1}
 /* case overlay + transitions */
@@ -365,7 +365,7 @@ body.c-spot .torch{opacity:1}
 <div class="island" id="island"><div class="face"><i id="hh" style="height:8px"></i><i id="mh" style="height:11px"></i></div><div class="t" id="itime" title="Time in Kathmandu"></div><button class="iask" id="iask" aria-label="Ask my agent (⌘K)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></button>
 <div class="more"><span class="mono" style="opacity:.6">Kathmandu · <span id="itime2"></span></span><div class="inav"><a href="#pocket">Work</a><a href="#receipts">Receipts</a><a href="#contact">Contact</a></div><b>Now</b><span>Three-month AI internship. Looking for a first full-time role.</span><a class="pill" href="#agent">Ask my agent</a></div></div>
 
-<div class="switch pill"><span class="mono stamp" style="color:var(--hot)">build 21:49</span><span class="mono">Surface</span><button data-s="soft" class="on">Light</button><button data-s="night">Warm dark</button><button data-s="dark">Dark (A)</button><span class="mono">Cursor</span><button data-c="blob" class="on">Blob</button><button data-c="spot">Spotlight</button><button data-c="none">Normal</button><span class="mono">Nav</span><button data-n="1">Clock pill</button><button data-n="2" class="on">Text line</button><button data-n="3">Bottom dock</button><button data-n="4">Menu button</button></div>
+<div class="switch pill"><span class="mono stamp" style="color:var(--hot)">build 21:57</span><span class="mono">Surface</span><button data-s="soft" class="on">Light</button><button data-s="night">Warm dark</button><button data-s="dark">Dark (A)</button><span class="mono">Cursor</span><button data-c="blob" class="on">Blob</button><button data-c="spot">Spotlight</button><button data-c="none">Normal</button><span class="mono">Nav</span><button data-n="1">Clock pill</button><button data-n="2" class="on">Text line</button><button data-n="3">Bottom dock</button><button data-n="4">Menu button</button></div>
 
 <main class="page" id="page">
 <header class="hero" id="top">
@@ -461,7 +461,11 @@ $$('.odo').forEach(o=>{[...o.dataset.v].forEach(ch=>{const d=document.createElem
 const roll=(card,on)=>card.querySelectorAll('.odo .d').forEach((d,i)=>{d.style.transitionDelay=on?i*.07+'s':'0s';d.style.transform=on?`translateY(${-d.dataset.t*62}px)`:'translateY(0)'});
 // pointer
 const blob=$('#blob'),torch=$('#torch'),lens=$('#lens');let bx=0,by=0,lx=0,ly=0;
-const touchDev=matchMedia('(hover: none)').matches;let lastTouch=-1e9;
+const touchDev=matchMedia('(hover: none)').matches;
+// hide the blob (and lens) when the pointer leaves the window; show it again on return
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&!e.toElement){blob.classList.add('away');lens.classList.remove('on')}});
+document.addEventListener('mouseover',()=>blob.classList.remove('away'));
+addEventListener('blur',()=>blob.classList.add('away'));let lastTouch=-1e9;
 function aimAt(x,y){mx=x;my=y;torch.style.setProperty('--mx',mx+'px');torch.style.setProperty('--my',my+'px');const h=$('.hero').getBoundingClientRect();$('.ghost').style.setProperty('--mx',mx-h.left+'px');$('.ghost').style.setProperty('--my',my-h.top+'px')}
 const tpt=e=>e.touches[0]||e.changedTouches[0];
 addEventListener('touchstart',e=>{const t=tpt(e);aimAt(t.clientX,t.clientY);bx=mx;by=my;lastTouch=performance.now();blob.classList.remove('pop');blob.classList.add('touching')},{passive:true});
