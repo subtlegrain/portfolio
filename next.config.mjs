@@ -4,8 +4,15 @@ const nextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    // The old website-studio pages now point to the AI engineering profile.
-    return ['/ai', '/hotels', '/cafes', '/treks', '/pricing', '/work/:path*'].map((source) => ({ source, destination: '/', permanent: true }))
+    // Every older page now lives inside the home page (case studies, the Ask agent).
+    return [
+      ...['/ai', '/hotels', '/cafes', '/treks', '/pricing'].map((source) => ({ source, destination: '/', permanent: true })),
+      ...['/about', '/ask', '/work/:path*', '/blog/:path*', '/prototype/:path*'].map((source) => ({ source, destination: '/', permanent: false })),
+    ]
+  },
+  async rewrites() {
+    // The home page is a single static document in public/home (design, covers and the compiled Ask engine).
+    return { beforeFiles: [{ source: '/', destination: '/home/index.html' }] }
   },
   async headers() {
     return [

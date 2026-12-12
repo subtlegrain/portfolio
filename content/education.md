@@ -2,7 +2,7 @@
 id: education
 type: education
 title: Education
-url: /ai#education
+url: /#education
 tags: [education, degree, university, college, study, studied, graduate, graduated, school, bsc, csit, tribhuvan, trinity, khwopa, qualification, gpa, percentage, marks]
 ---
 ## BSc CSIT

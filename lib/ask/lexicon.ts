@@ -19,7 +19,8 @@ export const CONCEPTS: Record<string, string[]> = {
   project: ['project', 'projects', 'built', 'portfolio', 'example', 'examples', 'case', 'system'],
   ai: ['ai', 'llm', 'llms', 'gpt', 'chatgpt', 'genai', 'generative', 'ml', 'nlp', 'gemini', 'openai', 'model', 'models', 'agent', 'agents', 'agentic'],
   retrieval: ['rag', 'retrieval', 'embedding', 'embeddings', 'vector', 'vectors', 'pgvector', 'semantic', 'hybrid', 'rerank', 'reranking', 'chunking', 'chunk', 'chunks', 'rrf', 'bm25', 'hnsw', 'search'],
-  location: ['where', 'location', 'located', 'based', 'pokhara', 'nepal', 'city', 'live', 'from'],
+  security: ['secure', 'secured', 'security', 'safe', 'safety', 'protect', 'protected', 'protection', 'isolation', 'isolated', 'tenant', 'tenants', 'multitenant', 'rls', 'encrypt', 'encrypted', 'encryption', 'permission', 'permissions', 'access'],
+  location: ['where', 'location', 'located', 'based', 'kathmandu', 'nepal', 'city', 'live', 'from'],
 }
 
 /** stem → concept names, built once. Exact surface words are checked too. */
@@ -73,7 +74,7 @@ export const TECHS: Tech[] = [
   { label: 'Redis', aliases: ['redis'], evidence: cgsStack('Redis, used for optional temporary state,'), sources: ['cgs'] },
   { label: 'Alembic', aliases: ['alembic', 'migration', 'migrations'], evidence: cgsStack('Alembic'), sources: ['cgs'] },
   { label: 'GitHub Actions', aliases: ['ci', 'cd', 'cicd', 'actions'], evidence: cgsStack('GitHub Actions'), sources: ['cgs'] },
-  { label: 'Git and GitHub', aliases: ['git', 'github'], evidence: 'I use Git every day, and my code is on GitHub at github.com/subtlegrain.', sources: ['skills'] },
+  { label: 'Git and GitHub', aliases: ['git', 'github'], evidence: 'Yes, every day. My code is on GitHub at github.com/subtlegrain.', sources: ['skills'] },
   { label: 'Docling', aliases: ['docling', 'ocr', 'pypdfium2'], evidence: 'The Content Generation System ingests documents with Docling and pypdfium2, and my Sanima Bank cover-letter generator reads PDF CVs.', sources: ['cgs', 'cover-letter'] },
   { label: 'NLP and search', aliases: ['nlp', 'bm25', 'tfidf', 'tokenization', 'stemming', 'searchengine'], evidence: 'I wrote the retrieval and answering engine behind the chat on this site: tokenising, stemming, synonyms, typo correction, BM25F ranking and intent detection, all running in the browser.', sources: ['ask-engine'] },
   { label: 'Next.js and React', aliases: ['nextjs', 'react', 'reactjs', 'frontend'], evidence: web, sources: ['skills'] },
@@ -85,7 +86,7 @@ export const TECHS: Tech[] = [
   { label: 'Flask', aliases: ['flask'], evidence: null, sources: [], nearest: 'Python backends with FastAPI' },
   { label: 'LangChain', aliases: ['langchain'], evidence: null, sources: [], nearest: 'LangGraph workflows and direct LLM API integration' },
   { label: 'LlamaIndex', aliases: ['llamaindex'], evidence: null, sources: [], nearest: 'hand-built retrieval with pgvector and Reciprocal Rank Fusion' },
-  { label: 'Machine learning', aliases: ['machinelearning', 'ml', 'deeplearning'], evidence: null, sources: [], nearest: 'applied AI', notListed: 'I’m on the applied side of AI: LLM applications, embeddings, retrieval and the Python backends around them.\n\nTraining models from scratch isn’t on my list of skills, so I won’t claim it.' },
+  { label: 'Machine learning', aliases: ['machinelearning', 'ml', 'deeplearning'], evidence: null, sources: [], nearest: 'applied AI', notListed: 'I work on the applied side of AI: LLM applications, embeddings, retrieval and the Python backends around them. Training models from scratch isn’t something I’ve listed, so I won’t claim it.' },
   { label: 'PyTorch', aliases: ['pytorch', 'torch'], evidence: null, sources: [], nearest: 'LLM APIs, embeddings and retrieval rather than training models' },
   { label: 'TensorFlow', aliases: ['tensorflow', 'keras'], evidence: null, sources: [], nearest: 'LLM APIs, embeddings and retrieval rather than training models' },
   { label: 'Fine-tuning', aliases: ['finetune', 'finetuning', 'lora'], evidence: null, sources: [], nearest: 'structured generation, validation and retrieval around existing models' },
