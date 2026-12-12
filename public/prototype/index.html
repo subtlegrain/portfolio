@@ -95,6 +95,31 @@ body[data-nav="1"] .island:hover::before{opacity:0}
 .menu a:hover{font-variation-settings:'wdth' 140;color:var(--hot)}
 .menu p{margin-top:30px;color:#6d6a63}
 .menuclose{position:absolute;top:40px;right:40px;color:#ece8df;border:1px solid #333;border-radius:999px;padding:10px 18px}
+/* wordmark */
+.wm{display:inline-flex;align-items:baseline;font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.wm span{display:inline-block;font-variation-settings:'wdth' 62;transition:font-variation-settings .45s var(--ease);transition-delay:calc(var(--i)*35ms)}
+.wm i{font-style:normal;color:var(--hot);transition:transform .45s var(--ease);display:inline-block}
+a:hover>.wm span{font-variation-settings:'wdth' 125}
+a:hover>.wm i{transform:translateY(-6px)}
+.home{position:fixed;top:44px;left:6vw;z-index:41;transition:opacity .3s}
+body.scrolled .home{opacity:0;pointer-events:none}
+body[data-nav="2"] .home{display:none}
+.nv2 .wmlink{display:block}
+.nv2.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-bottom:14px}
+.case-home{margin-right:10px}
+/* capsule buttons (same family as the clock pill) */
+.cap{display:inline-flex;align-items:center;gap:12px;background:#0b0b0a;color:#ece8df;border-radius:999px;padding:6px 22px 6px 6px;font-weight:500;font-size:15px;border:0;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.cap .disc{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .45s var(--ease)}
+.cap .disc svg{width:18px;height:18px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cap .disc.light{background:#ece8df}.cap .disc.light svg{stroke:#0b0b0a}
+.cap .disc.hot{background:var(--hot)}.cap .disc.hot svg{stroke:#fff}
+.cap kbd{font-family:var(--mono);font-size:11px;opacity:.5;margin-left:-2px}
+.cap:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0000002a}
+.cap:hover .disc{transform:scale(1.08) rotate(-8deg)}
+.cap:hover .disc.light svg{animation:nudge .8s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+[data-surface=dark] .cap{background:#ece8df;color:#0b0b0a}[data-surface=dark] .cap .disc.light{background:#0b0b0a}[data-surface=dark] .cap .disc.light svg{stroke:#ece8df}
+@media (hover:none){.cap kbd{display:none}}
 /* home mark */
 .home{position:fixed;top:40px;left:6vw;z-index:41;display:block;width:54px}
 .mark{width:100%;height:auto;overflow:visible}
@@ -298,16 +323,16 @@ body.c-spot .torch{opacity:1}
 </style></head>
 <body data-surface="soft" data-nav="2" class="c-blob">
 <!-- NV2: plain text line -->
-<a class="home" href="#top" aria-label="Sudip Khatri, home"><svg class="mark" viewBox="0 0 120 80" aria-hidden="true"><path d="M44 16C34 8 12 10 12 24s32 12 32 28-26 18-34 8"/><path d="M62 10v62M62 44 98 10M72 34l28 38"/></svg></a>
-<nav class="nv nv2" id="nv2"><span></span><div><a href="#pocket">Work</a><a href="#receipts">Receipts</a><a href="#agent">Agent</a><a href="#contact">Contact</a></div></nav>
+<a class="home" href="#top" aria-label="Sudip Khatri, home"><span class="wm" aria-hidden="true"><span style="--i:0">s</span><span style="--i:1">u</span><span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">p</span><i>.</i></span></a>
+<nav class="nv nv2" id="nv2"><a class="wmlink" href="#top" aria-label="Sudip Khatri, home"><span class="wm" aria-hidden="true"><span style="--i:0">s</span><span style="--i:1">u</span><span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">p</span><i>.</i></span></a><div><a href="#pocket">Work</a><a href="#receipts">Receipts</a><a href="#contact">Contact</a></div></nav>
 <!-- NV3: bottom dock -->
-<nav class="nv nv3" id="nv3"><i class="ind"></i><a href="#pocket" data-t="pocket">Work</a><a href="#receipts" data-t="receipts">Receipts</a><a href="#agent" data-t="agent">Agent</a><a href="#contact" data-t="contact">Contact</a><a href="#contact" class="em">Email</a></nav>
+<nav class="nv nv3" id="nv3"><i class="ind"></i><a href="#pocket" data-t="pocket">Work</a><a href="#receipts" data-t="receipts">Receipts</a><a href="#contact" data-t="contact">Contact</a><a href="#contact" class="em">Email</a></nav>
 <!-- NV4: menu sphere + full-screen menu -->
 <button class="nv nv4 menubtn" id="menubtn"><span>Menu</span></button>
-<div class="menu" id="menu"><button class="menuclose" id="menuclose">Close</button><a href="#pocket"><span>01</span>Work</a><a href="#receipts"><span>02</span>Receipts</a><a href="#agent"><span>03</span>Agent</a><a href="#contact"><span>04</span>Contact</a><p class="mono">Kathmandu · open to roles</p></div>
+<div class="menu" id="menu"><button class="menuclose" id="menuclose">Close</button><a href="#pocket"><span>01</span>Work</a><a href="#receipts"><span>02</span>Receipts</a><a href="#contact"><span>03</span>Contact</a><p class="mono">Kathmandu · open to roles</p></div>
 
 <div class="island" id="island"><div class="face"><i id="hh" style="height:8px"></i><i id="mh" style="height:11px"></i></div><div class="t" id="itime" title="Time in Kathmandu"></div><button class="iask" id="iask" aria-label="Ask my agent (⌘K)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></button>
-<div class="more"><span class="mono" style="opacity:.6">Kathmandu · <span id="itime2"></span></span><div class="inav"><a href="#pocket">Work</a><a href="#receipts">Receipts</a><a href="#agent">Agent</a><a href="#contact">Contact</a></div><b>Now</b><span>Three-month AI internship. Looking for a first full-time role.</span><a class="pill" href="#agent">Ask my agent</a></div></div>
+<div class="more"><span class="mono" style="opacity:.6">Kathmandu · <span id="itime2"></span></span><div class="inav"><a href="#pocket">Work</a><a href="#receipts">Receipts</a><a href="#contact">Contact</a></div><b>Now</b><span>Three-month AI internship. Looking for a first full-time role.</span><a class="pill" href="#agent">Ask my agent</a></div></div>
 
 <div class="switch pill"><span class="mono">Surface</span><button data-s="soft" class="on">Light</button><button data-s="night">Warm dark</button><button data-s="dark">Dark (A)</button><span class="mono">Cursor</span><button data-c="blob" class="on">Blob</button><button data-c="spot">Spotlight</button><button data-c="none">Normal</button><span class="mono">Nav</span><button data-n="1">Clock pill</button><button data-n="2" class="on">Text line</button><button data-n="3">Bottom dock</button><button data-n="4">Menu button</button></div>
 
@@ -317,7 +342,7 @@ body.c-spot .torch{opacity:1}
   <p class="kick mono">AI engineer · Kathmandu, Nepal</p>
   <h1 class="name" id="name">Sudip Khatri</h1>
   <p class="lede">I build LLM applications, retrieval systems and the Python backends behind them, and I test how well they work. Most recently I worked on the Content Generation System at Fusemachines Nepal. I'm looking for my first full-time role.</p>
-  <div class="cta"><a class="btn solid" href="#pocket">See my work</a><a class="btn" href="#agent">Ask my agent <kbd>⌘K</kbd></a></div>
+  <div class="cta"><a class="cap" href="#pocket"><span class="disc light"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></span>See my work</a><a class="cap" href="#agent"><span class="disc hot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></span>Ask my agent<kbd>⌘K</kbd></a></div>
 </header>
 
 <section id="pocket"><div class="stick">
@@ -379,7 +404,7 @@ body.c-spot .torch{opacity:1}
 <a class="fl" href="#"><span>GitHub</span><svg viewBox="0 0 28 28"><path d="M5 14h18M16 7l7 7-7 7"/></svg></a>
 <a class="fl" href="#"><span>Download CV</span><svg viewBox="0 0 28 28"><path d="M5 14h18M16 7l7 7-7 7"/></svg></a></section>
 
-<div class="case" id="case"><div class="case-bar"><a class="case-home" href="#top" aria-label="Home"><svg class="mark" viewBox="0 0 120 80" aria-hidden="true"><path d="M44 16C34 8 12 10 12 24s32 12 32 28-26 18-34 8"/><path d="M62 10v62M62 44 98 10M72 34l28 38"/></svg></a><button class="pill" id="back">← All work</button><button class="pill black" id="nextp">Next project →</button></div><p class="mono" id="cmeta"></p><h1 id="ctitle"></h1><div class="shot" id="cshot"></div><p id="ctext"></p><p class="mono" style="margin-top:40px">The real interface</p><img id="creal" alt="" style="width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)"></div>
+<div class="case" id="case"><div class="case-bar"><a class="case-home" href="#top" aria-label="Sudip Khatri, home"><span class="wm" aria-hidden="true"><span style="--i:0">s</span><span style="--i:1">u</span><span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">p</span><i>.</i></span></a><button class="cap" id="back"><span class="disc light"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></span>All work</button><button class="cap" id="nextp"><span class="disc hot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>Next project</button></div><p class="mono" id="cmeta"></p><h1 id="ctitle"></h1><div class="shot" id="cshot"></div><p id="ctext"></p><p class="mono" style="margin-top:40px">The real interface</p><img id="creal" alt="" style="width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)"></div>
 <button class="launch" id="launch" aria-label="Ask my agent"><span class="av"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></span>Ask</button>
 <div class="lens" id="lens"></div><div class="blob" id="blob"></div><div class="torch" id="torch"></div>
 
@@ -505,7 +530,7 @@ $$('.open,.row,.pcard').forEach(el=>el.addEventListener('click',e=>openCase(+el.
 // nav switching
 $$('.switch [data-n]').forEach(b=>b.onclick=()=>{document.body.dataset.nav=b.dataset.n;$$('.switch [data-n]').forEach(x=>x.classList.toggle('on',x===b))});
 // NV2 hide on scroll down, show on scroll up
-let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;$('#nv2').classList.toggle('hid',y>lastY&&y>200);lastY=y},{passive:true});
+let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;$('#nv2').classList.toggle('hid',y>lastY&&y>200);$('#nv2').classList.toggle('solid',y>80);document.body.classList.toggle('scrolled',y>80);lastY=y},{passive:true});
 // scrollspy for NV2 + NV3 indicator
 const spyIds=['pocket','receipts','contact'];
 function spy(){let cur=null;spyIds.forEach(id=>{const r=document.getElementById(id).getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.3)cur=id});
