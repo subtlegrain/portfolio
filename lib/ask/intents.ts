@@ -17,7 +17,7 @@ const RULES: Rule[] = [
   { intent: 'contact', re: /\b(contact|reach|phone|number|call|email|get in touch|talk to (you|sudip)|meet|meeting|linkedin|github|message you|dm)\b/, w: 3 },
   { intent: 'location', re: /\bwhere (are|r) (you|u)\b|\bwhere.*\b(based|from|live)\b|\blocated\b|\blocation\b|\brelocat\w*\b|\btime ?zone\b/, w: 3 },
   { intent: 'languages', re: /\b(speak|languages? (do|can) you)\b|\b(nepali|english|hindi)\b/, w: 2.4 },
-  { intent: 'about', re: /\bwho (are|r) (you|u)\b|\babout (you|yourself|sudip)\b|\bintroduce\b|\bwho is sudip\b|\byour background\b|^sudip\b|\bhow old\b|\byour age\b/, w: 3.2 },
+  { intent: 'about', re: /\bwho (are|r) (you|u)\b|\babout (you|yourself|sudip)\b|\bintroduce\b|\bwho is sudip\b|\byour (full )?name\b|\byour background\b|^sudip\b|\bhow old\b|\byour age\b/, w: 3.2 },
   { intent: 'pitch', re: /\bwhy (should|would|do) (we|i|you|anyone) (hire|choose|pick|work with)\b|\bwhat makes you (different|special|stand out|a good fit)\b|\bwhy you\b|\bwhy (choose|pick|hire) (you|sudip)\b|\bconvince me\b|\bstrengths?\b/, w: 4 },
   { intent: 'hire', re: /\b(hire|hiring|jobs?|vacanc\w+|open to|available|availability|looking for (work|a job|roles?|opportunit\w+)|full ?time|part ?time|freelanc\w*|remote|join (us|our|my)|salary|notice period|opportunit\w+|start date)\b|\b(?<!(your|my) )roles?\b(?! (there|at|in|on)\b)/, w: 2.6 },
   { intent: 'experience', re: /\b(your|my) (role|responsibilit\w+|contribution) (there|at|in|on)\b|\bwhat did you (do|work on|contribute)\b/, w: 3.6 },
@@ -73,7 +73,7 @@ export function detectIntent(query: string, ctx: AskContext): IntentResult {
   ]
   for (const [c, i, w] of nudge) if (concepts.has(c)) add(i, w)
 
-  const aboutAProject = /\b(cgs|content generation|cover[- ]letter|this (site|chat|engine)|pipeline [ab])\b/.test(t)
+  const aboutAProject = /\b(cgs|content generation|cover[- ]letter|this (site|chat|engine)|ask engine|the ask|hotel pms|pms|pipeline [ab])\b/.test(t)
   if (entities.tech && KNOW.test(t)) add('skill_check', aboutAProject ? 1.2 : 4.2)
   else if (entities.tech && content.length <= 2 && content.every((tok) => techByAlias.has(tok.surface) || /^(and|what|about)$/.test(tok.surface))) add('skill_check', 3.2)
   if (entities.company) add('experience', 2.6)

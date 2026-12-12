@@ -25,6 +25,12 @@ export const cases: Case[] = [
   { q: 'did you build the whole system?', has: ['did not build or own'] },
   { q: ['What did you do at Fusemachines?', 'what was your role there?'], has: ['did not build or own'] },
 
+  // Asked in the chat panel's suggestions and first questions
+  { q: 'who are you?', intent: 'about', has: ['Sudip Khatri'] },
+  { q: 'what is your name', intent: 'about', has: ['Sudip Khatri'] },
+  { q: 'How is the hotel PMS secured?', source: 'hotel-pms', has: ['row-level security'] },
+  { q: 'Does the Ask engine use an LLM?', intent: 'engine', has: ['no language model'] },
+
   // Skills, honestly
   { q: 'Do you know LangGraph?', intent: 'skill_check', has: ['Yes'] },
   { q: 'Do you know langgrph?', intent: 'skill_check', has: ['Yes'] },
