@@ -26,9 +26,7 @@ export function Fx() {
         const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
         card.style.setProperty('--mx', `${x * 100}%`)
         card.style.setProperty('--my', `${y * 100}%`)
-        if (!reduced && fine) card.style.transform = `perspective(1100px) rotateX(${(0.5 - y) * 4}deg) rotateY(${(x - 0.5) * 5}deg) translateY(-4px)`
       })
-      on(card, 'pointerleave', () => { card.style.transform = '' })
     })
 
     if (!reduced && fine) {

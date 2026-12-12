@@ -1,6 +1,5 @@
 import { Fx } from '@/components/site/fx'
 import { AgentLauncher } from '@/components/site/agent'
-import { SmoothScroll } from '@/components/site/motion'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
 
@@ -14,7 +13,6 @@ export function SiteFrame({ children, active, progress = false }: { children: Re
       <main id="main">{children}</main>
       <StudioFooter />
       <Fx />
-      <SmoothScroll />
       <AgentLauncher />
     </div>
   )

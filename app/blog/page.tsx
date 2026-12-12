@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Ink } from '@/components/site/ink'
 import { SiteFrame } from '@/components/studio/site-frame'
 import { formatDate, getPosts } from '@/lib/blog'
 
@@ -16,7 +15,6 @@ export default function BlogPage() {
   return (
     <SiteFrame active="/blog">
       <section className="page-hero" data-blue-hero>
-        <Ink />
         <div className="wrap">
           <h1>Notes on building things that hold up</h1>
           <p>What I learn making software and AI systems reliable: the decisions, the bugs and the trade-offs, with the code.</p>

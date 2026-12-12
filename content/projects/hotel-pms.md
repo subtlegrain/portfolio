@@ -4,7 +4,7 @@ type: project
 title: Hotel PMS for Nepal
 url: /blog/building-a-hotel-pms-for-nepal
 date: 2026
-tags: [hotel, pms, property management, hotel software, nepal, pokhara, postgresql, rls, multi-tenant, nextjs, typescript, check-in, ledger, encryption, side project]
+tags: [hotel, pms, property management, hotel software, nepal, postgresql, rls, multi-tenant, nextjs, typescript, check-in, ledger, encryption, side project]
 ---
 A multi-tenant property management system for independent hotels in Nepal that I designed and built in late 2026: rooms board, check-in, immigration details for foreign guests, charges, payments, check-out, housekeeping, bookings and a 3D view of the building. It is paused while I work on AI engineering.
 

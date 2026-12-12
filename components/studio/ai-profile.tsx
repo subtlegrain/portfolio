@@ -2,7 +2,6 @@ import { CopyEmail, LocalTime } from '@/components/site/contact'
 import { EvalTable } from '@/components/site/eval-table'
 import { OpenAgent } from '@/components/site/agent'
 import { Field } from '@/components/site/field'
-import { Ink } from '@/components/site/ink'
 import { Rail } from '@/components/site/motion'
 import { Story } from '@/components/site/story'
 import { StackExplorer, type Use } from '@/components/site/stack'
@@ -55,7 +54,6 @@ export function AiProfile() {
   return (
     <SiteFrame>
       <section className="hero" id="intro" data-blue-hero aria-labelledby="hero-title">
-        <Ink />
         <Field map={map} />
         <div className="wrap hero-in">
           <div className="hero-top fade-in">
@@ -267,14 +265,13 @@ export function AiProfile() {
       <section className="wrap band" aria-labelledby="now-title" style={{ paddingTop: 0 }}>
         <div className="sec-head rv"><h2 id="now-title">Now</h2><p>December 2026.</p></div>
         <div className="now">
-          <div className="now-card rv"><span className="ico" aria-hidden="true">AI</span><h3>An AI internship in Kathmandu</h3><p>Three months of applied AI work, after moving from Pokhara.</p></div>
+          <div className="now-card rv"><span className="ico" aria-hidden="true">AI</span><h3>An AI internship in Kathmandu</h3><p>Three months of applied AI work.</p></div>
           <div className="now-card rv"><span className="ico" aria-hidden="true">✓</span><h3>Hotel PMS, wrapped up</h3><p>Paused with a one-command demo, a full README and a write-up of every decision.</p></div>
           <div className="now-card rv"><span className="ico" aria-hidden="true">→</span><h3>Looking for my first full-time role</h3><p>AI engineering, LLM applications or Python backends. Remote or in Kathmandu.</p></div>
         </div>
       </section>
 
       <section className="contact band" id="contact" aria-labelledby="contact-title">
-        <Ink />
         <div className="wrap contact-in">
           <h2 id="contact-title" className="rv">Let’s build something <em>reliable.</em></h2>
           <div className="contact-row">

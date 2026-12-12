@@ -7,7 +7,7 @@ date: 2026-12-11
 summary: Three weeks, nearly 400 commits and about 560 tests. How a demo became a multi-tenant hotel system with row-level security, an append-only ledger and encrypted guest data, and why I paused it.
 tags: [hotel, pms, postgresql, row level security, rls, multi-tenant, idempotency, ledger, encryption, reliability, ai agents, nextjs, blog, post, writing]
 ---
-Most small hotels in Pokhara run on a paper register, a calculator and a WhatsApp group. Foreign guests' passport details are copied by hand for the tourist police. Advances are written on the back of a receipt. At check-out someone adds it all up again.
+Most small hotels in Nepal run on a paper register, a calculator and a WhatsApp group. Foreign guests' passport details are copied by hand for the tourist police. Advances are written on the back of a receipt. At check-out someone adds it all up again.
 
 I wanted to build the system those hotels would actually use: a rooms board on one screen, check-in in under a minute, a bill that is always right. Since it would hold other people's money and passport numbers, I also wanted to build it the way serious systems are built.
 
@@ -112,7 +112,7 @@ Three things I learned:
 
 The plan was a small VPS. Then reality: no money for a server and no PC at the hotel. The final setup was the app on my laptop, with PostgreSQL in Docker, exposed through a free Cloudflare tunnel. The app listens only on localhost and trusts only Cloudflare's client-IP header. A start script refuses to run if Docker's clock has drifted.
 
-The end-to-end test on that setup worked: sign-in with TOTP, check-in, immigration details, payment, check-out. But a laptop is not a server. When I moved from Pokhara to Kathmandu for an AI internship, I paused the project rather than run a hotel on a machine I carry around.
+The end-to-end test on that setup worked: sign-in with TOTP, check-in, immigration details, payment, check-out. But a laptop is not a server. When I started a full-time AI internship, I paused the project rather than run a hotel on a machine I carry around.
 
 ## What I'd do next
 

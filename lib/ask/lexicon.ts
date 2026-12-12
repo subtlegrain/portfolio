@@ -19,7 +19,7 @@ export const CONCEPTS: Record<string, string[]> = {
   project: ['project', 'projects', 'built', 'portfolio', 'example', 'examples', 'case', 'system'],
   ai: ['ai', 'llm', 'llms', 'gpt', 'chatgpt', 'genai', 'generative', 'ml', 'nlp', 'gemini', 'openai', 'model', 'models', 'agent', 'agents', 'agentic'],
   retrieval: ['rag', 'retrieval', 'embedding', 'embeddings', 'vector', 'vectors', 'pgvector', 'semantic', 'hybrid', 'rerank', 'reranking', 'chunking', 'chunk', 'chunks', 'rrf', 'bm25', 'hnsw', 'search'],
-  location: ['where', 'location', 'located', 'based', 'pokhara', 'nepal', 'city', 'live', 'from'],
+  location: ['where', 'location', 'located', 'based', 'kathmandu', 'nepal', 'city', 'live', 'from'],
 }
 
 /** stem → concept names, built once. Exact surface words are checked too. */

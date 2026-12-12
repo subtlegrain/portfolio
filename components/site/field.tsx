@@ -78,9 +78,9 @@ export function Field({ map }: { map: MapData }) {
     // Dust: most of it gathered around the passages, the rest a loose sphere.
     const rand = seeded(11)
     const gauss = () => (rand() + rand() + rand() - 1.5) / 1.5
-    const dust = Array.from({ length: 820 }, (_, k) => {
-      const near = k < 620 ? P[Math.floor(rand() * P.length)] : { x: 0, y: 0, z: 0 }
-      const s = k < 620 ? 0.16 : 1.25
+    const dust = Array.from({ length: 260 }, (_, k) => {
+      const near = k < 200 ? P[Math.floor(rand() * P.length)] : { x: 0, y: 0, z: 0 }
+      const s = k < 200 ? 0.16 : 1.25
       return { p: { x: near.x + gauss() * s, y: near.y + gauss() * s * 0.8, z: near.z + gauss() * s }, w: 0.2 + rand() * 0.8, sp: (rand() - 0.5) * 0.6 }
     })
 
@@ -91,13 +91,15 @@ export function Field({ map }: { map: MapData }) {
     let target: number | null = null, targetUntil = 0
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       W = wrap.clientWidth; H = wrap.clientHeight
       el.width = W * dpr; el.height = H * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     const ro = new ResizeObserver(resize); ro.observe(wrap); resize()
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) raf = requestAnimationFrame(draw) }); io.observe(wrap)
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(draw) }); io.observe(wrap)
+    const onVis = () => { visible = !document.hidden; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(draw) }
+    document.addEventListener('visibilitychange', onVis)
     const onMove = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect()
       pointer.sx = e.clientX - r.left; pointer.sy = e.clientY - r.top
@@ -116,6 +118,7 @@ export function Field({ map }: { map: MapData }) {
 
     const born = performance.now()
     let last = born, lastLitAt = 0
+    const widths: Record<string, number> = {}
 
     function draw(t: number) {
       if (!visible) return
@@ -189,7 +192,7 @@ export function Field({ map }: { map: MapData }) {
       ctx!.font = `500 12px ${mono}`
       for (const { g, c } of clusters) {
         const q = proj(c)
-        const text = g.label.toUpperCase(), tw = ctx!.measureText(text).width
+        const text = g.label.toUpperCase(), tw = (widths[g.key] ??= ctx!.measureText(text).width)
         const left = q.x + 46 + tw > W - 8
         const lx = left ? q.x - 26 : q.x + 26, ly = q.y - 34
         const a = Math.max(0.25, Math.min(1, (1.6 - q.z) / 2.2)) * intro
@@ -210,7 +213,7 @@ export function Field({ map }: { map: MapData }) {
       if (!reduced || t - born < 2000) raf = requestAnimationFrame(draw)
     }
     raf = requestAnimationFrame(draw)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onDown); window.removeEventListener('pointerup', onUp) }
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onDown); window.removeEventListener('pointerup', onUp) }
   }, [map])
 
   return (

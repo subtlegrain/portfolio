@@ -62,7 +62,7 @@ export const cases: Case[] = [
   { q: 'can I see your resume', intent: 'cv' },
   { q: 'how can i contact you', intent: 'contact', has: ['sudip33khatri@gmail.com'] },
   { q: 'linkedin?', intent: 'contact', has: ['LinkedIn'] },
-  { q: 'where are you based', intent: 'location', has: ['Pokhara'] },
+  { q: 'where are you based', intent: 'location', has: ['Kathmandu'] },
   { q: 'do you speak nepali', intent: 'languages', has: ['Nepali'] },
   { q: 'tell me about yourself', intent: 'about', has: ['Sudip'] },
 
@@ -73,7 +73,7 @@ export const cases: Case[] = [
   { q: 'thank you!', intent: 'thanks' },
 
   // Things it should admit it doesn't know
-  { q: 'what is the weather in pokhara today', unsure: true },
+  { q: 'what is the weather in kathmandu today', unsure: true },
   { q: 'how much for a cafe website', unsure: true },
   { q: 'best momo in lakeside?', unsure: true },
   { q: 'xyzzy plugh', unsure: true },

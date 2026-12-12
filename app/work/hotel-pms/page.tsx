@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Ink } from '@/components/site/ink'
 import { SiteFrame } from '@/components/studio/site-frame'
 
 export const metadata: Metadata = {
@@ -56,7 +55,6 @@ export default function HotelPmsPage() {
   return (
     <SiteFrame active="/#work">
       <section className="page-hero" data-blue-hero>
-        <Ink />
         <div className="wrap">
           <p className="crumbs"><a className="ul" href="/#work">Work</a><span aria-hidden="true">/</span><span>Hotel PMS</span></p>
           <h1>Hotel software that refuses to be wrong</h1>

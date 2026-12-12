@@ -2,7 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Hanken_Grotesk, JetBrains_Mono, Unbounded } from 'next/font/google'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
-import 'lenis/dist/lenis.css'
 import './studio.css'
 import './ask.css'
 

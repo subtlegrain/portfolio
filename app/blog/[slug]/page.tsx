@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Ink } from '@/components/site/ink'
 import { SiteFrame } from '@/components/studio/site-frame'
 import { formatDate, getPost, getPosts } from '@/lib/blog'
 
@@ -25,7 +24,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   return (
     <SiteFrame active="/blog" progress>
       <section className="page-hero" data-blue-hero>
-        <Ink />
         <div className="wrap">
           <p className="crumbs"><a className="ul" href="/blog">Blog</a><span aria-hidden="true">/</span><span>{formatDate(post.date)}</span></p>
           <h1>{post.title}</h1>

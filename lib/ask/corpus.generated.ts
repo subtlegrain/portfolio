@@ -5,7 +5,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "bio",
     "section": null,
-    "text": "I'm Sudip Khatri, a 23-year-old AI engineer and Python backend developer from Pokhara, Nepal.",
+    "text": "I'm Sudip Khatri, a 23-year-old AI engineer and Python backend developer from Kathmandu, Nepal.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
@@ -18,7 +18,7 @@ export const contentPassages: SourcePassage[] = [
       "yourself",
       "introduce",
       "background",
-      "pokhara",
+      "kathmandu",
       "nepal",
       "age"
     ]
@@ -39,7 +39,7 @@ export const contentPassages: SourcePassage[] = [
       "yourself",
       "introduce",
       "background",
-      "pokhara",
+      "kathmandu",
       "nepal",
       "age"
     ]
@@ -47,7 +47,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "bio#where-i-work",
     "section": "Where I work",
-    "text": "I'm from Pokhara and now based in Kathmandu, Nepal, open to junior roles, remote or in Nepal. I work in English and Nepali.",
+    "text": "I'm based in Kathmandu, Nepal, and open to junior roles, remote or in Nepal. I work in English and Nepali.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
@@ -60,7 +60,7 @@ export const contentPassages: SourcePassage[] = [
       "yourself",
       "introduce",
       "background",
-      "pokhara",
+      "kathmandu",
       "nepal",
       "age"
     ]
@@ -81,7 +81,7 @@ export const contentPassages: SourcePassage[] = [
       "yourself",
       "introduce",
       "background",
-      "pokhara",
+      "kathmandu",
       "nepal",
       "age"
     ]
@@ -89,7 +89,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "post-hotel-pms",
     "section": null,
-    "text": "Most small hotels in Pokhara run on a paper register, a calculator and a WhatsApp group. Foreign guests' passport details are copied by hand for the tourist police. Advances are written on the back of a receipt. At check-out someone adds it all up again. I wanted to build the system those hotels would actually use: a rooms board on one screen, check-in in under a minute, a bill that is always right. Since it would hold other people's money and passport numbers, I also wanted to build it the way serious systems are built. This post covers what that meant in practice.",
+    "text": "Most small hotels in Nepal run on a paper register, a calculator and a WhatsApp group. Foreign guests' passport details are copied by hand for the tourist police. Advances are written on the back of a receipt. At check-out someone adds it all up again. I wanted to build the system those hotels would actually use: a rooms board on one screen, check-in in under a minute, a bill that is always right. Since it would hold other people's money and passport numbers, I also wanted to build it the way serious systems are built. This post covers what that meant in practice.",
     "docId": "post-hotel-pms",
     "type": "post",
     "title": "Building a hotel PMS for Nepal",
@@ -305,7 +305,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "post-hotel-pms#piloting-with-no-budget",
     "section": "Piloting with no budget",
-    "text": "The plan was a small VPS. Then reality: no money for a server and no PC at the hotel. The final setup was the app on my laptop, with PostgreSQL in Docker, exposed through a free Cloudflare tunnel. The app listens only on localhost and trusts only Cloudflare's client-IP header. A start script refuses to run if Docker's clock has drifted. The end-to-end test on that setup worked: sign-in with TOTP, check-in, immigration details, payment, check-out. But a laptop is not a server. When I moved from Pokhara to Kathmandu for an AI internship, I paused the project rather than run a hotel on a machine I carry around.",
+    "text": "The plan was a small VPS. Then reality: no money for a server and no PC at the hotel. The final setup was the app on my laptop, with PostgreSQL in Docker, exposed through a free Cloudflare tunnel. The app listens only on localhost and trusts only Cloudflare's client-IP header. A start script refuses to run if Docker's clock has drifted. The end-to-end test on that setup worked: sign-in with TOTP, check-in, immigration details, payment, check-out. But a laptop is not a server. When I started a full-time AI internship, I paused the project rather than run a hotel on a machine I carry around.",
     "docId": "post-hotel-pms",
     "type": "post",
     "title": "Building a hotel PMS for Nepal",
@@ -918,7 +918,6 @@ export const contentPassages: SourcePassage[] = [
       "property management",
       "hotel software",
       "nepal",
-      "pokhara",
       "postgresql",
       "rls",
       "multi-tenant",
@@ -945,7 +944,6 @@ export const contentPassages: SourcePassage[] = [
       "property management",
       "hotel software",
       "nepal",
-      "pokhara",
       "postgresql",
       "rls",
       "multi-tenant",
@@ -972,7 +970,6 @@ export const contentPassages: SourcePassage[] = [
       "property management",
       "hotel software",
       "nepal",
-      "pokhara",
       "postgresql",
       "rls",
       "multi-tenant",
@@ -999,7 +996,6 @@ export const contentPassages: SourcePassage[] = [
       "property management",
       "hotel software",
       "nepal",
-      "pokhara",
       "postgresql",
       "rls",
       "multi-tenant",
