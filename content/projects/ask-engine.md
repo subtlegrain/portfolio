@@ -13,6 +13,7 @@ where: This site
 summary: A search-and-answer engine that runs in the browser with no model, so it cites its sources or admits it doesn't know. Graded on every build.
 stack: [TypeScript, BM25F, Information retrieval]
 facts: [100% on 49 eval questions, Under 1 ms median answer, 0 server calls]
+cover: /projects/ask.png
 link: /work/ask
 ---
 Ask is the chat on this site. I wrote its retrieval and answering engine from scratch in TypeScript, and it runs entirely in your browser: no server, no API and no language model. Your messages never leave your device.

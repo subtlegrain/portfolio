@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { AskPageClient } from '@/components/ask/ask-page'
 import { EvalTable } from '@/components/site/eval-table'
@@ -33,7 +34,7 @@ export default function AskWorkPage() {
     <SiteFrame active="/#work">
       <section className="page-hero" data-dark>
         <div className="wrap">
-          <p className="crumbs"><a className="ul" href="/#work">Work</a><span aria-hidden="true">/</span><span>Ask engine</span></p>
+          <p className="crumbs"><Link className="ul" href="/#work">Work</Link><span aria-hidden="true">/</span><span>Ask engine</span></p>
           <h1>A chat that can’t make things up</h1>
           <p>I wrote a retrieval and answering engine from scratch in TypeScript. It runs in your browser, with no server and no language model, answers only from this site and says when it isn’t sure. Try it below.</p>
           <div className="hero-facts"><span>This site, 2026</span><span>TypeScript · information retrieval</span><span>0 server calls</span></div>
@@ -81,8 +82,8 @@ export default function AskWorkPage() {
           {limits.map((l) => (<div key={l.t} className="rv" style={{ borderColor: 'var(--blue)', background: 'var(--tint)' }}><h3>{l.t}</h3><p>{l.p}</p></div>))}
         </div>
         <div className="actions" style={{ marginTop: 40 }}>
-          <a className="btn btn-blue" href="/#how" data-magnetic>Watch one question go through it <span className="arr">→</span></a>
-          <a className="btn" href="/#work" data-magnetic>Back to work</a>
+          <Link className="btn btn-blue" href="/#how" data-magnetic>Watch one question go through it <span className="arr">→</span></Link>
+          <Link className="btn" href="/#work" data-magnetic>Back to work</Link>
         </div>
       </section>
     </SiteFrame>

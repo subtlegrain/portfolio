@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SiteFrame } from '@/components/studio/site-frame'
@@ -25,7 +26,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <SiteFrame active="/blog" progress>
       <section className="page-hero" data-dark>
         <div className="wrap">
-          <p className="crumbs"><a className="ul" href="/blog">Blog</a><span aria-hidden="true">/</span><span>{formatDate(post.date)}</span></p>
+          <p className="crumbs"><Link className="ul" href="/blog">Blog</Link><span aria-hidden="true">/</span><span>{formatDate(post.date)}</span></p>
           <h1>{post.title}</h1>
           <p>{post.summary}</p>
           <div className="article-meta"><span>{post.minutes} min read</span><span>{post.headings.length} sections</span></div>
@@ -40,7 +41,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>
             ))}
           </ol>
-          <a className="btn btn-blue" href="/work/hotel-pms" style={{ marginTop: 16, justifySelf: 'start' }}>See the project <span className="arr">→</span></a>
+          <Link className="btn btn-blue" href="/work/hotel-pms" style={{ marginTop: 16, justifySelf: 'start' }}>See the project <span className="arr">→</span></Link>
         </aside>
       </article>
     </SiteFrame>

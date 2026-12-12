@@ -26,12 +26,10 @@ export function Story() {
   ]
 
   return (
-    <section className="story" id="how" data-paper aria-labelledby="story-title" data-step="1">
-      <div className="wrap">
-        <div className="sec-head build">
-          <h2 id="story-title">How it thinks</h2>
-          <p>One real question, followed through this site’s engine. Scroll; every number is from its trace.</p>
-        </div>
+    <section className="story sec" id="how" aria-labelledby="story-title" data-step="1">
+      <div>
+        <h2 id="story-title" className="sec-title reveal"><span>How my agent <em>thinks</em></span></h2>
+        <p className="sec-lead rv">One real question, typo included, followed through the engine. Every number is from its trace.</p>
         <div className="story-grid">
           <ol className="story-steps">
             {steps.map((s, i) => (

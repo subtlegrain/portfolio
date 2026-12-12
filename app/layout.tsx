@@ -1,15 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google'
+import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google'
+import { AgentLauncher } from '@/components/site/agent'
+import { StudioNav } from '@/components/studio/studio-nav'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
 import './studio.css'
 import './ask.css'
 
-const sans = Schibsted_Grotesk({
+const sans = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500', '600', '700'],
   variable: '--ff-sans',
+  display: 'swap',
+})
+
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--ff-serif',
   display: 'swap',
 })
 
@@ -63,14 +72,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0a0a0a' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f1ea' },
+    { media: '(prefers-color-scheme: dark)', color: '#1b1a19' },
   ],
 }
 
-const vtScript = `(function(){document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vt')){sessionStorage.removeItem('vt');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.vt='in';}}catch(e){}})();`
+const jsScript = `document.documentElement.classList.add('js')`
 
-const themeScript = `(function(){try{var stored=window.localStorage.getItem('sk-theme');var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=stored==='light'||stored==='dark'?stored:(prefersDark?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='light';}})();`
+const themeScript = `(function(){try{var stored=window.localStorage.getItem('sk-theme');var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=stored==='light'||stored==='dark'?stored:'dark';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='light';}})();`
 
 export default function RootLayout({
   children,
@@ -80,15 +89,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable}`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: vtScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body>
-        {children}
+        <div className="sk">
+          <a className="skip" href="#main">Skip to content</a>
+          <StudioNav />
+          {children}
+          <AgentLauncher />
+        </div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

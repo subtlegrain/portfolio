@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { SiteFrame } from '@/components/studio/site-frame'
 import { formatDate, getPosts } from '@/lib/blog'
@@ -22,7 +23,7 @@ export default function BlogPage() {
       </section>
       <section className="wrap band">
         {first ? (
-          <a className="post-feature rv" href={`/blog/${first.slug}`} data-cursor="Read">
+          <Link className="post-feature rv" href={`/blog/${first.slug}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {covers[first.slug] ? <img src={covers[first.slug]} alt="" width={1440} height={900} /> : null}
             <div>
@@ -31,17 +32,17 @@ export default function BlogPage() {
               <p>{first.summary}</p>
               <span className="go-link">{first.minutes} min read <span className="arr">→</span></span>
             </div>
-          </a>
+          </Link>
         ) : null}
         {rest.length ? (
           <ul className="posts" style={{ marginTop: 48 }}>
             {rest.map((p) => (
               <li key={p.slug}>
-                <a href={`/blog/${p.slug}`}>
+                <Link href={`/blog/${p.slug}`}>
                   <time dateTime={p.date}>{formatDate(p.date)}</time>
                   <div><h3>{p.title}</h3><p>{p.summary}</p></div>
                   <span className="go">{p.minutes} min →</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
+import { ViewTransition } from 'react'
 import { SiteFrame } from '@/components/studio/site-frame'
 
 export const metadata: Metadata = {
@@ -56,7 +58,7 @@ export default function HotelPmsPage() {
     <SiteFrame active="/#work">
       <section className="page-hero" data-dark>
         <div className="wrap">
-          <p className="crumbs"><a className="ul" href="/#work">Work</a><span aria-hidden="true">/</span><span>Hotel PMS</span></p>
+          <p className="crumbs"><Link className="ul" href="/#work">Work</Link><span aria-hidden="true">/</span><span>Hotel PMS</span></p>
           <h1>Hotel software that refuses to be wrong</h1>
           <p>A multi-tenant property management system for independent hotels in Nepal. I took it from a demo that trusted the browser to a pilot-ready system where the database enforces the rules.</p>
           <div className="hero-facts"><span>Personal project, Nov–Dec 2026</span><span>Next.js · TypeScript · PostgreSQL</span><span>Paused</span></div>
@@ -64,9 +66,11 @@ export default function HotelPmsPage() {
       </section>
 
       <div className="wrap">
-        <figure className="case-shot rv-scale" style={{ margin: 'clamp(-80px, -6vw, -40px) 0 0' }}>
+        <figure className="case-shot">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/blog/hotel-pms/check-in-to-check-out.gif" alt="Checking a guest in, taking payment and checking another guest out on the rooms board" width={960} height={600} data-zoom />
+          <ViewTransition name="proj-hotel-pms" share="morph" default="none">
+            <img src="/blog/hotel-pms/check-in-to-check-out.gif" alt="Checking a guest in, taking payment and checking another guest out on the rooms board" width={960} height={600} data-zoom />
+          </ViewTransition>
         </figure>
       </div>
 
@@ -144,8 +148,8 @@ export default function HotelPmsPage() {
           </ol>
         </div>
         <div className="actions" style={{ marginTop: 40 }}>
-          <a className="btn btn-blue" href="/blog/building-a-hotel-pms-for-nepal" data-magnetic>Read the full write-up <span className="arr">→</span></a>
-          <a className="btn" href="/#work" data-magnetic>Back to work</a>
+          <Link className="btn btn-blue" href="/blog/building-a-hotel-pms-for-nepal" data-magnetic>Read the full write-up <span className="arr">→</span></Link>
+          <Link className="btn" href="/#work" data-magnetic>Back to work</Link>
         </div>
       </section>
     </SiteFrame>

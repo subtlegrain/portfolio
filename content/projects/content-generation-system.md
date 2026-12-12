@@ -13,6 +13,7 @@ where: Fusemachines Nepal
 summary: An asynchronous backend that turns an instructor's brief and reference PDFs into structured course content for an LMS.
 stack: [Python, FastAPI, LangGraph, Pydantic, PostgreSQL, pgvector]
 facts: [768-dim embeddings with an HNSW index, Hybrid retrieval fused with RRF k = 60, 6 stages from brief to LMS]
+cover: /projects/cgs.png
 link: /about
 ---
 The Content Generation System is an asynchronous backend that turns an instructor's requirements and reference material into course content. I worked on it as an AI Engineering intern at Fusemachines Nepal.

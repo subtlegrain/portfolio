@@ -24,3 +24,6 @@
 /* No tracked capital labels: sentence case, normal spacing. */
 .sk .case-study-site * { text-transform: none; letter-spacing: normal; }
 .sk .case-study-site h1, .sk .case-study-site h2 { letter-spacing: -.035em; }
+.sk .case-study-site h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
+.sk .case-study-site h2 { font-family: var(--font); font-weight: 500; letter-spacing: -.03em; }
+.sk .case-study-site { padding-top: 64px; }

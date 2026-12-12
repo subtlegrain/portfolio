@@ -44,7 +44,7 @@ export function Fx() {
     const rio = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target) }
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 })
-    document.querySelectorAll('.rv, .rv-scale, .build').forEach((el) => rio.observe(el))
+    document.querySelectorAll('.rv, .rv-scale, .build, .reveal').forEach((el) => rio.observe(el))
     off.push(() => rio.disconnect())
     const scrubs = [...document.querySelectorAll<HTMLElement>('[data-scrub]')]
     if (scrubs.length && !reduced) {

@@ -1,21 +1,23 @@
+import { ViewTransition } from 'react'
 import { Fx } from '@/components/site/fx'
-import { AgentLauncher } from '@/components/site/agent'
-import { FoldTransition } from '@/components/site/transition'
 import { StudioFooter } from './studio-footer'
-import { StudioNav } from './studio-nav'
 
-/** Header, main and footer: the frame every page uses. */
-export function SiteFrame({ children, active, progress = false }: { children: React.ReactNode; active?: string; progress?: boolean }) {
+/**
+ * A page's content and footer. The header and the agent live in app/layout.tsx
+ * and never move; between pages this content leaves and arrives through a
+ * React view transition (CSS in studio.css: .page-out / .page-in).
+ */
+export function SiteFrame({ children, progress = false }: { children: React.ReactNode; active?: string; progress?: boolean }) {
   return (
-    <div className="sk">
-      <a className="skip" href="#main">Skip to content</a>
+    <>
       {progress ? <div className="progress" aria-hidden="true" /> : null}
-      <StudioNav active={active} />
-      <main id="main">{children}</main>
-      <StudioFooter />
+      <ViewTransition enter="page-in" exit="page-out" default="none">
+        <div className="page">
+          <main id="main">{children}</main>
+          <StudioFooter />
+        </div>
+      </ViewTransition>
       <Fx />
-      <AgentLauncher />
-      <FoldTransition />
-    </div>
+    </>
   )
 }
