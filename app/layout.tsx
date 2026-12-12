@@ -1,21 +1,30 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Hanken_Grotesk, JetBrains_Mono, Unbounded } from 'next/font/google'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
+import 'lenis/dist/lenis.css'
 import './studio.css'
 import './ask.css'
 
-const geist = Geist({
+const display = Unbounded({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-geist',
+  weight: ['400', '500', '600', '700'],
+  variable: '--ff-display',
   display: 'swap',
 })
 
-const geistMono = Geist_Mono({
+const body = Hanken_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--ff-body',
+  display: 'swap',
+})
+
+const mono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-geist-mono',
+  variable: '--ff-code',
   display: 'swap',
 })
 
@@ -62,8 +71,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#e9eaec' },
-    { media: '(prefers-color-scheme: dark)', color: '#141517' },
+    { media: '(prefers-color-scheme: light)', color: '#3b2bff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0a17' },
   ],
 }
 
@@ -77,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

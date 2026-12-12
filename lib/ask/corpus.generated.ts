@@ -47,7 +47,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "bio#where-i-work",
     "section": "Where I work",
-    "text": "I'm based in Pokhara, Nepal, and open to junior roles, remote or in Nepal. I work in English and Nepali.",
+    "text": "I'm from Pokhara and now based in Kathmandu, Nepal, open to junior roles, remote or in Nepal. I work in English and Nepali.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",

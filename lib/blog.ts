@@ -27,6 +27,8 @@ function frontmatter(src: string): { data: Record<string, string | string[]>; bo
   return { data, body: src.slice(m[0].length) }
 }
 
+const decode = (s: string) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+
 function render(body: string) {
   const headings: Post['headings'] = []
   const marked = new Marked({
@@ -35,7 +37,7 @@ function render(body: string) {
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens)
         const id = slugify(text)
-        if (depth === 2) headings.push({ id, text: text.replace(/<[^>]+>/g, '') })
+        if (depth === 2) headings.push({ id, text: decode(text.replace(/<[^>]+>/g, '')) })
         return `<h${depth} id="${id}">${text}</h${depth}>\n`
       },
       image({ href, text }) {

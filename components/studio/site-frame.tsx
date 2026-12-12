@@ -1,16 +1,20 @@
+import { Fx } from '@/components/site/fx'
+import { Cursor, SmoothScroll } from '@/components/site/motion'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
 
 /** Header, main and footer: the frame every page uses. */
-export function SiteFrame({ children, active }: { children: React.ReactNode; active?: string }) {
+export function SiteFrame({ children, active, progress = false }: { children: React.ReactNode; active?: string; progress?: boolean }) {
   return (
     <div className="sk">
       <a className="skip" href="#main">Skip to content</a>
-      <div className="wrap">
-        <StudioNav active={active} />
-      </div>
+      {progress ? <div className="progress" aria-hidden="true" /> : null}
+      <StudioNav active={active} />
       <main id="main">{children}</main>
       <StudioFooter />
+      <Fx />
+      <SmoothScroll />
+      <Cursor />
     </div>
   )
 }

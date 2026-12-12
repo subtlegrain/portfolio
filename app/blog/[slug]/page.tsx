@@ -22,28 +22,26 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = getPost((await params).slug)
   if (!post) notFound()
   return (
-    <SiteFrame active="/blog">
-      <article className="wrap">
-        <header className="article-head">
+    <SiteFrame active="/blog" progress>
+      <section className="page-hero" data-blue-hero>
+        <div className="wrap">
+          <p className="crumbs"><a className="ul" href="/blog">Blog</a><span aria-hidden="true">/</span><span>{formatDate(post.date)}</span></p>
           <h1>{post.title}</h1>
           <p>{post.summary}</p>
-          <div className="article-meta">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span>{post.minutes} min read</span>
-            <a href="/blog">All posts</a>
-          </div>
-        </header>
-        <div className="article">
-          <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-          <aside className="aside" aria-label="In this post">
-            <h2>In this post</h2>
-            <ol>
-              {post.headings.map((h) => (
-                <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>
-              ))}
-            </ol>
-          </aside>
+          <div className="article-meta"><span>{post.minutes} min read</span><span>{post.headings.length} sections</span></div>
         </div>
+      </section>
+      <article className="wrap article-wrap">
+        <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <aside className="toc" aria-label="In this post">
+          <h2>In this post</h2>
+          <ol>
+            {post.headings.map((h) => (
+              <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>
+            ))}
+          </ol>
+          <a className="btn btn-blue" href="/work/hotel-pms" style={{ marginTop: 16, justifySelf: 'start' }}>See the project <span className="arr">→</span></a>
+        </aside>
       </article>
     </SiteFrame>
   )

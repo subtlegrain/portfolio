@@ -17,8 +17,10 @@
   background: var(--bg);
   color: var(--ink);
 }
-.sk .case-study-site h1, .sk .case-study-site h2, .sk .case-study-site h3, .sk .case-study-site h4 { font-family: var(--font); font-weight: 600; letter-spacing: -.02em; font-style: normal; }
+.sk .case-study-site h1, .sk .case-study-site h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; font-style: normal; }
+.sk .case-study-site h3, .sk .case-study-site h4 { font-family: var(--font); font-weight: 700; letter-spacing: -.015em; font-style: normal; }
+.sk .case-study-site { --font-display: var(--display); padding-top: 24px; }
 .sk .case-study-site em { font-style: normal; }
 /* No tracked capital labels: sentence case, normal spacing. */
 .sk .case-study-site * { text-transform: none; letter-spacing: normal; }
-.sk .case-study-site h1, .sk .case-study-site h2, .sk .case-study-site h3 { letter-spacing: -.02em; }
+.sk .case-study-site h1, .sk .case-study-site h2 { letter-spacing: -.035em; }

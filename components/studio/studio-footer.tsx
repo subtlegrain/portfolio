@@ -3,15 +3,16 @@ import { CV_URL, EMAIL, GITHUB, LINKEDIN } from '@/lib/profile'
 export function StudioFooter() {
   return (
     <footer className="foot wrap">
-      <span>Sudip Khatri, AI engineer in Kathmandu</span>
+      <span>© 2026 Sudip Khatri. Made with Next.js; the chat runs in your browser.</span>
       <nav aria-label="Footer">
-        <a href="/blog">Blog</a>
-        <a href="/about">CGS case study</a>
-        <a href="/ask">Ask</a>
-        <a href={`mailto:${EMAIL}`}>Email</a>
-        <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-        <a href={CV_URL} target="_blank" rel="noreferrer">CV</a>
+        <a className="ul" href="/work/hotel-pms">Hotel PMS</a>
+        <a className="ul" href="/work/ask">Ask engine</a>
+        <a className="ul" href="/about">CGS</a>
+        <a className="ul" href="/blog">Blog</a>
+        <a className="ul" href={`mailto:${EMAIL}`}>Email</a>
+        <a className="ul" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a className="ul" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+        <a className="ul" href={CV_URL} target="_blank" rel="noreferrer">CV</a>
       </nav>
     </footer>
   )

@@ -5,7 +5,11 @@ const nextConfig = {
   },
   async redirects() {
     // The old website-studio pages now point to the AI engineering profile.
-    return ['/ai', '/hotels', '/cafes', '/treks', '/pricing', '/work/:path*'].map((source) => ({ source, destination: '/', permanent: true }))
+    return [
+      { source: '/work/cgs', destination: '/about', permanent: false },
+      // Old studio-era pages; the current /work pages are hotel-pms and ask.
+      ...['/ai', '/hotels', '/cafes', '/treks', '/pricing', '/work/:slug((?!hotel-pms$|ask$|cgs$).*)'].map((source) => ({ source, destination: '/', permanent: true })),
+    ]
   },
   async headers() {
     return [
