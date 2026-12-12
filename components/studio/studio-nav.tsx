@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AskButton, AskRoot } from '@/components/ask/ask'
+import { AskRoot } from '@/components/ask/ask'
 
 export type NavItem = { href: string; label: string }
 
@@ -65,8 +65,6 @@ export function StudioNav({ active }: { active?: string }) {
           ))}
           <a className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>Hire me</a>
         </nav>
-        <AskButton compact />
-        <AskButton />
         <button
           type="button"
           className="theme-btn"

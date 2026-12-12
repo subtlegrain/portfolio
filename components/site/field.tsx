@@ -7,8 +7,8 @@
  * ranked, with rays from the question to each one. Idle, it replays example
  * questions so the map is never still.
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { loadAsk, openAsk } from '@/components/ask/ask'
+import { useCallback, useEffect, useRef } from 'react'
+import { loadAsk } from '@/components/ask/ask'
 import type { MapData } from '@/lib/ask/map'
 
 const GROUPS: { key: string; label: string; color: string; docs: string[] }[] = [
@@ -20,32 +20,18 @@ const GROUPS: { key: string; label: string; color: string; docs: string[] }[] = 
 const groupOf = (docId: string) => GROUPS.find((g) => g.docs.includes(docId)) ?? GROUPS[3]
 
 const DEMO = ['Do you know LangGraph?', 'How does the CGS retrieval work?', 'Tell me about the hotel PMS', 'How does this chat work?', 'What did you do at Fusemachines?']
-const CHIPS = ['Do you know LangGraph?', 'How is the hotel PMS kept reliable?', 'Are you open to remote roles?']
 
 type Lit = Map<number, number>
-type Out = { q: string; text: string; source?: { title: string; url: string }; ms: number; n: number }
-
-function plain(text: string) {
-  const first = text.split(/\n{2,}/).slice(0, 2).join(' ')
-  return first.replace(/\*\*/g, '').replace(/^- /gm, '• ').replace(/\s+/g, ' ').trim()
-}
 
 export function Field({ map }: { map: MapData }) {
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const tip = useRef<HTMLDivElement>(null)
-  const form = useRef<HTMLFormElement>(null)
   const lit = useRef<{ map: Lit; at: number }>({ map: new Map(), at: 0 })
   const touched = useRef(false)
-  const [value, setValue] = useState('')
-  const [demo, setDemo] = useState(DEMO[0])
-  const [out, setOut] = useState<Out | null>(null)
   const index = useRef(new Map(map.nodes.map((n, i) => [n.id, i])))
 
-  const light = useCallback(async (q: string, show: boolean) => {
-    const engine = await loadAsk()
-    const { answer } = engine.ask(q, {})
-    const hits = answer.trace.hits.slice(0, 7)
+  const show = useCallback((hits: { id: string; score: number }[]) => {
     const top = hits[0]?.score || 1
     const m: Lit = new Map()
     for (const h of hits) {
@@ -53,27 +39,23 @@ export function Field({ map }: { map: MapData }) {
       if (i !== undefined && h.score > top * 0.25) m.set(i, h.score / top)
     }
     lit.current = { map: m, at: performance.now() }
-    if (show) {
-      const s = answer.sources[0]
-      setOut({ q, text: plain(answer.text), source: s ? { title: s.section ? `${s.title} › ${s.section}` : s.title, url: s.url } : undefined, ms: answer.trace.ms, n: answer.trace.passages })
-    }
   }, [])
 
-  // Idle demo: replay example questions until the visitor asks their own.
+  // Idle: replay example questions. Once the visitor asks the agent, show theirs.
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     let i = 0
-    const run = () => {
+    const run = async () => {
       if (touched.current) return
-      const q = DEMO[i % DEMO.length]
-      setDemo(q)
-      void light(q, false)
-      i++
+      const engine = await loadAsk()
+      show(engine.ask(DEMO[i++ % DEMO.length], {}).answer.trace.hits.slice(0, 7))
     }
+    const onAnswer = (e: Event) => { touched.current = true; show((e as CustomEvent<{ hits: { id: string; score: number }[] }>).detail.hits) }
+    window.addEventListener('ask:answer', onAnswer)
     const first = setTimeout(run, 1400)
     const loop = reduced ? undefined : setInterval(run, 5200)
-    return () => { clearTimeout(first); if (loop) clearInterval(loop) }
-  }, [light])
+    return () => { clearTimeout(first); if (loop) clearInterval(loop); window.removeEventListener('ask:answer', onAnswer) }
+  }, [show])
 
   // Drawing.
   useEffect(() => {
@@ -139,26 +121,6 @@ export function Field({ map }: { map: MapData }) {
         ctx!.beginPath(); ctx!.moveTo(pts[a].x, pts[a].y); ctx!.lineTo(pts[b].x, pts[b].y); ctx!.stroke()
       }
 
-      // Rays from the question box to each retrieved passage.
-      const f = form.current?.getBoundingClientRect(), r = wrap!.getBoundingClientRect()
-      if (f && L.map.size && W > 900) {
-        const ox = f.left - r.left + Math.min(f.width * 0.5, 220), oy = f.top - r.top
-        for (const [i, s] of L.map) {
-          const p = pts[i]
-          const g = ctx!.createLinearGradient(ox, oy, p.x, p.y)
-          g.addColorStop(0, 'rgba(214,255,63,0)')
-          g.addColorStop(1, `rgba(214,255,63,${0.75 * s * age})`)
-          ctx!.strokeStyle = g
-          ctx!.lineWidth = 1 + s * 2
-          ctx!.setLineDash(reduced ? [] : [6, 10])
-          ctx!.lineDashOffset = reduced ? 0 : -t / 30
-          ctx!.beginPath(); ctx!.moveTo(ox, oy)
-          ctx!.quadraticCurveTo((ox + p.x) / 2, Math.min(oy, p.y) - 60, p.x, p.y)
-          ctx!.stroke()
-          ctx!.setLineDash([])
-        }
-      }
-
       // Points.
       let hover = -1, best = 22
       map.nodes.forEach((n, i) => {
@@ -168,11 +130,9 @@ export function Field({ map }: { map: MapData }) {
         if (d < best) { best = d; hover = i }
         const base = n.section ? 4 : 6.5
         if (s) {
-          const pulse = reduced ? 0 : (Math.sin(t / 260 + i) + 1) * 3
-          ctx!.fillStyle = `rgba(214,255,63,${0.18 * age})`
-          ctx!.beginPath(); ctx!.arc(p.x, p.y, (10 + s * 16 + pulse) * age, 0, Math.PI * 2); ctx!.fill()
           ctx!.fillStyle = '#d6ff3f'
-          ctx!.beginPath(); ctx!.arc(p.x, p.y, base + 2 + s * 4, 0, Math.PI * 2); ctx!.fill()
+          ctx!.beginPath(); ctx!.arc(p.x, p.y, (base + 1 + s * 3) * (0.6 + 0.4 * age), 0, Math.PI * 2); ctx!.fill()
+          ctx!.strokeStyle = '#0f0d1f'; ctx!.lineWidth = 1.5; ctx!.stroke()
         } else {
           ctx!.fillStyle = groupOf(n.docId).color
           ctx!.globalAlpha = L.map.size ? 0.55 : 0.9
@@ -197,45 +157,11 @@ export function Field({ map }: { map: MapData }) {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', onMove); wrap.removeEventListener('pointerleave', onLeave) }
   }, [map])
 
-  const ask = (q: string) => {
-    const query = q.trim()
-    if (!query) return
-    touched.current = true
-    setValue(query)
-    void light(query, true)
-  }
-
   return (
-    <>
-      <div className="field" ref={box} aria-hidden="true">
-        <canvas ref={canvas} />
-        <div className="field-tip" ref={tip} />
-      </div>
-      <div className="ask-hero fade-in">
-        <form ref={form} className="ask-form" role="search" onSubmit={(e) => { e.preventDefault(); ask(value) }} onPointerEnter={() => void loadAsk()}>
-          <label htmlFor="hero-q" className="sr-only">Ask about my work</label>
-          <input id="hero-q" value={value} onChange={(e) => { touched.current = true; setValue(e.target.value) }} placeholder={`Ask anything, e.g. “${demo}”`} autoComplete="off" />
-          <button type="submit">
-            <span>Ask</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
-        </form>
-        {out ? (
-          <div className="ask-out" aria-live="polite">
-            <p>{out.text}</p>
-            <div className="ask-meta">
-              <span>Ranked <b>{out.n}</b> passages in <b>{out.ms < 1 ? out.ms.toFixed(2) : out.ms.toFixed(1)} ms</b>, in your browser</span>
-              {out.source ? <a href={out.source.url}>Source: {out.source.title}</a> : null}
-              <button type="button" onClick={() => openAsk(out.q)}>Continue in the full chat</button>
-            </div>
-          </div>
-        ) : (
-          <div className="ask-chips">
-            {CHIPS.map((c) => (<button key={c} type="button" onClick={() => ask(c)}>{c}</button>))}
-          </div>
-        )}
-      </div>
-    </>
+    <div className="field" ref={box} aria-hidden="true">
+      <canvas ref={canvas} />
+      <div className="field-tip" ref={tip} />
+    </div>
   )
 }
 
@@ -243,7 +169,7 @@ export function FieldLegend() {
   return (
     <div className="legend" aria-hidden="true">
       {GROUPS.map((g) => (<span key={g.key}><i style={{ background: g.color }} />{g.label}</span>))}
-      <span><i style={{ background: '#d6ff3f' }} />Retrieved for your question</span>
+      <span><i style={{ background: '#d6ff3f' }} />What the agent is reading</span>
     </div>
   )
 }

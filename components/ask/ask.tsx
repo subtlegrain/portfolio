@@ -154,6 +154,8 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
     if (msgs.some((m) => m.role === 'assistant' && m.phase !== 'done')) return
     const { answer, context } = engine.ask(q, ctx)
     setCtx(context)
+    // The hero map lights up what the agent retrieved.
+    window.dispatchEvent(new CustomEvent('ask:answer', { detail: { hits: answer.trace.hits.slice(0, 7).map((h) => ({ id: h.id, score: h.score })) } }))
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     const total = pieces(answer.text).length
     setMsgs((m) => [
@@ -241,10 +243,10 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   return (
     <div className={embedded ? 'chat chat--embedded' : 'chat'}>
       <header className="chat-head">
-        <span className="chat-avatar" aria-hidden="true"><Sparkle size={16} color="#fff" /></span>
+        <span className="chat-avatar" aria-hidden="true">SK</span>
         <div className="chat-title">
-          <strong>Ask about my work</strong>
-          <span>Runs in your browser. Nothing you type is sent anywhere.</span>
+          <strong>Sudip’s agent</strong>
+          <span>Answers only from this site, in your browser.</span>
         </div>
         {msgs.length ? <button type="button" className="chat-new" onClick={reset} disabled={busy}>New chat</button> : null}
         {onClose ? <button type="button" className="chat-close" onClick={onClose}><span aria-hidden="true">Esc</span><span className="sr-only">Close</span></button> : null}
@@ -253,9 +255,8 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
       <div className="chat-scroll" ref={scroller} onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }}>
         {msgs.length === 0 ? (
           <div className="chat-hello">
-            <span className="chat-hello-mark" aria-hidden="true"><Sparkle size={30} color="#fff" /></span>
-            <h2>What would you like to know?</h2>
-            <p>Ask about my experience, projects or skills. I answer only from what’s on this site.</p>
+            <h2>Hi, I’m Sudip’s agent.</h2>
+            <p>Ask about my work, projects or skills. I answer in Sudip’s words, only from this site, and show where each answer came from. If it isn’t here, I’ll say so.</p>
             <ul className="chat-starters">
               {SUGGESTIONS.slice(0, 4).map((s) => (<li key={s}><button type="button" onClick={() => send(s)}>{s}</button></li>))}
             </ul>
@@ -281,7 +282,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (!busy) send(input) }
             else if (e.key === 'Escape' && input) { e.preventDefault(); e.stopPropagation(); setInput('') }
           }}
-          placeholder="Message Sudip’s portfolio"
+          placeholder="Message Sudip’s agent"
           aria-label="Message"
           maxLength={300}
           enterKeyHint="send"
@@ -314,7 +315,7 @@ function AssistantMsg({ m, last, onSend, onGo }: {
 
   return (
     <div className={`msg msg--bot${a.kind === 'unsure' ? ' msg--unsure' : ''}`}>
-      <span className="chat-avatar" aria-hidden="true"><Sparkle size={14} color="#fff" /></span>
+      <span className="chat-avatar" aria-hidden="true">SK</span>
       <div className="msg-body">
         {m.phase === 'thinking' ? (
           <p className="msg-thinking" aria-label="Thinking">Thinking<span className="dots"><i /><i /><i /></span></p>

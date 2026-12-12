@@ -1,12 +1,11 @@
 'use client'
 
 /**
- * Site-wide motion: smooth scrolling (Lenis), a cursor follower that labels
- * what you're pointing at ([data-cursor]), and a rail of the page's sections.
- * All three switch off with reduced motion; the follower only runs with a mouse.
+ * Site-wide motion: smooth scrolling (Lenis) and a rail of the page's sections.
+ * Smooth scrolling is off with reduced motion.
  */
 import Lenis from 'lenis'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export function SmoothScroll() {
   useEffect(() => {
@@ -19,34 +18,6 @@ export function SmoothScroll() {
     return () => { mo.disconnect(); lenis.destroy() }
   }, [])
   return null
-}
-
-export function Cursor() {
-  const dot = useRef<HTMLDivElement>(null)
-  const [label, setLabel] = useState('')
-  useEffect(() => {
-    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const el = dot.current
-    if (!el) return
-    el.dataset.on = 'true'
-    let x = -100, y = -100, tx = -100, ty = -100, raf = 0
-    const move = (e: PointerEvent) => {
-      tx = e.clientX; ty = e.clientY
-      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], a, button')
-      const text = t?.dataset.cursor ?? ''
-      setLabel(text)
-      el.dataset.mode = text ? 'label' : t ? 'link' : ''
-    }
-    const loop = () => {
-      x += (tx - x) * 0.2; y += (ty - y) * 0.2
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`
-      raf = requestAnimationFrame(loop)
-    }
-    window.addEventListener('pointermove', move, { passive: true })
-    raf = requestAnimationFrame(loop)
-    return () => { window.removeEventListener('pointermove', move); cancelAnimationFrame(raf) }
-  }, [])
-  return <div className="cursor" ref={dot} aria-hidden="true"><span>{label}</span></div>
 }
 
 export function Rail({ sections }: { sections: { id: string; label: string }[] }) {

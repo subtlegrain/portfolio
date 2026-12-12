@@ -1,5 +1,6 @@
 import { CopyEmail, LocalTime } from '@/components/site/contact'
 import { EvalTable } from '@/components/site/eval-table'
+import { OpenAgent } from '@/components/site/agent'
 import { Field, FieldLegend } from '@/components/site/field'
 import { Rail } from '@/components/site/motion'
 import { Story } from '@/components/site/story'
@@ -57,15 +58,19 @@ export function AiProfile() {
   return (
     <SiteFrame>
       <section className="hero" id="intro" data-blue-hero aria-labelledby="hero-title">
+        <Field map={map} />
         <div className="wrap hero-in">
           <div className="hero-top fade-in">
-            <span className="status"><i aria-hidden="true" />Open to junior AI and backend roles</span>
+            <span className="status">Open to junior AI and backend roles</span>
             <FieldLegend />
           </div>
           <div className="hero-main">
             <h1 id="hero-title">{words('I build AI that')} <em>{words('shows its work.', 4)}</em></h1>
-            <p className="hero-lede fade-in">I’m Sudip Khatri, an AI engineer in Kathmandu. I build LLM applications, retrieval and the backend systems that keep them honest. The map behind this text is everything this site knows. Ask it something.</p>
-            <Field map={map} />
+            <p className="hero-lede fade-in">I’m Sudip Khatri, an AI engineer in Kathmandu. I build LLM applications, retrieval and the backend systems that keep them honest. The map is everything this site knows; ask my agent and watch it light up what it reads.</p>
+            <div className="actions fade-in">
+              <a className="btn btn-lime" href="#work" data-magnetic>See my work <span className="arr">↓</span></a>
+              <OpenAgent className="btn">Ask my agent</OpenAgent>
+            </div>
           </div>
         </div>
       </section>
