@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <SiteFrame active="/ask">
-      <section className="page-hero" data-blue-hero>
+      <section className="page-hero" data-dark>
         <div className="wrap">
           <h1>Ask about my work</h1>
           <p>It answers only from what’s on this site, shows how it ranked each answer, and nothing you type leaves your browser. <a className="ul" href="/work/ask" style={{ color: '#fff' }}>How it works</a></p>

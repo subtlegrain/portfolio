@@ -11,7 +11,7 @@ import type { Answer, AskContext, Engine } from '@/lib/ask/engine'
 import { SUGGESTIONS } from '@/lib/ask/suggestions'
 import { Sparkle } from '@/components/studio/sparkle'
 import { AnswerTrace } from './ask-trace'
-import { Logo } from '@/components/site/logo'
+
 
 let loading: Promise<Engine> | null = null
 /** Loads the engine and builds its index once per visit. Safe to call often. */
@@ -244,10 +244,9 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
   return (
     <div className={embedded ? 'chat chat--embedded' : 'chat'}>
       <header className="chat-head">
-        <span className="chat-avatar" aria-hidden="true"><Logo size={34} /></span>
         <div className="chat-title">
-          <strong>Sudip’s agent</strong>
-          <span>Answers only from this site, in your browser.</span>
+          <strong>ask sudip</strong>
+          <span>local inference · {engine ? `${engine.stats.passages} passages` : 'loading'} · no server</span>
         </div>
         {msgs.length ? <button type="button" className="chat-new" onClick={reset} disabled={busy}>New chat</button> : null}
         {onClose ? <button type="button" className="chat-close" onClick={onClose}><span aria-hidden="true">Esc</span><span className="sr-only">Close</span></button> : null}
@@ -256,8 +255,8 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
       <div className="chat-scroll" ref={scroller} onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }}>
         {msgs.length === 0 ? (
           <div className="chat-hello">
-            <h2>Hi, I’m Sudip’s agent.</h2>
-            <p>Ask about my work, projects or skills. I answer in Sudip’s words, only from this site, and show where each answer came from. If it isn’t here, I’ll say so.</p>
+            <h2>Ask me anything about my work.</h2>
+            <p>Every answer is retrieved from this site and generated in your browser, with its sources. If it isn’t here, I’ll say so.</p>
             <ul className="chat-starters">
               {SUGGESTIONS.slice(0, 4).map((s) => (<li key={s}><button type="button" onClick={() => send(s)}>{s}</button></li>))}
             </ul>
@@ -283,7 +282,7 @@ export function Chat({ request, embedded = false, onClose }: { request?: { q: st
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (!busy) send(input) }
             else if (e.key === 'Escape' && input) { e.preventDefault(); e.stopPropagation(); setInput('') }
           }}
-          placeholder="Message Sudip’s agent"
+          placeholder="ask about my projects, skills, experience…"
           aria-label="Message"
           maxLength={300}
           enterKeyHint="send"
@@ -316,11 +315,14 @@ function AssistantMsg({ m, last, onSend, onGo }: {
 
   return (
     <div className={`msg msg--bot${a.kind === 'unsure' ? ' msg--unsure' : ''}`}>
-      <span className="chat-avatar" aria-hidden="true"><Logo size={34} /></span>
       <div className="msg-body">
-        {m.phase === 'thinking' ? (
-          <p className="msg-thinking" aria-label="Thinking">Thinking<span className="dots"><i /><i /><i /></span></p>
-        ) : (
+        <ol className={m.phase === 'thinking' ? 'infer-log is-live' : 'infer-log'} aria-label="Inference steps">
+          <li><b>tokenize</b><span>{a.trace.tokens.map((k) => k.stem).join(' ') || '—'}</span></li>
+          <li><b>retrieve</b><span>{a.trace.passages} passages, {a.trace.vocabulary} terms</span></li>
+          <li><b>rank</b><span>bm25f → {a.trace.hits[0]?.title.split(' › ').pop() ?? 'no match'}{a.trace.hits[0] ? ` (${a.trace.hits[0].score.toFixed(2)})` : ''}</span></li>
+          <li><b>generate</b><span>{m.phase === 'thinking' ? 'streaming…' : `${pieces(a.text).length} tokens, ${a.trace.ms < 1 ? a.trace.ms.toFixed(2) : a.trace.ms.toFixed(1)} ms, confidence ${a.confidence.toFixed(2)}`}</span></li>
+        </ol>
+        {m.phase === 'thinking' ? null : (
           <div className="msg-text"><Markdown text={text} cursor={m.phase === 'writing'} /></div>
         )}
         {m.stopped ? <p className="msg-stopped">Stopped.</p> : null}

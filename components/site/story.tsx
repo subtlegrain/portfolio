@@ -26,9 +26,9 @@ export function Story() {
   ]
 
   return (
-    <section className="story" id="how" aria-labelledby="story-title" data-step="1">
+    <section className="story" id="how" data-paper aria-labelledby="story-title" data-step="1">
       <div className="wrap">
-        <div className="sec-head rv">
+        <div className="sec-head build">
           <h2 id="story-title">How it thinks</h2>
           <p>One real question, followed through this site’s engine. Scroll; every number is from its trace.</p>
         </div>

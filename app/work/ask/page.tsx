@@ -31,7 +31,7 @@ export default function AskWorkPage() {
   const pct = Math.round((100 * ev.metrics.reduce((a, m) => a + m.ok, 0)) / ev.metrics.reduce((a, m) => a + m.n, 0))
   return (
     <SiteFrame active="/#work">
-      <section className="page-hero" data-blue-hero>
+      <section className="page-hero" data-dark>
         <div className="wrap">
           <p className="crumbs"><a className="ul" href="/#work">Work</a><span aria-hidden="true">/</span><span>Ask engine</span></p>
           <h1>A chat that can’t make things up</h1>

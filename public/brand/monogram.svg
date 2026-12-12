@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- S·K monogram (proposal). The S's lower stroke becomes the K's leg; the K's stem is the S's spine. -->
+  <rect width="120" height="120" fill="#0a0a0a"/>
+  <g fill="none" stroke="#f2f2ef" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M70 28 H44 a14 14 0 0 0 0 28 h14"/>
+    <path d="M58 56 L86 92"/>
+    <path d="M70 28 V92"/>
+    <path d="M70 60 L90 28"/>
+    <path d="M30 92 H58"/>
+  </g>
+</svg>

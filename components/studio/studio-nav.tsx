@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AskRoot } from '@/components/ask/ask'
-import { Logo } from '@/components/site/logo'
 
 export type NavItem = { href: string; label: string }
 
@@ -35,8 +34,10 @@ export function StudioNav({ active }: { active?: string }) {
     if (!el) return
     const update = () => {
       el.dataset.scrolled = String(window.scrollY > 8)
-      const hero = document.querySelector<HTMLElement>('[data-blue-hero]')
-      el.dataset.over = hero && hero.getBoundingClientRect().bottom > 72 ? 'blue' : 'page'
+      // Invert over dark sections.
+      const y = 36
+      const under = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].some((d) => { const r = d.getBoundingClientRect(); return r.top <= y && r.bottom >= y })
+      el.dataset.over = under('[data-dark]') ? 'dark' : under('[data-paper]') ? 'light' : 'page'
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
@@ -52,10 +53,9 @@ export function StudioNav({ active }: { active?: string }) {
   }, [open])
 
   return (
-    <div className="topbar" ref={bar} data-over="page">
+    <div className="topbar" ref={bar} data-over="dark">
       <header className="nav wrap">
         <a className="nav-name" href="/" aria-label="Sudip Khatri, home">
-          <Logo />
           <span className="nav-label">Sudip Khatri</span>
         </a>
         <nav aria-label="Main" className={open ? 'nav-links is-open' : 'nav-links'} id="nav-links">
@@ -64,7 +64,7 @@ export function StudioNav({ active }: { active?: string }) {
               {item.label}
             </a>
           ))}
-          <a className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>Hire me</a>
+          <a className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>Contact</a>
         </nav>
         <button
           type="button"

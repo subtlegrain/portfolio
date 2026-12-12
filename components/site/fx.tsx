@@ -39,6 +39,33 @@ export function Fx() {
       })
     }
 
+    // Build-on-scroll, in every browser: .rv elements get .in when they enter;
+    // [data-scrub] elements get --p from 0 (entering) to 1 (leaving).
+    const rio = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target) }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 })
+    document.querySelectorAll('.rv, .rv-scale, .build').forEach((el) => rio.observe(el))
+    off.push(() => rio.disconnect())
+    const scrubs = [...document.querySelectorAll<HTMLElement>('[data-scrub]')]
+    if (scrubs.length && !reduced) {
+      let sraf = 0
+      const scrub = () => {
+        sraf = 0
+        const vh = window.innerHeight
+        for (const el of scrubs) {
+          const r = el.getBoundingClientRect()
+          const sticky = el.dataset.scrub === 'sticky'
+          const p = sticky ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / (vh + r.height)
+          el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4))
+        }
+      }
+      const onScroll = () => { if (!sraf) sraf = requestAnimationFrame(scrub) }
+      scrub()
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll)
+      off.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) })
+    }
+
     // Count up once a number scrolls into view.
     const counters = document.querySelectorAll<HTMLElement>('[data-count]')
     const cio = new IntersectionObserver((entries) => {

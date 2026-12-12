@@ -5,6 +5,15 @@ title: Content Generation System (CGS)
 url: /about
 date: 2026, at Fusemachines Nepal
 tags: [cgs, content generation, course, lms, rag, retrieval, langgraph, agent, agents, pipeline, case study, architecture, pgvector, embeddings, hybrid search]
+order: 1
+name: Content Generation System
+role: AI Engineering Intern, backend and AI workflows
+year: 2026
+where: Fusemachines Nepal
+summary: An asynchronous backend that turns an instructor's brief and reference PDFs into structured course content for an LMS.
+stack: [Python, FastAPI, LangGraph, Pydantic, PostgreSQL, pgvector]
+facts: [768-dim embeddings with an HNSW index, Hybrid retrieval fused with RRF k = 60, 6 stages from brief to LMS]
+link: /about
 ---
 The Content Generation System is an asynchronous backend that turns an instructor's requirements and reference material into course content. I worked on it as an AI Engineering intern at Fusemachines Nepal.
 

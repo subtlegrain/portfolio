@@ -1,26 +1,19 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Hanken_Grotesk, JetBrains_Mono, Unbounded } from 'next/font/google'
+import { IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google'
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site'
 import './studio.css'
 import './ask.css'
 
-const display = Unbounded({
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--ff-display',
-  display: 'swap',
-})
-
-const body = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800', '900'],
   style: ['normal', 'italic'],
-  variable: '--ff-body',
+  variable: '--ff-sans',
   display: 'swap',
 })
 
-const mono = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--ff-code',
@@ -70,10 +63,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#3b2bff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0a17' },
+    { media: '(prefers-color-scheme: light)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 }
+
+const vtScript = `(function(){document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vt')){sessionStorage.removeItem('vt');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.vt='in';}}catch(e){}})();`
 
 const themeScript = `(function(){try{var stored=window.localStorage.getItem('sk-theme');var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=stored==='light'||stored==='dark'?stored:(prefersDark?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='light';}})();`
 
@@ -85,11 +80,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: vtScript }} />
       </head>
       <body>
         {children}

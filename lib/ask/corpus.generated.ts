@@ -574,7 +574,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "ask-engine",
     "type": "project",
     "title": "Ask, the chat on this site",
-    "url": "/ask",
+    "url": "/work/ask",
     "tags": [
       "ask",
       "chat",
@@ -599,7 +599,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "ask-engine",
     "type": "project",
     "title": "Ask, the chat on this site",
-    "url": "/ask",
+    "url": "/work/ask",
     "tags": [
       "ask",
       "chat",
@@ -624,7 +624,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "ask-engine",
     "type": "project",
     "title": "Ask, the chat on this site",
-    "url": "/ask",
+    "url": "/work/ask",
     "tags": [
       "ask",
       "chat",
@@ -649,7 +649,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "ask-engine",
     "type": "project",
     "title": "Ask, the chat on this site",
-    "url": "/ask",
+    "url": "/work/ask",
     "tags": [
       "ask",
       "chat",
@@ -911,7 +911,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "hotel-pms",
     "type": "project",
     "title": "Hotel PMS for Nepal",
-    "url": "/blog/building-a-hotel-pms-for-nepal",
+    "url": "/work/hotel-pms",
     "tags": [
       "hotel",
       "pms",
@@ -937,7 +937,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "hotel-pms",
     "type": "project",
     "title": "Hotel PMS for Nepal",
-    "url": "/blog/building-a-hotel-pms-for-nepal",
+    "url": "/work/hotel-pms",
     "tags": [
       "hotel",
       "pms",
@@ -963,7 +963,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "hotel-pms",
     "type": "project",
     "title": "Hotel PMS for Nepal",
-    "url": "/blog/building-a-hotel-pms-for-nepal",
+    "url": "/work/hotel-pms",
     "tags": [
       "hotel",
       "pms",
@@ -989,7 +989,7 @@ export const contentPassages: SourcePassage[] = [
     "docId": "hotel-pms",
     "type": "project",
     "title": "Hotel PMS for Nepal",
-    "url": "/blog/building-a-hotel-pms-for-nepal",
+    "url": "/work/hotel-pms",
     "tags": [
       "hotel",
       "pms",

@@ -1,5 +1,6 @@
 import { Fx } from '@/components/site/fx'
 import { AgentLauncher } from '@/components/site/agent'
+import { FoldTransition } from '@/components/site/transition'
 import { StudioFooter } from './studio-footer'
 import { StudioNav } from './studio-nav'
 
@@ -14,6 +15,7 @@ export function SiteFrame({ children, active, progress = false }: { children: Re
       <StudioFooter />
       <Fx />
       <AgentLauncher />
+      <FoldTransition />
     </div>
   )
 }

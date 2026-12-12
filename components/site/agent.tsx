@@ -6,7 +6,6 @@
  */
 import { useEffect, useState } from 'react'
 import { loadAsk, openAsk } from '@/components/ask/ask'
-import { Logo } from './logo'
 
 export function AgentLauncher() {
   const [open, setOpen] = useState(false)
@@ -26,8 +25,7 @@ export function AgentLauncher() {
       onFocus={() => void loadAsk()}
       aria-label="Open Sudip’s agent"
     >
-      <span className="agent-face" aria-hidden="true"><Logo size={40} /></span>
-      <span className="agent-text"><b>Ask my agent</b><small>about my work</small></span>
+      <span className="agent-text">ask sudip<i className="caret" aria-hidden="true" /></span>
     </button>
   )
 }

@@ -23,7 +23,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (!post) notFound()
   return (
     <SiteFrame active="/blog" progress>
-      <section className="page-hero" data-blue-hero>
+      <section className="page-hero" data-dark>
         <div className="wrap">
           <p className="crumbs"><a className="ul" href="/blog">Blog</a><span aria-hidden="true">/</span><span>{formatDate(post.date)}</span></p>
           <h1>{post.title}</h1>

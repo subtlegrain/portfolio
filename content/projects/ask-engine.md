@@ -2,9 +2,18 @@
 id: ask-engine
 type: project
 title: Ask, the chat on this site
-url: /ask
+url: /work/ask
 date: 2026
 tags: [ask, chat, search, this site, chatbot, nlp, bm25, how does this work, engine, assistant, bot, offline, retrieval]
+order: 3
+name: Ask, a retrieval engine
+role: Wrote it from scratch
+year: 2026
+where: This site
+summary: A search-and-answer engine that runs in the browser with no model, so it cites its sources or admits it doesn't know. Graded on every build.
+stack: [TypeScript, BM25F, Information retrieval]
+facts: [100% on 49 eval questions, Under 1 ms median answer, 0 server calls]
+link: /work/ask
 ---
 Ask is the chat on this site. I wrote its retrieval and answering engine from scratch in TypeScript, and it runs entirely in your browser: no server, no API and no language model. Your messages never leave your device.
 

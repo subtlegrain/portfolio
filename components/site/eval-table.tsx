@@ -3,7 +3,7 @@ import type { EvalResult } from '@/lib/ask/eval'
 /** The Ask engine's evaluation as a table of bars. */
 export function EvalTable({ ev }: { ev: EvalResult }) {
   return (
-    <div className="eval-table" role="table" aria-label="Ask engine evaluation">
+    <div className="eval-table rv" role="table" aria-label="Ask engine evaluation">
       {ev.metrics.map((m) => (
         <div className="eval-row" role="row" key={m.label}>
           <span role="cell">{m.label}</span>
