@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-onest);
+  --font-mono: var(--font-geist-mono);
+  --color-ink: #0c0c0d;
+  --color-muted: #77777c;
+  --color-faint: #a9a9ae;
+  --color-line: #ececee;
+  --color-soft: #f6f6f7;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+/* Tailwind v4 resets buttons to the default cursor; interactive elements should say so. */
+button:not(:disabled),
+[role="button"],
+label:has(input[type="file"]) {
+  cursor: pointer;
+}
+
+/* Thin, quiet scrollbars for the two scroll regions. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #dcdce0 transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #dcdce0;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c4c4c9;
+}
+
+::selection {
+  background: #0c0c0d;
+  color: #fff;
+}
+
+/* Source drawer: animate height via grid rows. */
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.drawer > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 180ms ease-out both;
+}
+
+/* Status icon swap (pulsing dot -> check). */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 160ms ease-out both;
+}
+
+/* Light sweeping across text while a step is running. */
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, #a9a9ae 0%, #a9a9ae 40%, #0c0c0d 50%, #a9a9ae 60%, #a9a9ae 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .rise,
+  .settle,
+  .shimmer {
+    transition: none;
+    animation: none;
+  }
+  .shimmer {
+    color: var(--color-muted);
+  }
+}

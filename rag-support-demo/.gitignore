@@ -1,0 +1,24 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/chroma_db/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / Next
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+.DS_Store
+.evidence/
+
+# Runtime hotel store (contains guest tickets)
+backend/data/hotel_state.json
+backend/data/*.tmp
