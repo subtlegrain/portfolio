@@ -407,6 +407,7 @@ body.c-spot .torch{opacity:1}
 <div class="row" data-p="1" data-img="/home/img/pms.png"><span class="mono">02</span><span class="t">Hotel PMS Nepal</span><span class="m mono">Personal · 2026</span></div>
 <div class="row" data-p="2" data-img="/home/img/ask.png"><span class="mono">03</span><span class="t">Ask engine</span><span class="m mono">This site · 2026</span></div>
 <div class="row" data-p="3" data-img="/home/img/cgs.png"><span class="mono">04</span><span class="t">Cover-letter generator</span><span class="m mono">Sanima Bank · 2026</span></div>
+<div class="row" data-p="4" data-img=""><span class="mono">05</span><span class="t">RAG support agent</span><span class="m mono">Personal · 2026</span></div>
 </div></section>
 
 <section><div class="sh"><h2>Toolbox</h2><p>Keys tilt toward you, press in, and show the numbers.</p></div>
@@ -430,7 +431,7 @@ body.c-spot .torch{opacity:1}
 
 <div class="agentpop" id="agentpop" role="dialog" aria-label="Sudip's agent">
 <div class="chat" id="chat">
-  <div class="chat-top"><span class="av"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></span><div><b>Sudip's agent</b><span class="mono">46 passages · in your browser</span></div><button class="chat-new mono" id="chatnew">New chat</button><button class="chat-x" id="chatx" aria-label="Close">×</button></div>
+  <div class="chat-top"><span class="av"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></span><div><b>Sudip's agent</b><span class="mono">51 passages · in your browser</span></div><button class="chat-new mono" id="chatnew">New chat</button><button class="chat-x" id="chatx" aria-label="Close">×</button></div>
   <div class="thread" id="thread"><div class="empty" id="empty"><h3>What do you want to know?</h3><div class="sugg">
     <button>What did you do at Fusemachines?</button><button>How is the hotel PMS secured?</button><button>Does the Ask engine use an LLM?</button><button>What's your stack?</button><button>Are you open to roles?</button></div></div></div>
   <form class="composer" id="composer"><input id="q" autocomplete="off" placeholder="Message Sudip's agent…" aria-label="Your question"><button class="send" id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
@@ -443,7 +444,7 @@ body.c-spot .torch{opacity:1}
 <a class="fl" href="/sudip-khatri-cv.pdf" target="_blank"><span>Download CV</span><svg viewBox="0 0 28 28"><path d="M5 14h18M16 7l7 7-7 7"/></svg></a></section>
 </main>
 
-<div class="case" id="case"><div class="case-bar"><a class="case-home" href="#top" aria-label="Sudip Khatri, home"><span class="wm" aria-hidden="true"><span style="--i:0">s</span><span style="--i:1">u</span><span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">p</span><i>.</i></span></a><button class="cap" id="back"><span class="disc light"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></span>All work</button><button class="cap" id="nextp"><span class="disc hot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>Next project</button></div><p class="mono" id="cmeta"></p><h1 id="ctitle"></h1><div class="shot" id="cshot"></div><p id="ctext"></p><p class="mono" style="margin-top:40px">The real interface</p><img id="creal" alt="" style="width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)"></div>
+<div class="case" id="case"><div class="case-bar"><a class="case-home" href="#top" aria-label="Sudip Khatri, home"><span class="wm" aria-hidden="true"><span style="--i:0">s</span><span style="--i:1">u</span><span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">p</span><i>.</i></span></a><button class="cap" id="back"><span class="disc light"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></span>All work</button><button class="cap" id="nextp"><span class="disc hot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>Next project</button></div><p class="mono" id="cmeta"></p><h1 id="ctitle"></h1><div class="shot" id="cshot"></div><p id="ctext"></p><a class="pill black" id="clink" target="_blank" rel="noopener" style="margin-top:26px;display:none">See the code on GitHub</a><p class="mono" style="margin-top:40px">The real interface</p><img id="creal" alt="" style="width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)"></div>
 <button class="launch" id="launch" aria-label="Ask my agent"><span class="av"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg></span>Ask</button>
 <div class="lens" id="lens"></div><div class="blob" id="blob"></div><div class="torch" id="torch"></div>
 
@@ -453,7 +454,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=[{t:'Content generation system',m:'Fusemachines Nepal · 2026 · AI engineering intern',img:'/home/img/cgs.png',x:'An asynchronous backend that turns an instructor\'s brief and reference PDFs into structured course content for an LMS, in six stages from brief to LMS. Hybrid retrieval fuses dense pgvector search and PostgreSQL full-text search with Reciprocal Rank Fusion (k = 60).'},
 {t:'Hotel PMS for Nepal',m:'Personal project · 2026',img:'/home/img/pms.png',x:'Multi-tenant hotel software where the database enforces the rules: row-level security per hotel, idempotent commands, an append-only ledger and encrypted guest data. 563 tests.'},
 {t:'Ask, a retrieval engine',m:'This site · 2026',img:'/home/img/ask.png',x:'A search-and-answer engine that runs in your browser with no model and no server. It cites its sources or admits it doesn\'t know, and it is graded on 53 questions on every build.'},
-{t:'Cover-letter generator',m:'Sanima Bank · 2026',img:'',x:'A cover-letter generator on the Gemini API that reads a PDF CV and a job description and drafts a tailored letter.'}];
+{t:'Cover-letter generator',m:'Sanima Bank · 2026',img:'',x:'A cover-letter generator on the Gemini API that reads a PDF CV and a job description and drafts a tailored letter.'},
+{t:'Citation-backed RAG support agent',m:'Personal project · 2026',img:'',l:'https://github.com/subtlegrain/rag-support-demo',x:'A guest-support agent for a fictional hotel in Pokhara, built as a LangGraph state machine behind FastAPI. It answers policy questions only from the hotel\'s PDFs, with a citation (file, page and exact quote) on every claim, works out prices with deterministic Python tools, and hands off to the front desk instead of guessing. A verifier blocks any answer whose citations or numbers it cannot check. On a 10-case golden eval against the live model it passed 10 of 10, with no hallucinations on refusals and prompt injection.'}];
 // switcher
 $$('.switch [data-s]').forEach(b=>b.onclick=()=>{document.body.dataset.surface=b.dataset.s;$$('.switch [data-s]').forEach(x=>x.classList.toggle('on',x===b))});
 $$('.switch [data-c]').forEach(b=>b.onclick=()=>{document.body.classList.remove('c-blob','c-spot');if(b.dataset.c!=='none')document.body.classList.add('c-'+b.dataset.c);$$('.switch [data-c]').forEach(x=>x.classList.toggle('on',x===b))});
@@ -522,7 +524,7 @@ const thread=$('#thread'),form=$('#composer'),input=$('#q'),send=$('#send');let 
 const AVI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5"/></svg>';
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 // site links -> prototype case pages where we have them
-const CASE_OF=u=>/\/work\/ask/.test(u)?2:/\/work\/hotel-pms/.test(u)?1:/^\/about/.test(u)?0:null;
+const CASE_OF=u=>/\/work\/rag-support-agent/.test(u)?4:/\/work\/ask/.test(u)?2:/\/work\/hotel-pms/.test(u)?1:/^\/about/.test(u)?0:null;
 function md(t){const out=[];let list=null;t.split('\n').forEach(line=>{let b=esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*\*(.*)$/,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>');
   if(/^\s*[-•] /.test(line)){if(!list){list=[];out.push(list)}list.push('<li>'+b.replace(/^\s*[-•] /,'')+'</li>')}else{list=null;if(line.trim())out.push('<p>'+b+'</p>')}});
   return out.map(x=>Array.isArray(x)?'<ul>'+x.join('')+'</ul>':x).join('')}
@@ -573,7 +575,7 @@ $('#chatnew').onclick=()=>{if(gen)gen.stop();actx={};emptyState()};
 // case overlay: T6 circle open, T2 curtain close
 const cs=$('#case');
 let curCase=0;
-function openCase(i,e){curCase=i;const p=P[i];$('#ctitle').textContent=p.t;$('#cmeta').textContent=p.m;$('#cshot').innerHTML=COVER(i);$('#creal').src=p.img||'';$('#creal').style.display=$('#creal').previousElementSibling.style.display=p.img?'':'none';$('#ctext').textContent=p.x;cs.classList.add('on');cs.scrollTop=0;
+function openCase(i,e){curCase=i;const p=P[i];$('#ctitle').textContent=p.t;$('#cmeta').textContent=p.m;$('#cshot').innerHTML=COVER(i);$('#creal').src=p.img||'';$('#creal').style.display=$('#creal').previousElementSibling.style.display=p.img?'':'none';$('#ctext').textContent=p.x;$('#clink').href=p.l||'#';$('#clink').style.display=p.l?'inline-flex':'none';cs.classList.add('on');cs.scrollTop=0;
  const x=e.clientX,y=e.clientY,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));cs.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:reduced?1:750,easing:'cubic-bezier(.7,0,.25,1)'})}
 async function closeCase(mid){const w=document.createElement('div');w.className='wipe';w.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#ff3b1f"/></svg>';document.body.append(w);const p=w.querySelector('path');
  const anim=(dur,shape)=>new Promise(res=>{const t0=performance.now();(function k(now){let t=Math.min(1,(now-t0)/dur);t=1-Math.pow(1-t,3);p.setAttribute('d',shape(t*100));t<1?requestAnimationFrame(k):res()})(t0)});
