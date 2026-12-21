@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>dotrules | Sudip Khatri</title>
+<meta name="description" content="A CLI that sets up AI coding agents with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudip Khatri">
+<meta property="og:title" content="dotrules | Sudip Khatri">
+<meta property="og:description" content="A CLI that sets up AI coding agents with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dotrules | Sudip Khatri">
+<meta name="twitter:description" content="A CLI that sets up AI coding agents with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.">
+<meta name="twitter:image" content="/og.png">
+<meta name="theme-color" content="#26383f">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preload" href="/site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/site/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case p-dotrules">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/" aria-label="Sudip Khatri, home"><svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/></svg></a><div class="has"><a href="/work" aria-current="true">Work</a><div class="drop"><div><a class="ground p-content-generation-system" href="/work/content-generation-system"><b>6</b><span>Content generation</span></a><a class="ground p-hotel-pms" href="/work/hotel-pms"><b>563</b><span>Hotel PMS</span></a><a class="ground p-socraticrag" href="/work/socraticrag"><b>25</b><span>SocraticRAG</span></a><a class="ground p-bank-agents" href="/work/bank-agents"><b>66</b><span>Bank agents</span></a><a class="ground p-dotrules" href="/work/dotrules" aria-current="page"><b>80</b><span>dotrules</span></a><a class="ground p-dotmcp" href="/work/dotmcp"><b>128</b><span>dotmcp</span></a></div></div></div><a href="/about">About</a><a href="/contact">Contact</a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></nav></header>
+<main id="main" tabindex="-1">
+<header class="cover ground" style="view-transition-name:p-dotrules">
+  <div class="say"><h1>dotrules</h1><p class="lead">A CLI that sets up AI coding agents with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.</p>
+  <p class="cmd"><code>npx @subtlegrain/dotrules</code><button type="button" data-copy="npx @subtlegrain/dotrules">Copy</button></p>
+  <p class="cta"><a class="btn line" href="https://github.com/subtlegrain/dotrules" target="_blank" rel="noopener">Code on GitHub<span class="sr"> (opens in a new tab)</span></a><a class="btn line" href="https://www.npmjs.com/package/@subtlegrain/dotrules" target="_blank" rel="noopener">Package on npm<span class="sr"> (opens in a new tab)</span></a></p></div>
+  <figure><canvas class="marks" role="img" aria-label="80 lines: the most a rule file is meant to hold." data-n="80" data-fill="80" data-shape="line"></canvas><figcaption>80 lines: the most a rule file is meant to hold.</figcaption></figure>
+</header>
+<dl class="facts"><div><dt>Type</dt><dd>npm package, MIT</dd></div><div><dt>Role</dt><dd>My own package</dd></div><div><dt>Version</dt><dd>v0.2.0, published</dd></div><div><dt>Works with</dt><dd>Claude Code, Codex CLI, Gemini CLI, Cursor, GitHub Copilot, Devin Desktop</dd></div></dl>
+
+<article class="part">
+  
+  <dl class="stats"><div><dt>AI coding agents supported</dt><dd>6</dd></div><div><dt>commands, from init to undo</dt><dd>8</dd></div><div><dt>line limit for each rule file</dt><dd>80</dd></div><div><dt>network calls or API keys</dt><dd>0</dd></div></dl>
+  <section class="row "><h3>The problem</h3><div class="prose"><p>Agents ignore long rule files and read .env files they were told to avoid. Each tool has its own file, so CLAUDE.md, .cursorrules and Copilot instructions drift apart and disagree, and rules often name the wrong commands, like npm test in a pnpm repo.</p></div></section>
+  <section class="try" data-demo="files"><header><h3>Choose your agents</h3><p>One file holds the rules. dotrules writes a small file for each agent you use, and every one of them points back.</p></header><div class="stage"></div></section>
+  <section class="row "><h3>What I built</h3><div class="prose"><ul><li><b>One source.</b> AGENTS.md holds the shared rules; each tool's file only points to it, and <code>sync --check</code> fails CI on drift.</li><li><b>Guardrails, not hopes.</b> Reading secrets is blocked in each tool's own settings, and it tells you which tools can only be asked.</li><li><b>Context X-ray.</b> <code>dotrules context</code> shows every file each agent loads, in order, with imports and a token estimate.</li><li><b>Doctor</b> flags bloat, vague rules, duplicates and commands that use the wrong package manager.</li><li><b>Safe by default.</b> <code>--dry-run</code> previews everything, existing files get a diff and a backup, and <code>undo</code> reverts the last run.</li></ul></div></section>
+  <section class="flow ground"><h3>How it runs</h3><ol style="--n:5"><li style="--i:0"><i></i>Detect the repo's real commands</li><li style="--i:1"><i></i>Ask scope, agents, working style</li><li style="--i:2"><i></i>Write AGENTS.md and thin tool files</li><li style="--i:3"><i></i>Merge guardrails into tool settings</li><li style="--i:4"><i></i>Check for drift in CI</li></ol><svg class="bl rider" viewBox="-50 -50 100 100" aria-hidden="true" style="left:0;top:0;width:58px;--r:0deg"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="2.9"/><circle cx="7.5" cy="-29" r="2.9"/><circle cx="18.5" cy="-28" r="2.9"/><circle cx="7" cy="-21" r="2.9"/><circle cx="16" cy="-20" r="2.9"/></g></g></svg></section>
+  
+  <section class="row "><h3>What happened</h3><div class="prose"><p>Published on npm as @subtlegrain/dotrules v0.2.0, a single ESM file for Node 20 with two runtime dependencies. A prompt mode prints a setup interview to paste into any of the 6 agents: it asks 3 or 4 questions and runs init for you, with no API keys.</p><p><code>adopt</code> merges existing rule files into one AGENTS.md, removes duplicates, flags contradictions and keeps backups. Stealth mode keeps every AI file out of git status.</p></div></section>
+  
+  <section class="row quiet"><h3>Built with</h3><div class="prose"><p>TypeScript, Node.js 20.12+, tsup, Vitest, pnpm, @clack/prompts, picocolors</p></div></section>
+  
+</article>
+<a class="next ground p-dotmcp" style="view-transition-name:p-dotmcp" href="/work/dotmcp"><span>Next project</span><b>dotmcp</b><canvas class="marks" role="img" aria-label="128 rings: the most tools Copilot accepts, and where dotmcp warns you." data-n="128" data-fill="128" data-shape="ring"></canvas></a>
+<footer class="foot"><p>Sudip Khatri, Kathmandu</p><p><a href="mailto:sudip33khatri@gmail.com">Email</a><a class="" href="https://github.com/subtlegrain" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a><a class="" href="https://linkedin.com/in/sudip-khatri-993b40240" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV</a></p></footer>
+</main>
+<script src="/site/site.js"></script>
+<script src="/site/demos.js"></script>
+</body>
+</html>

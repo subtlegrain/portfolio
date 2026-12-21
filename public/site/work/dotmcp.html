@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>dotmcp | Sudip Khatri</title>
+<meta name="description" content="A CLI to see, audit and sync every MCP server your AI agents load, across six coding agents. No API keys, and secrets are always masked.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudip Khatri">
+<meta property="og:title" content="dotmcp | Sudip Khatri">
+<meta property="og:description" content="A CLI to see, audit and sync every MCP server your AI agents load, across six coding agents. No API keys, and secrets are always masked.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dotmcp | Sudip Khatri">
+<meta name="twitter:description" content="A CLI to see, audit and sync every MCP server your AI agents load, across six coding agents. No API keys, and secrets are always masked.">
+<meta name="twitter:image" content="/og.png">
+<meta name="theme-color" content="#26383f">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preload" href="/site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/site/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case p-dotmcp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/" aria-label="Sudip Khatri, home"><svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/></svg></a><div class="has"><a href="/work" aria-current="true">Work</a><div class="drop"><div><a class="ground p-content-generation-system" href="/work/content-generation-system"><b>6</b><span>Content generation</span></a><a class="ground p-hotel-pms" href="/work/hotel-pms"><b>563</b><span>Hotel PMS</span></a><a class="ground p-socraticrag" href="/work/socraticrag"><b>25</b><span>SocraticRAG</span></a><a class="ground p-bank-agents" href="/work/bank-agents"><b>66</b><span>Bank agents</span></a><a class="ground p-dotrules" href="/work/dotrules"><b>80</b><span>dotrules</span></a><a class="ground p-dotmcp" href="/work/dotmcp" aria-current="page"><b>128</b><span>dotmcp</span></a></div></div></div><a href="/about">About</a><a href="/contact">Contact</a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></nav></header>
+<main id="main" tabindex="-1">
+<header class="cover ground" style="view-transition-name:p-dotmcp">
+  <div class="say"><h1>dotmcp</h1><p class="lead">A CLI to see, audit and sync every MCP server your AI agents load, across six coding agents. No API keys, and secrets are always masked.</p>
+  <p class="cmd"><code>npx @subtlegrain/dotmcp xray</code><button type="button" data-copy="npx @subtlegrain/dotmcp xray">Copy</button></p>
+  <p class="cta"><a class="btn line" href="https://github.com/subtlegrain/dotmcp" target="_blank" rel="noopener">Code on GitHub<span class="sr"> (opens in a new tab)</span></a><a class="btn line" href="https://www.npmjs.com/package/@subtlegrain/dotmcp" target="_blank" rel="noopener">Package on npm<span class="sr"> (opens in a new tab)</span></a></p></div>
+  <figure><canvas class="marks" role="img" aria-label="128 rings: the most tools Copilot accepts, and where dotmcp warns you." data-n="128" data-fill="128" data-shape="ring"></canvas><figcaption>128 rings: the most tools Copilot accepts, and where dotmcp warns you.</figcaption></figure>
+</header>
+<dl class="facts"><div><dt>Type</dt><dd>npm package, MIT</dd></div><div><dt>Role</dt><dd>My own package</dd></div><div><dt>Version</dt><dd>v0.1.0, published</dd></div><div><dt>Works with</dt><dd>Claude Code, Copilot in VS Code, Cursor, Codex CLI, Gemini CLI, Devin Desktop</dd></div></dl>
+
+<article class="part">
+  
+  <dl class="stats"><div><dt>agents read, audited and synced</dt><dd>6</dd></div><div><dt>commands: xray, doctor, sync, migrate, undo</dt><dd>5</dd></div><div><dt>servers probed at once, each with a timeout</dt><dd>4</dd></div><div><dt>tool cap in Copilot that it warns about</dt><dd>128</dd></div></dl>
+  <section class="row "><h3>The problem</h3><div class="prose"><p>Each agent keeps its MCP servers in its own file, with its own syntax for environment variables. Configs drift, secrets end up hard-coded, and nobody knows how many tools and tokens each agent loads. A cloned repo's config could even run code or send your tokens elsewhere.</p></div></section>
+  <section class="try" data-demo="sync"><header><h3>One server, five dialects</h3><p>This is real output from dotmcp sync. The same server, rewritten the way each agent expects it. The token itself is never written down, only its name.</p></header><div class="stage"></div></section>
+  <section class="row "><h3>What I built</h3><div class="prose"><ul><li><code>xray</code> lists every server across all 6 agents: transport, scope, which agents load it, env vars and blast radius. It starts nothing.</li><li><code>xray --probe</code> connects to each server to count its tools, its write and destructive tools, and its token cost.</li><li><code>doctor</code> finds hard-coded secrets, unpinned <code>npx -y</code>, deprecated files, the wrong env syntax for each client, drift and duplicates.</li><li><code>sync</code> copies .mcp.json into Cursor, Codex, Gemini and Devin, each in its own syntax; <code>--check</code> fails CI on drift.</li></ul></div></section>
+  <section class="flow ground"><h3>How it runs</h3><ol style="--n:5"><li style="--i:0"><i></i>Read project, user and local configs</li><li style="--i:1"><i></i>Mask every string it prints</li><li style="--i:2"><i></i>Probe only when asked</li><li style="--i:3"><i></i>Write each client's own syntax</li><li style="--i:4"><i></i>Back up every write for undo</li></ol><svg class="bl rider" viewBox="-50 -50 100 100" aria-hidden="true" style="left:0;top:0;width:58px;--r:0deg"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="2.9"/><circle cx="7.5" cy="-29" r="2.9"/><circle cx="18.5" cy="-28" r="2.9"/><circle cx="7" cy="-21" r="2.9"/><circle cx="16" cy="-20" r="2.9"/></g></g></svg></section>
+  
+  <section class="row "><h3>What happened</h3><div class="prose"><p>Published on npm as @subtlegrain/dotmcp v0.1.0, with an offline Vitest suite. Codex TOML is patched one server block at a time, leaving other settings and comments untouched, and undo is hash-checked so files you edited since are left alone.</p><p>Servers defined inside a repo are skipped unless you pass <code>--allow-project-exec</code>. A probed server gets only PATH, HOME and TMPDIR plus the variables its own config names, and is stopped across its whole process group.</p></div></section>
+  
+  <section class="row quiet"><h3>Built with</h3><div class="prose"><p>TypeScript, Node.js 20.12+, tsup, Vitest, pnpm, smol-toml, picocolors</p></div></section>
+  
+</article>
+<a class="next ground p-content-generation-system" style="view-transition-name:p-content-generation-system" href="/work/content-generation-system"><span>Next project</span><b>Content generation system</b><canvas class="marks" role="img" aria-label="Six slabs, one for each stage a brief passes through." data-n="6" data-fill="6" data-shape="slab" data-labels="Ingest|Plan|Write|Review|Revise|Render"></canvas></a>
+<footer class="foot"><p>Sudip Khatri, Kathmandu</p><p><a href="mailto:sudip33khatri@gmail.com">Email</a><a class="" href="https://github.com/subtlegrain" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a><a class="" href="https://linkedin.com/in/sudip-khatri-993b40240" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV</a></p></footer>
+</main>
+<script src="/site/site.js"></script>
+<script src="/site/demos.js"></script>
+</body>
+</html>

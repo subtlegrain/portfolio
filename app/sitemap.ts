@@ -2,6 +2,9 @@ import type { MetadataRoute } from 'next'
 import { absoluteSiteUrl } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const home = absoluteSiteUrl('/')
-  return home ? [{ url: home, changeFrequency: 'monthly', priority: 1 }] : []
+  const paths = ['/', '/work', '/about', '/contact', '/work/content-generation-system', '/work/hotel-pms', '/work/socraticrag', '/work/bank-agents', '/work/dotrules', '/work/dotmcp']
+  return paths.flatMap((path) => {
+    const url = absoluteSiteUrl(path)
+    return url ? [{ url, changeFrequency: 'monthly' as const, priority: path === '/' ? 1 : 0.7 }] : []
+  })
 }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hotel PMS for Nepal | Sudip Khatri</title>
+<meta name="description" content="Multi-tenant hotel software for independent hotels in Nepal, where the database enforces the rules.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudip Khatri">
+<meta property="og:title" content="Hotel PMS for Nepal | Sudip Khatri">
+<meta property="og:description" content="Multi-tenant hotel software for independent hotels in Nepal, where the database enforces the rules.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hotel PMS for Nepal | Sudip Khatri">
+<meta name="twitter:description" content="Multi-tenant hotel software for independent hotels in Nepal, where the database enforces the rules.">
+<meta name="twitter:image" content="/og.png">
+<meta name="theme-color" content="#26383f">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preload" href="/site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/site/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case p-hotel-pms">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/" aria-label="Sudip Khatri, home"><svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/></svg></a><div class="has"><a href="/work" aria-current="true">Work</a><div class="drop"><div><a class="ground p-content-generation-system" href="/work/content-generation-system"><b>6</b><span>Content generation</span></a><a class="ground p-hotel-pms" href="/work/hotel-pms" aria-current="page"><b>563</b><span>Hotel PMS</span></a><a class="ground p-socraticrag" href="/work/socraticrag"><b>25</b><span>SocraticRAG</span></a><a class="ground p-bank-agents" href="/work/bank-agents"><b>66</b><span>Bank agents</span></a><a class="ground p-dotrules" href="/work/dotrules"><b>80</b><span>dotrules</span></a><a class="ground p-dotmcp" href="/work/dotmcp"><b>128</b><span>dotmcp</span></a></div></div></div><a href="/about">About</a><a href="/contact">Contact</a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></nav></header>
+<main id="main" tabindex="-1">
+<header class="cover ground" style="view-transition-name:p-hotel-pms">
+  <div class="say"><h1 class="long">Hotel PMS for Nepal</h1><p class="lead">Multi-tenant hotel software for independent hotels in Nepal, where the database enforces the rules.</p>
+  
+  </div>
+  <figure><canvas class="marks" role="img" aria-label="563 marks, one for each test." data-n="563" data-fill="563" data-shape="room"></canvas><figcaption>563 marks, one for each test.</figcaption></figure>
+</header>
+<dl class="facts"><div><dt>Type</dt><dd>Personal project, 2026</dd></div><div><dt>Role</dt><dd>Designed it and built it with AI coding agents, with a reviewer agent checking every change</dd></div><div><dt>Status</dt><dd>Paused while I work on AI engineering</dd></div><div><dt>Code</dt><dd>Private</dd></div></dl>
+
+<article class="part">
+  
+  <dl class="stats"><div><dt>unit and database tests</dt><dd>563</dd></div><div><dt>SQL migrations</dt><dd>18</dd></div><div><dt>double bookings, refused by a constraint</dt><dd>0</dd></div><div><dt>commits in three weeks</dt><dd>400</dd></div></dl>
+  <section class="row "><h3>The problem</h3><div class="prose"><p>Independent hotels in Nepal need one system for the rooms board, check-in, immigration details for foreign guests, charges, payments, check-out, housekeeping and bookings, with each hotel's data kept apart.</p></div></section>
+  <section class="try" data-demo="rooms"><header><h3>Try to book a taken room</h3><p>Pick a stay length, then press a night. Bookings that touch are fine. Bookings that overlap are refused by the same rule the hotel's database uses.</p></header><div class="stage"></div></section>
+  <section class="row "><h3>What I built</h3><div class="prose"><p>Put the rules in the database so the app cannot break them.</p><ul><li><b>Isolation.</b> Each hotel's data is separated by PostgreSQL row-level security, enabled and forced.</li><li><b>Changes.</b> Every change is a validated command with an idempotency key and an expected version.</li><li><b>Money</b> is an append-only ledger in paisa.</li><li><b>Passport details</b> are encrypted with a per-hotel key.</li></ul></div></section>
+  <section class="flow ground"><h3>How it runs</h3><ol style="--n:5"><li style="--i:0"><i></i>Validated command</li><li style="--i:1"><i></i>Idempotency key and expected version</li><li style="--i:2"><i></i>Row-level security per hotel</li><li style="--i:3"><i></i>Append-only ledger</li><li style="--i:4"><i></i>Constraint against double booking</li></ol><svg class="bl rider" viewBox="-50 -50 100 100" aria-hidden="true" style="left:0;top:0;width:58px;--r:0deg"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="2.9"/><circle cx="7.5" cy="-29" r="2.9"/><circle cx="18.5" cy="-28" r="2.9"/><circle cx="7" cy="-21" r="2.9"/><circle cx="16" cy="-20" r="2.9"/></g></g></svg></section>
+  <figure class="shot"><img src="/home/img/pms.png" width="1440" height="690" loading="lazy" alt="The rooms board: each room shows its guest, nights, status and what is due" style="aspect-ratio:1440/690"></figure>
+  <section class="row "><h3>What happened</h3><div class="prose"><p>563 unit and database tests, including cross-tenant ones, and 18 SQL migrations. The app also has a 3D view of the building.</p><p>I wrote the rules and made the product decisions, and built it with AI coding agents working under those rules, with an independent reviewer agent checking every change before it was merged.</p></div></section>
+  
+  <section class="row quiet"><h3>Built with</h3><div class="prose"><p>Next.js 16, React 19, TypeScript, PostgreSQL 17, Drizzle ORM, Better Auth with TOTP, Zod, Three.js, Docker, Caddy</p></div></section>
+  
+</article>
+<a class="next ground p-socraticrag" style="view-transition-name:p-socraticrag" href="/work/socraticrag"><span>Next project</span><b>SocraticRAG</b><canvas class="marks" role="img" aria-label="25 pages, one for each test question. All 25 ranked the right page first." data-n="25" data-fill="25" data-shape="page"></canvas></a>
+<footer class="foot"><p>Sudip Khatri, Kathmandu</p><p><a href="mailto:sudip33khatri@gmail.com">Email</a><a class="" href="https://github.com/subtlegrain" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a><a class="" href="https://linkedin.com/in/sudip-khatri-993b40240" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV</a></p></footer>
+</main>
+<script src="/site/site.js"></script>
+<script src="/site/demos.js"></script>
+</body>
+</html>

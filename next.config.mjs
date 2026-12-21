@@ -4,15 +4,23 @@ const nextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    // Every older page now lives inside the home page (case studies, the Ask agent).
+    // Older addresses go to the landing page. /work, /about and /contact are real pages now.
     return [
       ...['/ai', '/hotels', '/cafes', '/treks', '/pricing'].map((source) => ({ source, destination: '/', permanent: true })),
-      ...['/about', '/ask', '/work/:path*', '/blog/:path*', '/prototype/:path*'].map((source) => ({ source, destination: '/', permanent: false })),
+      ...['/ask', '/blog/:path*', '/prototype/:path*'].map((source) => ({ source, destination: '/', permanent: false })),
     ]
   },
   async rewrites() {
-    // The home page is a single static document in public/home (design, covers and the compiled Ask engine).
-    return { beforeFiles: [{ source: '/', destination: '/home/index.html' }] }
+    // The site is static pages in public/site, each at a clean address.
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/site/index.html' },
+        { source: '/work', destination: '/site/work.html' },
+        { source: '/work/:slug', destination: '/site/work/:slug.html' },
+        { source: '/about', destination: '/site/about.html' },
+        { source: '/contact', destination: '/site/contact.html' },
+      ],
+    }
   },
   async headers() {
     return [

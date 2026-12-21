@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SocraticRAG | Sudip Khatri</title>
+<meta name="description" content="Upload a research paper in English or Nepali. It reads the text, figures, tables and equations, writes questions from recall to critique, then tutors you: hints first, never the answer up front.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudip Khatri">
+<meta property="og:title" content="SocraticRAG | Sudip Khatri">
+<meta property="og:description" content="Upload a research paper in English or Nepali. It reads the text, figures, tables and equations, writes questions from recall to critique, then tutors you: hints first, never the answer up front.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SocraticRAG | Sudip Khatri">
+<meta name="twitter:description" content="Upload a research paper in English or Nepali. It reads the text, figures, tables and equations, writes questions from recall to critique, then tutors you: hints first, never the answer up front.">
+<meta name="twitter:image" content="/og.png">
+<meta name="theme-color" content="#26383f">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preload" href="/site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/site/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case p-socraticrag">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/" aria-label="Sudip Khatri, home"><svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/></svg></a><div class="has"><a href="/work" aria-current="true">Work</a><div class="drop"><div><a class="ground p-content-generation-system" href="/work/content-generation-system"><b>6</b><span>Content generation</span></a><a class="ground p-hotel-pms" href="/work/hotel-pms"><b>563</b><span>Hotel PMS</span></a><a class="ground p-socraticrag" href="/work/socraticrag" aria-current="page"><b>25</b><span>SocraticRAG</span></a><a class="ground p-bank-agents" href="/work/bank-agents"><b>66</b><span>Bank agents</span></a><a class="ground p-dotrules" href="/work/dotrules"><b>80</b><span>dotrules</span></a><a class="ground p-dotmcp" href="/work/dotmcp"><b>128</b><span>dotmcp</span></a></div></div></div><a href="/about">About</a><a href="/contact">Contact</a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></nav></header>
+<main id="main" tabindex="-1">
+<header class="cover ground" style="view-transition-name:p-socraticrag">
+  <div class="say"><h1>SocraticRAG</h1><p class="lead">Upload a research paper in English or Nepali. It reads the text, figures, tables and equations, writes questions from recall to critique, then tutors you: hints first, never the answer up front.</p>
+  
+  <p class="cta"><a class="btn line" href="https://github.com/subtlegrain/SocraticRAG" target="_blank" rel="noopener">Code on GitHub<span class="sr"> (opens in a new tab)</span></a></p></div>
+  <figure><canvas class="marks" role="img" aria-label="25 pages, one for each test question. All 25 ranked the right page first." data-n="25" data-fill="25" data-shape="page"></canvas><figcaption>25 pages, one for each test question. All 25 ranked the right page first.</figcaption></figure>
+</header>
+<dl class="facts"><div><dt>Type</dt><dd>Personal project, open source</dd></div><div><dt>Role</dt><dd>My own project, from ingestion to evaluation</dd></div><div><dt>Status</dt><dd>CI on GitHub Actions</dd></div></dl>
+
+<article class="part">
+  
+  <dl class="stats"><div><dt>hit@1 in English and Nepali, Gemini hybrid, 25 questions</dt><dd>1.000</dd></div><div><dt>Nepali hit@1 once BM25 joins bge-small</dt><dd>0.5 to 0.8</dd></div><div><dt>tests, with an 85% coverage gate</dt><dd>83</dd></div><div><dt>question levels, recall to critique</dt><dd>4</dd></div></dl>
+  <section class="row "><h3>The problem</h3><div class="prose"><p>Reading a research paper alone is hard, and a chatbot that hands over answers teaches little. The paper may be in English or Nepali, and much of it lives in figures, tables and equations.</p></div></section>
+  <section class="try" data-demo="pages"><header><h3>See what fixed Nepali search</h3><p>Pick an embedding model and switch keyword search on or off. A filled page is a test question where the right page came first. These are the measured results.</p></header><div class="stage"></div></section>
+  <section class="row "><h3>What I built</h3><div class="prose"><ul><li><b>Ingestion</b> parses text with font cues, chunks by section, and crops figures, tables and equations with vision-model descriptions. Garbled Devanagari pages are re-read from page images.</li><li><b>Retrieval</b> uses Qdrant dense and sparse vectors with BM25 weights, fused with Reciprocal Rank Fusion.</li><li><b>Questions</b> follow a concept map with prerequisites first, one grounded question per level.</li><li><b>The tutor</b> is a LangGraph state machine: diagnose, evaluate, hint ladder, challenge misconceptions, explain, mastery check. Sessions are checkpointed in SQLite and survive restarts.</li><li><b>An answer-leak guard</b> pairs an n-gram check with an LLM judge for paraphrased or translated answers.</li></ul></div></section>
+  <section class="flow ground"><h3>How it runs</h3><ol style="--n:5"><li style="--i:0"><i></i>Upload a PDF or an arXiv id</li><li style="--i:1"><i></i>Parse text, figures, tables, equations</li><li style="--i:2"><i></i>Dense and sparse vectors in Qdrant</li><li style="--i:3"><i></i>Concept map and questions</li><li style="--i:4"><i></i>LangGraph tutor session</li></ol><svg class="bl rider" viewBox="-50 -50 100 100" aria-hidden="true" style="left:0;top:0;width:58px;--r:0deg"><path transform="rotate(0)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(72)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(144)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(216)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><path transform="rotate(288)" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/><g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="2.9"/><circle cx="7.5" cy="-29" r="2.9"/><circle cx="18.5" cy="-28" r="2.9"/><circle cx="7" cy="-21" r="2.9"/><circle cx="16" cy="-20" r="2.9"/></g></g></svg></section>
+  
+  <section class="row "><h3>What happened</h3><div class="prose"><p>Every retrieval change was measured before and after. On the fixtures, a 4-page English and a 3-page Nepali explainer with 25 questions, hybrid retrieval with Gemini embeddings ranks the right page first for every question in both languages. BM25 is what makes Nepali work for small neural embedders: bge-small goes from 0.500 to 0.800.</p><p>Operations are built in: JSON logs, Prometheus metrics, OpenTelemetry traces, API keys, rate limiting, a daily budget per model, a response cache and a Groq fallback.</p></div></section>
+  <section class="row "><h3>What I'd do next</h3><div class="prose"><p>A larger labelled evaluation set. The fixture papers are short, so retrieval scores saturate.</p></div></section>
+  <section class="row quiet"><h3>Built with</h3><div class="prose"><p>Python 3.12, FastAPI, LangGraph, Qdrant, Gemini API, Groq, PyMuPDF, SQLAlchemy, Alembic, Streamlit, Plotly, Prometheus, OpenTelemetry, Docker</p></div></section>
+  
+</article>
+<a class="next ground p-bank-agents" style="view-transition-name:p-bank-agents" href="/work/bank-agents"><span>Next project</span><b>Bank agents</b><canvas class="marks" role="img" aria-label="70 questions from my own check. The four hollow ones are where search missed the right rule." data-n="70" data-fill="66" data-shape="dot"></canvas></a>
+<footer class="foot"><p>Sudip Khatri, Kathmandu</p><p><a href="mailto:sudip33khatri@gmail.com">Email</a><a class="" href="https://github.com/subtlegrain" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a><a class="" href="https://linkedin.com/in/sudip-khatri-993b40240" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener">CV</a></p></footer>
+</main>
+<script src="/site/site.js"></script>
+<script src="/site/demos.js"></script>
+</body>
+</html>
