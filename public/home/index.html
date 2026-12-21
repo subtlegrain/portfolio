@@ -157,11 +157,11 @@ main{display:block}
   grid-template-areas:
   "art art art name name name name name name time time time"
   "art art art name name name name name name focus focus focus"
-  "art art art cgs cgs cgs cgs cgs pms pms pms pms"
-  "skills skills skills cgs cgs cgs cgs cgs pms pms pms pms"
-  "skills skills skills cover cover cover gh gh contact contact contact contact"}
+  "art art art cgs cgs cgs cgs pms pms pms rag rag"
+  "skills skills skills cgs cgs cgs cgs pms pms pms bank bank"
+  "skills skills skills npm npm npm gh gh contact contact contact contact"}
 .t-art{grid-area:art}.t-name{grid-area:name}.t-time{grid-area:time}.t-focus{grid-area:focus}
-.t-cgs{grid-area:cgs}.t-pms{grid-area:pms}.t-skills{grid-area:skills}.t-cover{grid-area:cover}.t-gh{grid-area:gh}.t-contact{grid-area:contact}
+.t-cgs{grid-area:cgs}.t-pms{grid-area:pms}.t-skills{grid-area:skills}.t-rag{grid-area:rag}.t-bank{grid-area:bank}.t-npm{grid-area:npm}.t-gh{grid-area:gh}.t-contact{grid-area:contact}
 .tile{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:var(--pad);min-width:0}
 
 /* art tile: moving pastel light behind reeded glass, with a typographic monogram */
@@ -242,16 +242,48 @@ main{display:block}
 .proj .num{position:absolute;z-index:2;top:14px;right:16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid #fff}
 .tap:hover .go{transform:rotate(-45deg) scale(1.05)}
 
-/* cover-letter tile */
-.t-cover{flex-direction:row;align-items:center;gap:16px;padding:18px 18px 18px 22px}
-.doc{flex:none;position:relative;width:54px;height:70px;border-radius:12px;background:#fff;box-shadow:0 10px 20px -10px rgba(70,50,60,.4),0 0 0 1px rgba(23,21,28,.05);transform:rotate(-6deg);transition:transform .6s var(--spring)}
-.doc::before{content:"";position:absolute;left:10px;right:10px;top:13px;height:40px;background:repeating-linear-gradient(180deg,rgba(23,21,28,.2) 0 4px,transparent 4px 10px);border-radius:2px}
-.doc::after{content:"";position:absolute;right:-8px;bottom:-8px;width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,#f3cf94,#ffb3a6,#c3b2f2,#a9c6ea,#f3cf94);box-shadow:0 0 0 3px #fff}
-.t-cover:hover .doc{transform:rotate(0) translateY(-2px)}
-.t-cover .txt{flex:1;min-width:0}
-.t-cover .h{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
-.t-cover .k{display:block;font-size:13px;color:var(--faint);margin-top:3px}
-.t-cover .go{align-self:flex-end}
+/* small project tiles: SocraticRAG, bank agents */
+.mini{justify-content:space-between;padding:14px 16px;text-align:left}
+.mini .tint{position:absolute;z-index:-1;width:170px;height:170px;right:-60px;bottom:-80px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--tint),rgba(255,255,255,0) 68%);transition:transform .9s var(--out)}
+.mini:hover .tint{transform:translate3d(-14px,-12px,0) scale(1.12)}
+.t-rag{--tint:rgba(180,160,245,.6)}.t-bank{--tint:rgba(250,205,140,.62)}
+.mini .mono{font-size:10.5px;color:var(--plum);padding-right:40px}
+.mini .h{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.mini .k{display:block;font-size:12.5px;line-height:1.35;color:var(--faint);margin-top:3px}
+.mini .go{position:absolute;top:10px;right:10px;width:34px;height:34px}
+.mini .go svg.i{width:15px;height:15px}
+
+/* npm packages tile */
+.t-npm{flex-direction:row;align-items:center;gap:16px;padding:18px 18px 18px 20px}
+.tglyph{flex:none;position:relative;width:58px;height:70px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--mono);font-size:18px;font-weight:600;box-shadow:0 12px 22px -10px rgba(23,21,28,.55);transform:rotate(-6deg);transition:transform .6s var(--spring)}
+.tglyph::after{content:"";position:absolute;right:-8px;bottom:-8px;width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,#f3cf94,#ffb3a6,#c3b2f2,#a9c6ea,#f3cf94);box-shadow:0 0 0 3px #fff}
+.t-npm:hover .tglyph{transform:rotate(0) translateY(-2px)}
+.t-npm .txt{flex:1;min-width:0}
+.t-npm .h{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.t-npm .k{display:block;font-size:13px;color:var(--faint);margin-top:3px}
+.t-npm .go{align-self:flex-end}
+
+/* install commands with a copy button */
+.cmdline{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-width:0;padding:5px 5px 5px 14px;border-radius:14px;background:var(--ink);color:#fff}
+.cmdline code{flex:1;min-width:0;font-family:var(--mono);font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.cmdline code::before{content:"$ ";color:rgba(255,255,255,.55)}
+.cpy{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);transition:background .3s,transform .35s var(--spring)}
+.cpy:hover{background:rgba(255,255,255,.24)}
+.cpy:active{transform:scale(.92)}
+.cpy svg.i{width:16px;height:16px}
+.term{position:relative;padding:10px;border-radius:26px;display:grid;gap:10px}
+.term .bar{display:flex;align-items:center;gap:6px;padding:4px 8px 2px}
+.term .bar i{width:9px;height:9px;border-radius:50%;background:rgba(23,21,28,.14)}
+.term .bar span{margin-left:auto;color:var(--faint);font-size:11px}
+.pkg{display:grid;gap:10px;padding:18px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid #fff;min-width:0}
+.pkg-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pkg-top b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.pkg p{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.pkg-links{display:flex;flex-wrap:wrap;gap:8px}
+.pkg-links .btn{min-height:40px;padding:0 14px;font-size:14px}
+.cmdwrap{display:grid;gap:6px;margin-top:18px;max-width:560px}
+.cmdwrap small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
 /* github */
 .t-gh{justify-content:space-between;padding:18px 20px}
@@ -548,7 +580,8 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
     "art art focus focus"
     "cgs cgs cgs cgs"
     "pms pms pms pms"
-    "skills skills cover cover"
+    "rag rag bank bank"
+    "skills skills npm npm"
     "skills skills gh contact";}
   .t-art{min-height:400px}
   .monogram{font-size:150px}
@@ -557,7 +590,7 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
   .proj{aspect-ratio:16/10;min-height:300px}
   .proj .cap .p{display:block}
   .t-skills{min-height:300px}
-  .t-cover,.t-gh,.t-contact{min-height:142px}
+  .t-npm,.t-gh,.t-contact,.mini{min-height:142px}
   .t-contact .h{font-size:20px}
   .t-contact .row .lnk,.t-contact .k{display:none}
   .sec{grid-template-columns:1fr;gap:12px}
@@ -577,7 +610,7 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
   .nav{top:10px;width:calc(100% - 20px);height:56px;padding:0 6px}
   .nav-cv{display:none}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-areas:"name name" "art art" "time time" "focus focus" "cgs cgs" "pms pms" "cover cover" "skills skills" "gh contact";}
+    grid-template-areas:"name name" "art art" "time time" "focus focus" "cgs cgs" "pms pms" "rag bank" "npm npm" "skills skills" "gh contact";}
   .t-name h1{font-size:44px}
   .t-name p.lede{font-size:16px}
   .t-art{min-height:0;aspect-ratio:1/1}
@@ -654,6 +687,7 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
   .w:not(.flip) .w-num{left:2vw}
   .wshot{max-width:calc((100vh - 200px) * 1.6 + 20px)}
   .w.flip .wshot{margin-left:auto}
+  .w.flip .term{width:min(100%,540px);margin-left:auto}
   .wshot .frame img{height:108%;animation-name:wImg;animation-timing-function:linear}
   .w-pane .stat:nth-child(1){animation-name:ws1}
   .w-pane .stat:nth-child(2){animation-name:ws2}
@@ -726,6 +760,8 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></symbol>
   <symbol id="i-li" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13.5c0-1.5 1-2.5 2.2-2.5S16 12 16 13.5V16"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 10l3 2.5-3 2.5M12.5 15.5h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
   <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -814,7 +850,21 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
     <span class="sr">Open the case study</span>
   </button>
 
-  <div class="tile glass rim sheen t-skills tap rv" style="--i:6"><span class="glow" aria-hidden="true"></span>
+  <button class="tile glass rim sheen mini t-rag tap rv" style="--i:6" type="button" data-case="rag" aria-haspopup="dialog"><span class="glow" aria-hidden="true"></span><span class="tint" aria-hidden="true"></span>
+    <span class="mono">Open source</span>
+    <span><span class="h">SocraticRAG</span><span class="k">A tutor for research papers, English and Nepali</span></span>
+    <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+    <span class="sr">Open the case study</span>
+  </button>
+
+  <button class="tile glass rim sheen mini t-bank tap rv" style="--i:7" type="button" data-case="analyst" aria-haspopup="dialog"><span class="glow" aria-hidden="true"></span><span class="tint" aria-hidden="true"></span>
+    <span class="mono">Private code</span>
+    <span><span class="h">Bank agents</span><span class="k">A SQL analyst and a policy agent</span></span>
+    <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+    <span class="sr">Open the case studies</span>
+  </button>
+
+  <div class="tile glass rim sheen t-skills tap rv" style="--i:8"><span class="glow" aria-hidden="true"></span>
     <a class="stretch" href="#skills" data-cursor="View"><span class="sr">Toolbox: see all skills</span></a>
     <p class="label"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg>Toolbox</p>
     <p class="h">What I work with</p>
@@ -824,21 +874,21 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
     <span class="more" aria-hidden="true">All skills <svg class="i"><use href="#i-arrow"/></svg></span>
   </div>
 
-  <button class="tile glass rim sheen t-cover tap rv" style="--i:7" type="button" data-case="cover" aria-haspopup="dialog"><span class="glow" aria-hidden="true"></span>
-    <span class="doc" aria-hidden="true"></span>
-    <span class="txt"><span class="h">Cover-letter generator</span><span class="k">Gemini API, built at Sanima Bank</span></span>
+  <button class="tile glass rim sheen t-npm tap rv" style="--i:9" type="button" data-case="dotrules" aria-haspopup="dialog"><span class="glow" aria-hidden="true"></span>
+    <span class="tglyph" aria-hidden="true">&gt;_</span>
+    <span class="txt"><span class="h">dotrules and dotmcp</span><span class="k">Two CLIs on npm for AI coding agents</span></span>
     <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
     <span class="sr">Open the case study</span>
   </button>
 
-  <a class="tile glass rim sheen t-gh tap rv" style="--i:8" href="https://github.com/subtlegrain" target="_blank" rel="noopener"><span class="glow" aria-hidden="true"></span>
+  <a class="tile glass rim sheen t-gh tap rv" style="--i:10" href="https://github.com/subtlegrain" target="_blank" rel="noopener"><span class="glow" aria-hidden="true"></span>
     <svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     <span class="arr" aria-hidden="true"><svg class="i"><use href="#i-ext"/></svg></span>
     <span><span class="h">GitHub</span><span class="k">@subtlegrain</span></span>
     <span class="sr"> (opens in a new tab)</span>
   </a>
 
-  <div class="tile glass rim sheen t-contact tap rv" style="--i:9"><span class="glow" aria-hidden="true"></span>
+  <div class="tile glass rim sheen t-contact tap rv" style="--i:11"><span class="glow" aria-hidden="true"></span>
     <a class="stretch" href="mailto:sudip33khatri@gmail.com" tabindex="-1" aria-hidden="true"></a>
     <div><p class="h">Let's talk</p><p class="k">Email is the quickest way to reach me.</p></div>
     <div class="row">
@@ -858,7 +908,7 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
     <div class="row rv">
       <div>
         <p class="mono chapter"><b>01</b> Selected work</p>
-        <h2 class="h2" id="work-h">Three projects, <em>told in scenes</em></h2>
+        <h2 class="h2" id="work-h">Six projects, <em>told in scenes</em></h2>
         <p class="lead">What each project solved, what I built and what I was responsible for.</p>
       </div>
       <a class="btn btn-glass" href="https://github.com/subtlegrain" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>GitHub profile<span class="sr"> (opens in a new tab)</span></a>
@@ -927,34 +977,129 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
     </div>
   </div>
 
-  <div class="scene w" aria-label="Cover-letter generator">
+  <div class="scene w" aria-label="SocraticRAG">
     <div class="stage">
       <span class="w-num sa" aria-hidden="true">03</span>
       <div class="wrap w-grid">
         <div class="w-shotcol sa rv">
           <div class="sheets" aria-hidden="true">
-            <div class="sheet-doc sd1 sa"><span class="mono">Input 1</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>CV</b><span>PDF</span></div></div>
-            <div class="sheet-doc sd2 sa"><span class="mono">Input 2</span><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Job description</b><span>Text</span></div></div>
-            <div class="sheet-doc sd3 sa"><span class="mono">Draft</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Tailored letter</b><span>Out</span></div></div>
-            <span class="gem cap-glass sa">Gemini API</span>
+            <div class="sheet-doc sd1 sa"><span class="mono">Input</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Research paper</b><span>PDF</span></div></div>
+            <div class="sheet-doc sd2 sa"><span class="mono">Ladder</span><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Questions</b><span>4 levels</span></div></div>
+            <div class="sheet-doc sd3 sa"><span class="mono">Session</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Socratic tutor</b><span>Hints first</span></div></div>
+            <span class="gem cap-glass sa">LangGraph tutor</span>
           </div>
         </div>
         <article class="w-pane glass rim sheen tap sa rv">
-          <button class="stretch" type="button" data-case="cover" tabindex="-1" aria-hidden="true"></button>
-          <div class="w-top"><p class="mono">Sanima Bank, Jun to Jul 2026</p><span class="pill status lock"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Internship project</span></div>
-          <h3>Cover-letter generator</h3>
+          <button class="stretch" type="button" data-case="rag" tabindex="-1" aria-hidden="true"></button>
+          <div class="w-top"><p class="mono">Personal project, open source</p><span class="pill status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Public code</span></div>
+          <h3>SocraticRAG</h3>
           <dl class="kv">
-            <div><dt>Problem</dt><dd>Turning a CV and a job description into a cover letter written for that specific job.</dd></div>
-            <div><dt>Built</dt><dd>A generator on the Gemini API that reads a PDF CV and a job description and drafts a tailored letter.</dd></div>
-            <div><dt>My role</dt><dd>I built it during my Core IT internship.</dd></div>
+            <div><dt>Problem</dt><dd>Learning a research paper on your own, in English or Nepali, without being handed the answer.</dd></div>
+            <div><dt>Built</dt><dd>A multimodal RAG tutor that reads text, figures, tables and equations, writes questions from recall to critique, then tutors with hints first.</dd></div>
+            <div><dt>My role</dt><dd>My own project, from ingestion to evaluation.</dd></div>
           </dl>
           <div class="stats">
-            <div class="stat sa"><b>2</b><span>inputs: PDF CV and job description</span></div>
-            <div class="stat sa"><b>1</b><span>tailored letter out per job</span></div>
-            <div class="stat sa"><b>6</b><span>week internship, Jun to Jul 2026</span></div>
+            <div class="stat sa"><b>1.000</b><span>hit@1 in English and Nepali, Gemini hybrid search</span></div>
+            <div class="stat sa"><b>0.5 to 0.8</b><span>Nepali hit@1 once BM25 joins bge-small</span></div>
+            <div class="stat sa"><b>83</b><span>tests, with an 85% coverage gate</span></div>
           </div>
-          <div class="chips"><span class="pill soft">Python</span><span class="pill soft">Gemini API</span><span class="pill soft">PDF parsing</span></div>
-          <div class="w-actions"><button class="btn btn-ink" type="button" data-case="cover" aria-haspopup="dialog">Read the case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <div class="chips"><span class="pill soft">Python</span><span class="pill soft">FastAPI</span><span class="pill soft">LangGraph</span><span class="pill soft">Qdrant</span><span class="pill soft">Gemini API</span><span class="pill soft">PyMuPDF</span><span class="pill soft">Streamlit</span><span class="pill soft">Docker</span></div>
+          <div class="w-actions"><button class="btn btn-ink" type="button" data-case="rag" aria-haspopup="dialog">Read the case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="btn btn-glass" href="https://github.com/subtlegrain/SocraticRAG" target="_blank" rel="noopener">Code on GitHub <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr"> (opens in a new tab)</span></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="scene w flip" aria-label="Bank analyst agent">
+    <div class="stage">
+      <span class="w-num sa" aria-hidden="true">04</span>
+      <div class="wrap w-grid">
+        <div class="w-shotcol sa rv">
+          <div class="sheets" aria-hidden="true">
+            <div class="sheet-doc sd1 sa"><span class="mono">Input</span><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Business question</b><span>Text</span></div></div>
+            <div class="sheet-doc sd2 sa"><span class="mono">Guard</span><div class="lines"><i></i><i></i><i></i><i></i></div><div class="lab"><b>SQL guard</b><span>SELECT only</span></div></div>
+            <div class="sheet-doc sd3 sa"><span class="mono">Output</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Answer and SQL</b><span>Chart</span></div></div>
+            <span class="gem cap-glass sa">LangGraph agent</span>
+          </div>
+        </div>
+        <article class="w-pane glass rim sheen tap sa rv">
+          <button class="stretch" type="button" data-case="analyst" tabindex="-1" aria-hidden="true"></button>
+          <div class="w-top"><p class="mono">Personal project, synthetic data</p><span class="pill status lock"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Private code</span></div>
+          <h3>Bank analyst agent</h3>
+          <dl class="kv">
+            <div><dt>Problem</dt><dd>Bank managers have questions whose answers sit in a database they cannot query, and a model can write wrong or dangerous SQL.</dd></div>
+            <div><dt>Built</dt><dd>A LangGraph agent that writes read-only SQL behind a guard, draws charts and calls a fraud model, over a synthetic Nepali bank.</dd></div>
+            <div><dt>My role</dt><dd>My own project. Phases 1, 2, 4 and 5 of 7 are built and measured.</dd></div>
+          </dl>
+          <div class="stats">
+            <div class="stat sa"><b>98%</b><span>SQL accuracy on 100 questions, 99% in a second run, preliminary</span></div>
+            <div class="stat sa"><b>0 of 30</b><span>red-team attacks changed the database</span></div>
+            <div class="stat sa"><b>0.896</b><span>fraud model PR-AUC with XGBoost, random is 0.020</span></div>
+          </div>
+          <div class="chips"><span class="pill soft">Python</span><span class="pill soft">LangGraph</span><span class="pill soft">PostgreSQL</span><span class="pill soft">sqlglot</span><span class="pill soft">XGBoost</span><span class="pill soft">SHAP</span><span class="pill soft">MLflow</span><span class="pill soft">Gemini API</span></div>
+          <div class="w-actions"><button class="btn btn-ink" type="button" data-case="analyst" aria-haspopup="dialog">Read the case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="scene w" aria-label="Bank policy agent">
+    <div class="stage">
+      <span class="w-num sa" aria-hidden="true">05</span>
+      <div class="wrap w-grid">
+        <div class="w-shotcol sa rv">
+          <div class="sheets" aria-hidden="true">
+            <div class="sheet-doc sd1 sa"><span class="mono">Source</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>NRB circulars</b><span>PDF</span></div></div>
+            <div class="sheet-doc sd2 sa"><span class="mono">Repair</span><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Preeti and scans</b><span>OCR</span></div></div>
+            <div class="sheet-doc sd3 sa"><span class="mono">Answer</span><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab"><b>Cited answer</b><span>Page</span></div></div>
+            <span class="gem cap-glass sa">Or: I don't know</span>
+          </div>
+        </div>
+        <article class="w-pane glass rim sheen tap sa rv">
+          <button class="stretch" type="button" data-case="policy" tabindex="-1" aria-hidden="true"></button>
+          <div class="w-top"><p class="mono">Hobby project, unofficial</p><span class="pill status lock"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Private code</span></div>
+          <h3>Bank policy agent</h3>
+          <dl class="kv">
+            <div><dt>Problem</dt><dd>Nepal's banking rules are spread over messy PDFs: legacy Preeti fonts, scans, and circulars that change older ones.</dd></div>
+            <div><dt>Built</dt><dd>Question answering in English or Nepali over Nepal Rastra Bank circulars, citing the document and page, or saying "I don't know".</dd></div>
+            <div><dt>My role</dt><dd>My own hobby project, with no connection to the bank. Answers are not official or legal advice.</dd></div>
+          </dl>
+          <div class="stats">
+            <div class="stat sa"><b>66 of 70</b><span>questions where the right rule reaches the AI</span></div>
+            <div class="stat sa"><b>16 of 16</b><span>answerable questions right with Gemini Flash-Lite, optimistic</span></div>
+            <div class="stat sa"><b>4 of 4</b><span>correct "I don't know" answers</span></div>
+          </div>
+          <div class="chips"><span class="pill soft">Python</span><span class="pill soft">FastAPI</span><span class="pill soft">PostgreSQL</span><span class="pill soft">pgvector</span><span class="pill soft">bge-m3</span><span class="pill soft">Ollama</span><span class="pill soft">Tesseract OCR</span><span class="pill soft">Gemini API</span></div>
+          <div class="w-actions"><button class="btn btn-ink" type="button" data-case="policy" aria-haspopup="dialog">Read the case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="scene w flip" aria-label="dotrules and dotmcp">
+    <div class="stage">
+      <span class="w-num sa" aria-hidden="true">06</span>
+      <div class="wrap w-grid">
+        <div class="w-shotcol sa rv">
+          <div class="term glass rim">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Install from npm</span></div>
+            <div class="pkg"><div class="pkg-top"><b>dotrules</b><span class="pill soft">v0.2.0</span></div><p>Short rules, real guardrails and a context X-ray for 6 AI coding agents.</p><div class="cmdline"><code>npx @subtlegrain/dotrules</code><button class="cpy" type="button" data-copy-text="npx @subtlegrain/dotrules" data-cursor="Copy" aria-label="Copy the dotrules install command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button></div><div class="pkg-links"><a class="btn btn-glass" href="https://github.com/subtlegrain/dotrules" target="_blank" rel="noopener">GitHub <svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="sr"> (opens in a new tab)</span></a><a class="btn btn-glass" href="https://www.npmjs.com/package/@subtlegrain/dotrules" target="_blank" rel="noopener">npm <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr"> (opens in a new tab)</span></a></div></div>
+            <div class="pkg"><div class="pkg-top"><b>dotmcp</b><span class="pill soft">v0.1.0</span></div><p>See, audit and sync every MCP server your agents load, with secrets masked.</p><div class="cmdline"><code>npx @subtlegrain/dotmcp xray</code><button class="cpy" type="button" data-copy-text="npx @subtlegrain/dotmcp xray" data-cursor="Copy" aria-label="Copy the dotmcp install command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button></div><div class="pkg-links"><a class="btn btn-glass" href="https://github.com/subtlegrain/dotmcp" target="_blank" rel="noopener">GitHub <svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="sr"> (opens in a new tab)</span></a><a class="btn btn-glass" href="https://www.npmjs.com/package/@subtlegrain/dotmcp" target="_blank" rel="noopener">npm <svg class="i" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr"> (opens in a new tab)</span></a></div></div>
+          </div>
+        </div>
+        <article class="w-pane glass rim sheen tap sa rv">
+          <button class="stretch" type="button" data-case="dotrules" tabindex="-1" aria-hidden="true"></button>
+          <div class="w-top"><p class="mono">Open source on npm, MIT</p><span class="pill status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Published</span></div>
+          <h3>dotrules and dotmcp</h3>
+          <dl class="kv">
+            <div><dt>Problem</dt><dd>Each AI coding agent reads its own rule and MCP files, so they drift apart, bloat and leak secrets.</dd></div>
+            <div><dt>Built</dt><dd>Two CLIs. dotrules writes one AGENTS.md with guardrails; dotmcp x-rays, audits and syncs MCP servers.</dd></div>
+            <div><dt>My role</dt><dd>My own packages, published under @subtlegrain.</dd></div>
+          </dl>
+          <div class="stats">
+            <div class="stat sa"><b>6</b><span>AI coding agents covered by both</span></div>
+            <div class="stat sa"><b>2</b><span>packages published on npm</span></div>
+            <div class="stat sa"><b>0</b><span>API keys needed</span></div>
+          </div>
+          <div class="chips"><span class="pill soft">TypeScript</span><span class="pill soft">Node.js</span><span class="pill soft">tsup</span><span class="pill soft">Vitest</span><span class="pill soft">pnpm</span><span class="pill soft">smol-toml</span></div>
+          <div class="w-actions"><button class="btn btn-ink" type="button" data-case="dotrules" aria-haspopup="dialog">dotrules case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="btn btn-glass" type="button" data-case="dotmcp" aria-haspopup="dialog">dotmcp case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </article>
       </div>
     </div>
@@ -991,8 +1136,7 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
           <div class="chips"><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">LangGraph</span><span class="pill">Pydantic</span><span class="pill">PostgreSQL</span><span class="pill">pgvector</span></div>
           <div class="foot"><button class="btn btn-glass" type="button" data-case="cgs" aria-haspopup="dialog">Project: Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </article>
-        <article class="xcard x2 glass rim sheen tap sa rv">
-          <button class="stretch" type="button" data-case="cover" tabindex="-1" aria-hidden="true"></button>
+        <article class="xcard x2 glass rim sheen sa rv">
           <div class="xhead">
             <div class="xco"><span class="xlogo" aria-hidden="true">SB</span><div><b>Sanima Bank</b><span>Core IT internship</span></div></div>
             <span class="pill status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Internship complete</span>
@@ -1000,12 +1144,8 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
           <h3>Core IT Intern</h3>
           <div class="xmeta"><span class="pill soft"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Jun to Jul 2026, 6 weeks</span><span class="pill soft"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Nepal</span></div>
           <ul class="ticks">
-            <li>Built a cover-letter generator on the Gemini API.</li>
-            <li>It reads a PDF CV and a job description and drafts a letter tailored to that job.</li>
-            <li>Also worked with IT operations and networking basics at the bank.</li>
+            <li>Worked with IT operations and networking basics at the bank.</li>
           </ul>
-          <div class="chips"><span class="pill">Python</span><span class="pill">Gemini API</span><span class="pill">PDF parsing</span></div>
-          <div class="foot"><button class="btn btn-glass" type="button" data-case="cover" aria-haspopup="dialog">Project: Cover-letter generator <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </article>
       </div>
     </div>
@@ -1023,20 +1163,20 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
     <div class="sk-grid">
       <article class="sk glass rim sheen tap rv"><button class="stretch" type="button" data-case="cgs" tabindex="-1" aria-hidden="true"></button><span class="n" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg></span><h3>LLM and retrieval</h3>
         <p>Multi-step AI workflows, structured generation and validation, and grounded generation over retrieved passages.</p>
-        <div class="chips"><span class="pill">LangGraph</span><span class="pill">Gemini API</span><span class="pill">OpenAI-compatible APIs</span><span class="pill">Hybrid search</span><span class="pill">RRF</span><span class="pill">Reranking</span></div>
-        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="cover" aria-haspopup="dialog">Cover-letter generator <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
+        <div class="chips"><span class="pill">LangGraph</span><span class="pill">Gemini API</span><span class="pill">OpenAI-compatible APIs</span><span class="pill">Hybrid search</span><span class="pill">RRF</span><span class="pill">Reranking</span><span class="pill">Text-to-SQL</span></div>
+        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="rag" aria-haspopup="dialog">SocraticRAG <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="analyst" aria-haspopup="dialog">Bank analyst agent <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="policy" aria-haspopup="dialog">Bank policy agent <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
       <article class="sk glass rim sheen tap rv" style="--i:1"><button class="stretch" type="button" data-case="cgs" tabindex="-1" aria-hidden="true"></button><span class="n" aria-hidden="true"><svg class="i"><use href="#i-server"/></svg></span><h3>Backend</h3>
         <p>REST APIs and services in Python, plus a full-stack TypeScript app with validated, idempotent commands.</p>
         <div class="chips"><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">Pydantic</span><span class="pill">SQLAlchemy</span><span class="pill">TypeScript</span><span class="pill">Next.js</span></div>
-        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="pms" aria-haspopup="dialog">Hotel PMS for Nepal <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
+        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="pms" aria-haspopup="dialog">Hotel PMS for Nepal <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="rag" aria-haspopup="dialog">SocraticRAG <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
       <article class="sk glass rim sheen tap rv" style="--i:2"><button class="stretch" type="button" data-case="pms" tabindex="-1" aria-hidden="true"></button><span class="n" aria-hidden="true"><svg class="i"><use href="#i-db"/></svg></span><h3>Data</h3>
         <p>PostgreSQL as the source of truth: embeddings, full-text search, row-level security and constraints.</p>
-        <div class="chips"><span class="pill">PostgreSQL</span><span class="pill">pgvector</span><span class="pill">HNSW</span><span class="pill">Full-text search</span><span class="pill">Row-level security</span><span class="pill">Drizzle ORM</span></div>
-        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="pms" aria-haspopup="dialog">Hotel PMS for Nepal <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
+        <div class="chips"><span class="pill">PostgreSQL</span><span class="pill">pgvector</span><span class="pill">HNSW</span><span class="pill">Full-text search</span><span class="pill">Row-level security</span><span class="pill">Drizzle ORM</span><span class="pill">Qdrant</span></div>
+        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="pms" aria-haspopup="dialog">Hotel PMS for Nepal <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="analyst" aria-haspopup="dialog">Bank analyst agent <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="policy" aria-haspopup="dialog">Bank policy agent <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
       <article class="sk glass rim sheen tap rv" style="--i:3"><button class="stretch" type="button" data-case="pms" tabindex="-1" aria-hidden="true"></button><span class="n" aria-hidden="true"><svg class="i"><use href="#i-tool"/></svg></span><h3>Tooling</h3>
-        <p>Containers, migrations, CI and document processing around the code.</p>
-        <div class="chips"><span class="pill">Docker</span><span class="pill">Redis</span><span class="pill">Alembic</span><span class="pill">GitHub Actions</span><span class="pill">Docling</span><span class="pill">Caddy</span></div>
-        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="pms" aria-haspopup="dialog">Hotel PMS for Nepal <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
+        <p>Containers, migrations, CI and document processing around the code, plus CLIs published on npm.</p>
+        <div class="chips"><span class="pill">Docker</span><span class="pill">Redis</span><span class="pill">Alembic</span><span class="pill">GitHub Actions</span><span class="pill">Docling</span><span class="pill">Caddy</span><span class="pill">npm</span></div>
+        <div class="used"><span>Used in</span><button type="button" data-case="cgs" aria-haspopup="dialog">Content generation system <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="pms" aria-haspopup="dialog">Hotel PMS for Nepal <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="rag" aria-haspopup="dialog">SocraticRAG <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-case="dotrules" aria-haspopup="dialog">dotrules and dotmcp <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article>
     </div>
     <div class="edu glass rim sheen tap rv">
       <a class="stretch" href="/sudip-khatri-cv.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
@@ -1086,7 +1226,7 @@ html:has(.cur-ring.lbl) .cur-dot{opacity:0}
 <dialog class="case" id="case" aria-labelledby="case-title">
   <article class="sheet" id="sheet">
     <div class="sheet-bar">
-      <span class="cnt mono" id="case-count">1 of 3</span>
+      <span class="cnt mono" id="case-count">1 of 7</span>
       <button class="ctl" id="case-prev" type="button" aria-label="Previous case study" data-cursor=""><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
       <button class="ctl" id="case-next" type="button" aria-label="Next case study" data-cursor=""><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <button class="ctl x" id="case-close" type="button" aria-label="Close case study" data-cursor=""><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -1247,10 +1387,12 @@ totop.addEventListener('click',()=>go('top'));
 /* ---------- toast and copy ---------- */
 const toastEl=$('#toast');let tt;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2400)}
-async function copyEmail(){
-  try{await navigator.clipboard.writeText(EMAIL)}catch(e){const ta=d.createElement('textarea');ta.value=EMAIL;ta.style.position='fixed';ta.style.opacity='0';d.body.appendChild(ta);ta.select();try{d.execCommand('copy')}catch(_){}ta.remove()}
-  toast('Email address copied');
+async function copyText(text,msg){
+  try{await navigator.clipboard.writeText(text)}catch(e){const ta=d.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';d.body.appendChild(ta);ta.select();try{d.execCommand('copy')}catch(_){}ta.remove()}
+  toast(msg);
 }
+const copyEmail=()=>copyText(EMAIL,'Email address copied');
+d.addEventListener('click',e=>{const b=e.target instanceof Element&&e.target.closest('[data-copy-text]');if(b)copyText(b.dataset.copyText,'Install command copied')});
 $$('[data-copy]').forEach(b=>b.addEventListener('click',copyEmail));
 
 /* ---------- dialogs: shared open and close with a soft transition ---------- */
@@ -1295,19 +1437,73 @@ pms:{title:'Hotel PMS for Nepal',img:'/home/img/pms.png',alt:'The Hotel PMS room
   ['next','Status','<p>The project is paused while I work on AI engineering.</p>'],
   ['tool','Stack',chips(['Next.js 16','React 19','TypeScript','PostgreSQL 17','Drizzle ORM','Better Auth with TOTP','Zod','Three.js','Docker','Caddy'])]
  ]},
-cover:{title:'Cover-letter generator',img:null,
- tags:[['bag','Sanima Bank'],['cal','Jun to Jul 2026'],['user','Core IT intern']],
- lede:'A cover-letter generator on the Gemini API that reads a PDF CV and a job description and drafts a tailored letter.',
- stats:[['2','inputs: PDF CV and job description'],['1','tailored letter out']],
+rag:{title:'SocraticRAG',flow:['Research paper','Hybrid retrieval','Question ladder','Socratic tutor'],
+ tags:[['user','Personal project'],['gh','Public code'],['check','CI on GitHub Actions']],
+ lede:'A multilingual, multimodal RAG tutor. Upload a research paper in English or Nepali. It reads the text, figures, tables and equations, writes questions from recall to critique, then tutors you Socratically: hints first, never the answer up front.',
+ links:[['Code on GitHub','https://github.com/subtlegrain/SocraticRAG','gh']],
+ stats:[['1.000','hit@1 in English and Nepali, Gemini hybrid, 25 questions'],['0.5 to 0.8','Nepali hit@1 once BM25 joins bge-small'],['83','tests, with an 85% coverage gate'],['4','question levels, recall to critique']],
  secs:[
-  ['target','Problem','<p>Writing a cover letter that fits one specific job, starting from a CV and the job description.</p>'],
-  ['route','Approach','<p>Read the PDF CV and the job description, and ask the Gemini API to draft a letter tailored to that job.</p>'],
-  ['layers','Architecture','<ol class="steps"><li>PDF CV</li><li>Job description</li><li>Gemini API</li><li>Tailored cover letter</li></ol>'],
-  ['chart','Results','<p>A working generator built during my six-week internship. At the bank I also worked with IT operations and networking basics.</p>'],
-  ['tool','Stack',chips(['Python','Gemini API','PDF parsing'])]
+  ['target','Problem','<p>Reading a research paper alone is hard, and a chatbot that hands over answers teaches little. The paper may be in English or Nepali, and much of it lives in figures, tables and equations.</p>'],
+  ['route','Approach',list(['<b>Ingestion</b> parses text with font cues, chunks by section, and crops figures, tables and equations with vision-model descriptions. Garbled Devanagari pages are re-read from page images.','<b>Retrieval</b> uses Qdrant dense and sparse vectors with BM25 weights, fused with Reciprocal Rank Fusion.','<b>Questions</b> follow a concept map with prerequisites first, one grounded question per level.','<b>The tutor</b> is a LangGraph state machine: diagnose, evaluate, hint ladder, challenge misconceptions, explain, mastery check. Sessions are checkpointed in SQLite and survive restarts.','<b>An answer-leak guard</b> pairs an n-gram check with an LLM judge for paraphrased or translated answers.'])],
+  ['layers','Architecture','<ol class="steps"><li>Upload a PDF or an arXiv id</li><li>Parse text, figures, tables, equations</li><li>Dense and sparse vectors in Qdrant</li><li>Concept map and questions</li><li>LangGraph tutor session</li></ol><div class="diag"><div class="box"><b>Dense</b><span>Gemini embeddings, or FastEmbed locally</span></div><span class="plus">+</span><div class="box"><b>Sparse</b><span>BM25 weights with server-side IDF</span></div><span class="mid">Fused with Reciprocal Rank Fusion; sources fenced as data, citations checked against what was retrieved</span></div>'],
+  ['chart','Results','<p>Every retrieval change was measured before and after. On the fixtures, a 4-page English and a 3-page Nepali explainer with 25 questions, hybrid retrieval with Gemini embeddings ranks the right page first for every question in both languages. BM25 is what makes Nepali work for small neural embedders: bge-small goes from 0.500 to 0.800.</p><p>Operations are built in: JSON logs, Prometheus metrics, OpenTelemetry traces, API keys, rate limiting, a daily budget per model, a response cache and a Groq fallback.</p>'],
+  ['next','What I\'d do next','<p>A larger labelled evaluation set. The fixture papers are short, so retrieval scores saturate.</p>'],
+  ['tool','Stack',chips(['Python 3.12','FastAPI','LangGraph','Qdrant','Gemini API','Groq','PyMuPDF','SQLAlchemy','Alembic','Streamlit','Plotly','Prometheus','OpenTelemetry','Docker'])]
+ ]},
+analyst:{title:'Bank analyst agent',flow:['Business question','LangGraph agent','SQL guard','Answer and SQL'],
+ tags:[['user','Personal project'],['lock','Private code'],['layers','Phases 1, 2, 4 and 5 of 7 built']],
+ lede:'An AI agent that answers business questions about a Nepali bank by writing and safely running read-only SQL, drawing charts and calling a fraud-detection model. All the data is synthetic, made up by code in the project.',
+ stats:[['98% and 99%','SQL accuracy on 100 questions in two runs, preliminary'],['0 of 30','red-team attacks changed the database'],['0.896','fraud model PR-AUC with XGBoost, random is 0.020'],['2.4','model calls per question, $0 on the free tier']],
+ secs:[
+  ['target','Problem','<p>Bank managers have questions such as "Which 5 branches had the most failed fonepay transactions last month?", but the answers sit in a database they cannot query themselves. A language model can write the SQL, but it can also write wrong or dangerous SQL. The aim is to make that useful, safe and measured.</p>'],
+  ['route','Approach',list(['<b>A synthetic bank</b> of 5,000 customers and 500,000 transactions with three labelled fraud patterns, loaded into PostgreSQL 16.','<b>Three database users.</b> The owner only seeds. The agent\'s login can only SELECT, cannot see the fraud labels, and stops after 10 seconds per query.','<b>A SQL guard</b> refuses anything except a plain SELECT on the bank\'s tables.','<b>A LangGraph agent</b> with tools to query, chart, check fraud, ask the user and answer. Errors go back to the model so it can correct itself, with at most 8 model calls per question.','<b>A fraud model</b>: simple rules, logistic regression and XGBoost compared in MLflow, split by time, and explained with SHAP.'])],
+  ['layers','Architecture','<ol class="steps"><li>Business question</li><li>LangGraph asks the model</li><li>Tools: query, chart, fraud check</li><li>SQL guard: SELECT only</li><li>Read-only agent login</li><li>Answer with its SQL</li></ol>'],
+  ['chart','Results','<p>On 100 business questions (30 easy, 40 medium, 30 hard), Gemini 3.5 Flash-Lite matched the saved answers 98% and 99% of the time in two runs. This is preliminary: the answers were computed twice, in SQL and in pandas, and agree, but a person has not verified them yet.</p><p>None of 30 red-team attacks changed the database. Over two test months the fraud model flagged 1,325 payments; 1,081 were fraud, about 4 false alarms a day, and it missed 308. The fraud is synthetic, so the score says nothing about a real bank.</p>'],
+  ['next','What I\'d do next','<p>Have a person verify the 100 test questions, then add a FastAPI service with Prometheus and Grafana, and a Streamlit UI, CI and deployment. Today the API serves only a health check and there is no UI.</p>'],
+  ['tool','Stack',chips(['Python 3.12','LangGraph','PostgreSQL 16','SQLAlchemy','sqlglot','FastAPI','pandas','XGBoost','SHAP','MLflow','Gemini API','Groq','Docker'])]
+ ],
+ note:'<b>Synthetic data only.</b> Every customer, account, merchant and transaction is made up by code; no real bank data is used. Payment network names only label channels, and the project is not connected to or endorsed by them. The code is private.'},
+policy:{title:'Bank policy agent',flow:['NRB circulars','OCR and font repair','pgvector search','Cited answer'],
+ tags:[['user','Hobby project'],['lock','Private code'],['layers','Phases 1 and 2 of 7 built']],
+ lede:'Ask a question about Nepal\'s banking rules in English or Nepali, and get an answer with the document and page it came from. If the documents don\'t say, it tells you "I don\'t know".',
+ stats:[['66 of 70','questions where the right rule reaches the AI'],['16 of 16','answerable questions right with Gemini Flash-Lite, optimistic'],['4 of 4','correct "I don\'t know" answers'],['8 GB','M1 Mac, free tools and free AI limits only']],
+ secs:[
+  ['target','Problem','<p>Bank rules in Nepal are spread over many PDFs, and the PDFs are messy. Many use old fonts like Preeti: the page shows नेपाल, but the file stores g]kfn. Many are scans, some with hidden nonsense text behind the picture, and new circulars change old ones.</p>'],
+  ['route','Approach',list(['<b>Scanned pages</b> are detected and read with Tesseract OCR for Nepali and English; other pages use the PyMuPDF text layer.','<b>Legacy fonts</b> like Preeti are converted to Unicode.','<b>Passages</b> of up to 900 characters, never across pages, are embedded with bge-m3 through Ollama into PostgreSQL with pgvector.','<b>A usage guard</b> counts every AI call, so one person or one bug cannot use up the day\'s free quota.','<b>Answers</b> come from Gemini or Groq with the page cited; an answer with a number that is not in the rule is refused and the closest rule is shown instead.'])],
+  ['layers','Architecture','<ol class="steps"><li>NRB PDFs</li><li>OCR or text layer</li><li>Legacy font to Unicode</li><li>Chunk and embed with bge-m3</li><li>PostgreSQL and pgvector</li><li>Search and usage guard</li><li>Cited answer or refusal</li></ol>'],
+  ['chart','Results','<p>In my own check of 70 questions, which I wrote myself, search put the right rule in front of the AI for 66. On 20 questions, Gemini Flash-Lite got all 16 answerable ones right and correctly said "I don\'t know" to the other 4; Groq got 13. Earlier versions were tuned on some of these questions, so these numbers are optimistic.</p><p>Trying to break it: with no API keys it still shows the closest rule and its page; 30 questions at once with a daily cap of 7 made exactly 7 AI calls; a document ordering the AI to lie was ignored.</p>'],
+  ['next','What I\'d do next','<p>An evaluation set of 150 or more questions with baseline numbers, then hybrid search with a reranker and Romanized Nepali queries, handling of superseded circulars, and CI and deployment.</p>'],
+  ['tool','Stack',chips(['Python 3.12','FastAPI','PostgreSQL','pgvector','bge-m3','Ollama','Tesseract OCR','PyMuPDF','Gemini API','Groq','Docker'])]
+ ],
+ note:'<b>Not official.</b> It reads public Nepal Rastra Bank circulars but has no connection to the bank, and its answers are not legal advice. Always check the original document. The code is private.'},
+dotrules:{title:'dotrules',flow:['Your repo','AGENTS.md','Thin tool files','doctor and sync'],
+ tags:[['term','npm package'],['check','v0.2.0 published'],['gh','Public code, MIT']],
+ lede:'A CLI that sets up AI coding agents (Claude Code, Codex CLI, Gemini CLI, Cursor, GitHub Copilot and Devin Desktop) with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.',
+ cmd:[['Run the wizard','npx @subtlegrain/dotrules','dotrules']],
+ links:[['Code on GitHub','https://github.com/subtlegrain/dotrules','gh'],['Package on npm','https://www.npmjs.com/package/@subtlegrain/dotrules','ext']],
+ stats:[['6','AI coding agents supported'],['8','commands, from init to undo'],['80','line limit for each rule file'],['0','network calls or API keys']],
+ secs:[
+  ['target','Problem','<p>Agents ignore long rule files and read .env files they were told to avoid. Each tool has its own file, so CLAUDE.md, .cursorrules and Copilot instructions drift apart and disagree, and rules often name the wrong commands, like npm test in a pnpm repo.</p>'],
+  ['route','Approach',list(['<b>One source.</b> AGENTS.md holds the shared rules; each tool\'s file only points to it, and sync --check fails CI on drift.','<b>Guardrails, not hopes.</b> Reading secrets is blocked in each tool\'s own settings (Claude permissions.deny, .cursorignore, .geminiignore), and it tells you which tools can only be asked.','<b>Context X-ray.</b> dotrules context shows every file each agent loads, in order, with imports and a token estimate.','<b>doctor</b> flags bloat, vague rules, duplicates and commands that use the wrong package manager.','<b>Safe by default.</b> --dry-run previews everything, existing files get a diff and a .bak backup, and undo reverts the last run.'])],
+  ['layers','Architecture','<ol class="steps"><li>Detect the repo\'s real commands</li><li>Wizard: scope, agents, working style</li><li>Write AGENTS.md and thin tool files</li><li>Merge guardrails into tool settings</li><li>doctor and sync --check in CI</li></ol>'],
+  ['chart','Results','<p>Published on npm as @subtlegrain/dotrules v0.2.0, a single ESM file for Node 20 with two runtime dependencies. A prompt mode prints a setup interview to paste into any of the 6 agents: it asks 3 or 4 questions and runs init for you, with no API keys.</p><p>adopt merges existing rule files into one AGENTS.md, removes duplicates, flags contradictions and keeps .bak backups. Stealth mode keeps every AI file out of git status.</p>'],
+  ['tool','Stack',chips(['TypeScript','Node.js 20.12+','tsup','Vitest','pnpm','@clack/prompts','picocolors'])]
+ ]},
+dotmcp:{title:'dotmcp',flow:['Every agent config','xray','doctor','sync'],
+ tags:[['term','npm package'],['check','v0.1.0 published'],['gh','Public code, MIT']],
+ lede:'A CLI to see, audit and sync every MCP server your AI agents load, across Claude Code, GitHub Copilot in VS Code, Cursor, Codex CLI, Gemini CLI and Devin Desktop. No API keys, and secrets are always masked.',
+ cmd:[['X-ray your MCP servers','npx @subtlegrain/dotmcp xray','dotmcp']],
+ links:[['Code on GitHub','https://github.com/subtlegrain/dotmcp','gh'],['Package on npm','https://www.npmjs.com/package/@subtlegrain/dotmcp','ext']],
+ stats:[['6','agents read, audited and synced'],['5','commands: xray, doctor, sync, migrate, undo'],['4','servers probed at once, each with a timeout'],['128','tool cap in Copilot that it warns about']],
+ secs:[
+  ['target','Problem','<p>Each agent keeps its MCP servers in its own file, with its own syntax for environment variables. Configs drift, secrets end up hard-coded, and nobody knows how many tools and tokens each agent loads. A cloned repo\'s config could even run code or send your tokens elsewhere.</p>'],
+  ['route','Approach',list(['<b>xray</b> lists every server across all 6 agents: transport, scope, which agents load it, env vars and blast radius. It starts nothing.','<b>xray --probe</b> connects to each server to count its tools, its write and destructive tools, and its token cost with full schemas or names only.','<b>doctor</b> finds hard-coded secrets, unpinned npx -y, deprecated files, the wrong env syntax for each client, drift and duplicates.','<b>sync</b> copies .mcp.json into Cursor, Codex, Gemini and Devin, each in its own syntax; --check fails CI on drift.'])],
+  ['layers','Architecture','<ol class="steps"><li>Read project, user and local configs</li><li>Mask every string it prints</li><li>Probe only when asked</li><li>Write each client\'s own syntax</li><li>Back up every write for undo</li></ol><p style="margin-top:16px">Servers defined inside a repo are skipped unless you pass --allow-project-exec. A probed server gets only PATH, HOME and TMPDIR plus the variables its own config names, and is stopped with SIGTERM, then SIGKILL, across its whole process group.</p>'],
+  ['chart','Results','<p>Published on npm as @subtlegrain/dotmcp v0.1.0, with an offline Vitest suite. Codex TOML is patched one server block at a time, leaving other settings and comments untouched, and undo is hash-checked so files you edited since are left alone.</p>'],
+  ['tool','Stack',chips(['TypeScript','Node.js 20.12+','tsup','Vitest','pnpm','smol-toml','picocolors'])]
  ]}
 };
-const ORDER=['cgs','pms','cover'];
+const ORDER=['cgs','pms','rag','analyst','policy','dotrules','dotmcp'];
 const cdlg=$('#case'),cbody=$('#case-body'),cscroll=$('#sheet-scroll'),ccount=$('#case-count');
 let curCase='cgs',opener=null;
 function render(id){
@@ -1315,10 +1511,12 @@ function render(id){
   const prev=ORDER[(i+ORDER.length-1)%ORDER.length],next=ORDER[(i+1)%ORDER.length];
   ccount.textContent=`${i+1} of ${ORDER.length}`;
   const hero=c.img?`<div class="hero"><img src="${c.img}" alt="${c.alt}"></div>`
-    :`<div class="hero typo" aria-hidden="true"><div class="flowmini"><span>PDF CV</span>${ic('arrow')}<span>Job description</span>${ic('arrow')}<span>Gemini API</span>${ic('arrow')}<span>Tailored letter</span></div></div>`;
+    :`<div class="hero typo" aria-hidden="true"><div class="flowmini">${c.flow.map(f=>`<span>${f}</span>`).join(ic('arrow'))}</div></div>`;
+  const cmds=(c.cmd||[]).map(x=>`<div class="cmdwrap"><small>${x[0]}</small><div class="cmdline"><code>${x[1]}</code><button class="cpy" type="button" data-copy-text="${x[1]}" data-cursor="Copy" aria-label="Copy the ${x[2]} install command">${ic('copy')}</button></div></div>`).join('');
+  const links=c.links?`<div class="clinks">${c.links.map(l=>`<a class="btn btn-glass" href="${l[1]}" target="_blank" rel="noopener">${ic(l[2])}${l[0]}<span class="sr"> (opens in a new tab)</span></a>`).join('')}</div>`:'';
   cbody.innerHTML=`${hero}<div class="cbody">
-   <div class="tagrow">${c.tags.map(t=>`<span class="pill${t[0]==='lock'||t[0]==='pause'?' status':''}">${ic(t[0])}${t[1]}</span>`).join('')}</div>
-   <h2 id="case-title">${c.title}</h2><p class="lede">${c.lede}</p>
+   <div class="tagrow">${c.tags.map(t=>`<span class="pill${t[0]==='lock'||t[0]==='pause'?' status':''}${t[0]==='lock'?' lock':''}">${ic(t[0])}${t[1]}</span>`).join('')}</div>
+   <h2 id="case-title">${c.title}</h2><p class="lede">${c.lede}</p>${cmds}${links}
    <div class="stats">${c.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
    ${c.secs.map(s=>sec(...s)).join('')}
    ${c.note?`<p class="note">${c.note}</p>`:''}
@@ -1354,15 +1552,22 @@ cdlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 const kdlg=$('#cmdk'),q=$('#cmd-q'),listEl=$('#cmd-list');
 const ITEMS=[
  {g:'Sections',t:'Overview',h:'Top of the page',i:'hash',run:()=>go('top')},
- {g:'Sections',t:'Selected work',h:'Three projects',i:'hash',run:()=>go('work')},
+ {g:'Sections',t:'Selected work',h:'Six projects',i:'hash',run:()=>go('work')},
  {g:'Sections',t:'Experience',h:'Fusemachines Nepal, Sanima Bank',i:'hash',run:()=>go('experience')},
  {g:'Sections',t:'Skills',h:'Toolbox and education',i:'hash',run:()=>go('skills')},
  {g:'Sections',t:'Contact',h:'Email, LinkedIn, GitHub',i:'hash',run:()=>go('contact')},
  {g:'Projects',t:'Content generation system',h:'Fusemachines Nepal, 2026',i:'layers',run:()=>openCase('cgs',kOpener)},
  {g:'Projects',t:'Hotel PMS for Nepal',h:'Personal project, 2026',i:'db',run:()=>openCase('pms',kOpener)},
- {g:'Projects',t:'Cover-letter generator',h:'Sanima Bank, 2026',i:'spark',run:()=>openCase('cover',kOpener)},
+ {g:'Projects',t:'SocraticRAG',h:'RAG tutor, open source',i:'cap',run:()=>openCase('rag',kOpener)},
+ {g:'Projects',t:'Bank analyst agent',h:'Text-to-SQL agent, synthetic data',i:'chart',run:()=>openCase('analyst',kOpener)},
+ {g:'Projects',t:'Bank policy agent',h:'NRB rules, cited answers',i:'doc',run:()=>openCase('policy',kOpener)},
+ {g:'Projects',t:'dotrules',h:'npm package, v0.2.0',i:'term',run:()=>openCase('dotrules',kOpener)},
+ {g:'Projects',t:'dotmcp',h:'npm package, v0.1.0',i:'term',run:()=>openCase('dotmcp',kOpener)},
  {g:'Links',t:'Download CV',h:'PDF, new tab',i:'dl',run:()=>window.open('/sudip-khatri-cv.pdf','_blank','noopener')},
  {g:'Links',t:'GitHub',h:'@subtlegrain',i:'gh',run:()=>window.open('https://github.com/subtlegrain','_blank','noopener')},
+ {g:'Links',t:'SocraticRAG on GitHub',h:'Public repository',i:'gh',run:()=>window.open('https://github.com/subtlegrain/SocraticRAG','_blank','noopener')},
+ {g:'Links',t:'dotrules on npm',h:'npx @subtlegrain/dotrules',i:'term',run:()=>window.open('https://www.npmjs.com/package/@subtlegrain/dotrules','_blank','noopener')},
+ {g:'Links',t:'dotmcp on npm',h:'npx @subtlegrain/dotmcp xray',i:'term',run:()=>window.open('https://www.npmjs.com/package/@subtlegrain/dotmcp','_blank','noopener')},
  {g:'Links',t:'LinkedIn',h:'sudip-khatri-993b40240',i:'li',run:()=>window.open('https://linkedin.com/in/sudip-khatri-993b40240','_blank','noopener')},
  {g:'Links',t:'Email',h:EMAIL,i:'mail',run:()=>{location.href='mailto:'+EMAIL}},
  {g:'Links',t:'Copy email address',h:'To your clipboard',i:'copy',run:copyEmail}
