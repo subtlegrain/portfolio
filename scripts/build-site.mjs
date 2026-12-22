@@ -370,6 +370,7 @@ page({
   title: 'Sudip Khatri | AI engineer and Python backend developer',
   desc: 'Sudip Khatri is an AI engineer and Python backend developer in Kathmandu. LLM applications, retrieval systems and the backends behind them, tested and measured.',
   body: `<section class="poster">
+  <div class="melt" aria-hidden="true"></div>
   <figure class="photo"><img src="/site/img/bandipur-1400.webp" srcset="/site/img/bandipur-900.webp 900w, /site/img/bandipur-1400.webp 1400w, /site/img/bandipur-2008.webp 2008w" sizes="(max-width:820px),(max-aspect-ratio:6/5) 100vw, 46vw" width="2008" height="3569" alt="Sudip Khatri standing with arms crossed outside the Bandipur Inn, in front of an old wooden door and hibiscus flowers" fetchpriority="high"></figure>
   <canvas class="garden" aria-hidden="true"></canvas>
   <h1 class="name" aria-label="Sudip Khatri">${word}</h1>

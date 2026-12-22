@@ -181,7 +181,7 @@
         const s = (slim ? .8 : u) * (big ? 62 + z * 74 : 15 + rnd() * rnd() * 40)
         let x, y
         if (slim) { x = rnd() * W; y = ph.t + (rnd() - .5) * 90; if (rnd() < .5) y = ph.b + (rnd() - .4) * 60 }
-        else { const out = (rnd() * rnd()) * (big ? .34 : .95), left = rnd() < .5; x = left ? ph.l + 16 - out * ph.l : ph.r - 16 + out * (W - ph.r); y = rnd() * H }
+        else { const out = (rnd() * rnd()) * (big ? .34 : .95), left = rnd() < .5; const inn = rnd() * (ph.r - ph.l) * .17; x = left ? ph.l + inn - out * ph.l : ph.r - inn + out * (W - ph.r); y = rnd() * H }
         if (keep.some((k) => x + s * .55 > k.l && x - s * .55 < k.r && y + s * .55 > k.t && y - s * .55 < k.b)) continue
         if (slim && Math.abs(x - W * .55) < W * .2 && y < ph.b + 10 && y > ph.b - 90) continue
         if (blooms.some((b) => !b.ghost && Math.hypot(b.hx - x, b.hy - y) < (b.s + s) * .46)) continue
@@ -211,7 +211,7 @@
       if (at === a) return
       at = a; links.forEach((l) => l.classList.toggle('at', l === a)); poster.classList.toggle('on', !!a)
       if (a) {
-        const c = getComputedStyle(a); poster.style.setProperty('--g2', c.getPropertyValue('--g')); poster.style.setProperty('--t2', c.getPropertyValue('--t')); poster.ink = c.getPropertyValue('--m').trim()
+        const c = getComputedStyle(a); poster.style.setProperty('--g2', c.getPropertyValue('--g')); poster.style.setProperty('--t2', c.getPropertyValue('--t')); poster.style.setProperty('--m2', c.getPropertyValue('--m')); poster.ink = c.getPropertyValue('--m').trim()
         field.querySelector('b').textContent = a.dataset.big; field.querySelector('span').textContent = a.dataset.unit
         poster.style.viewTransitionName = 'p-' + a.dataset.slug; aim()
       } else { ['--g2', '--t2'].forEach((v) => poster.style.removeProperty(v)); poster.style.viewTransitionName = ''; bits = [] }
