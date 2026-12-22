@@ -314,6 +314,7 @@ const attr = (s) => s.replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/
 const arrow = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 const flower = '<svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true">' +
   [0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a})" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/>`).join('') + '</svg>'
+const heart = `<svg class="fl hib" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pe">${[0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a})" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/>`).join('')}</g><g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="3.2"/><circle cx="7.5" cy="-29" r="3.2"/><circle cx="18.5" cy="-28" r="3.2"/><circle cx="7" cy="-21" r="3.2"/><circle cx="16" cy="-20" r="3.2"/></g></g></svg>`
 const bloom = (x, y, size, cls = '', rot = 0) => `<svg class="bl ${cls}" viewBox="-50 -50 100 100" aria-hidden="true" style="left:${x};top:${y};width:${typeof size === 'number' ? size + 'px' : size};--r:${rot}deg">${[0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a})" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/>`).join('')}<g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="2.9"/><circle cx="7.5" cy="-29" r="2.9"/><circle cx="18.5" cy="-28" r="2.9"/><circle cx="7" cy="-21" r="2.9"/><circle cx="16" cy="-20" r="2.9"/></g></g></svg>`
 const line = (d, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const solid = (d) => `<svg class="ic so" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`
@@ -337,8 +338,9 @@ function page({ file, title, desc, path, body, cls, theme }) {
   const cur = (h) => path === h ? ' aria-current="page"' : path.startsWith(h + '/') ? ' aria-current="true"' : ''
   const here = projects.find((p) => path === '/work/' + p.slug) || projects[0]
   const work = `<a href="/work"${cur('/work')}>Work</a>`
+  const home = `<a class="home" href="/"${path === '/' ? ' aria-current="page"' : ''} aria-label="Sudip Khatri, home">${heart}</a>`
   const nav = (path === '/work' ? work : `<div class="has">${work}<div class="drop wide"><div class="pan">${groups.map(([t, l]) => `<div class="col"><p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="/work/${p.slug}" data-slug="${p.slug}" data-name="${attr(p.name)}" data-line="${attr(p.line)}"${cur('/work/' + p.slug)}><i></i><b>${p.short}</b> <span>${p.say}</span></a>`).join('')}</div>`).join('')}<div class="peek ground play p-${here.slug}" aria-hidden="true" data-slug="${here.slug}"><div></div><p><b>${here.name}</b> <span>${here.line}</span></p></div></div></div></div>`) +
-    `<a href="/about"${cur('/about')}>About</a><a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a>` +
+    `<a href="/about"${cur('/about')}>About</a>${home}<a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a>` +
     (path === '/contact' ? `<a class="hi" href="/contact" aria-current="page">Contact</a>` : `<div class="has say"><a class="hi" href="/contact">Contact</a><div class="drop"><div class="pan card"><h2>Write to me</h2><a class="em" href="mailto:${email}">${email}</a><p class="pair"><button type="button" data-copy="${email}">${lab('copy', 'Copy address')}</button><a href="mailto:${email}">${lab('mail', 'Open in mail')}</a></p><p class="out3">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="/contact">Contact page</a></p><p class="when2">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div></div></div>`)
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -370,7 +372,7 @@ function page({ file, title, desc, path, body, cls, theme }) {
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/"${path === '/' ? ' aria-current="page"' : ''} aria-label="Sudip Khatri, home">${flower}</a>${nav}</nav></header>
+<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span>${nav}</nav></header>
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -441,7 +443,7 @@ page({
   file: 'work.html', path: '/work', cls: 'workpage', theme: '#fffaf4',
   title: 'Work | Sudip Khatri', desc: `${Count} projects by Sudip Khatri. For each one: the problem, what was built, the result, the tech stack and the source code.`,
   body: `<div class="wd">
-<nav class="rail" aria-label="Projects on this page"><h1>${Count} projects</h1>${groups.map(([t, l]) => `<p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="#${p.slug}"><i></i>${p.short}</a>`).join('')}`).join('')}</nav>
+<nav class="rail" aria-label="Projects on this page"><span class="tab" aria-hidden="true"></span><h1>${Count} projects</h1>${groups.map(([t, l]) => `<p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="#${p.slug}"><i></i>${p.short}</a>`).join('')}`).join('')}</nav>
 <div class="deck" style="--n:${deck.length}">${deck.map(card).join('')}
 </div></div>
 ${strip('See something you could use?')}
@@ -495,28 +497,34 @@ const tools = [
   ['Written by hand', { BM25: [Y], HNSW: [Y], 'Write-ahead log': [L], 'Bloom filters': [L], 'Streaming parser': [W], 'Semantic cache': [W], 'Linux namespaces': [S], seccomp: [S] }],
   ['Around the code', { Docker: [C, H, R, B, S], 'GitHub Actions': [C, R, L, Y, W, S], pytest: [L, Y, W, S], Alembic: [C, R], Docling: [C], 'Tesseract OCR': [B], Caddy: [H], npm: [D, M], Vitest: [D, M] }],
 ]
+const offers = [
+  ['hybrid-search', 'Make AI answer from your documents', "It finds the right page, answers from it, and says so when it doesn't know.", '25 of 25', 'test questions found the right page first', [['SocraticRAG', 'socraticrag'], ['Hybrid search', 'hybrid-search']]],
+  ['agent-sandbox', 'Let AI act, safely', 'It can query data, run code and use tools, but only inside walls that have been attacked on purpose.', '0 of 30', "attacks changed the bank's database", [['Bank agents', 'bank-agents'], ['Agent sandbox', 'agent-sandbox']]],
+  ['hotel-pms', 'Build the backend that holds it up', 'APIs, databases and rules that stay correct when something breaks.', '4,870', 'simulated power cuts, no confirmed write lost', [['LSM engine', 'lsm-engine'], ['Hotel PMS', 'hotel-pms']]],
+]
+const story = [
+  ['2021', '+2 Science', 'Khwopa Higher Secondary School', ''],
+  ['2026', 'BSc Computer Science and Information Technology', 'Tribhuvan University, Trinity International College', ''],
+  ['Jun to Jul 2026', 'Core IT intern', 'Sanima Bank, 6 weeks', 'Worked with IT operations and networking basics at the bank.'],
+  ['Aug to Nov 2026', 'AI Engineering intern', 'Fusemachines Nepal', 'Python and FastAPI services for a system that writes course content: LangGraph workflows, checked output, document retrieval and the link to the LMS. <a href="/work/content-generation-system">Read the case study</a>'],
+  ['Dec 2026', 'Four systems from scratch', 'On my own', 'A <a href="/work/lsm-engine">database</a>, a <a href="/work/hybrid-search">search engine</a>, a <a href="/work/llm-gateway">model gateway</a> and a <a href="/work/agent-sandbox">sandbox</a>, to understand what I had been using.'],
+  ['Next', 'My first full-time role', 'Maybe with you', '<a href="/contact">Write to me</a>'],
+]
 page({
-  file: 'about.html', path: '/about', cls: 'about', theme: '#dfe9f0',
+  file: 'about.html', path: '/about', cls: 'about', theme: '#d9ecd6',
   title: 'About | Sudip Khatri', desc: 'Sudip Khatri, AI engineer and Python backend developer from Kathmandu. Internships at Fusemachines Nepal and Sanima Bank, BSc CSIT from Tribhuvan University.',
-  body: `<section class="hello">
-  <div><h1>I build AI systems, and the backends that keep them honest.</h1>
-  <p class="lead">I'm a 23-year-old engineer from Kathmandu. I build LLM applications, retrieval systems and the services around them, and I measure how well they work, including where they fail.</p>
-  <p class="lead">I'm looking for my first full-time role, remote or in Nepal. I work in English and Nepali.</p>
+  body: `<section class="me">
+  <div class="por" aria-hidden="true"><div><span></span><img src="/site/img/bandipur-1400.webp" srcset="/site/img/bandipur-1400.webp 1400w, /site/img/bandipur-2008.webp 2008w" sizes="(max-width:820px) 150vw, 72vw" width="2008" height="3569" alt=""></div></div>
+  ${[['47%', '12%', 74, 'hb', 10], ['43%', '70%', 118, 'pk', -20], ['52%', '86%', 58, 'hb', 40], ['50%', '34%', 34, 'cr', 0], ['94%', '80%', 132, 'hb', 25], ['88%', '93%', 60, 'cr', -30], ['97%', '18%', 64, 'pk', 60]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}
+  <div class="hey"><h1>I build AI systems, and the backends that keep them honest.</h1>
+  <p class="lead">I'm Sudip, a 23-year-old engineer from Kathmandu. I build LLM applications and the services around them, and I measure how well they work, including where they fail.</p>
+  <ul class="quick"><li>Open to full-time work</li><li>Remote or in Nepal</li><li>English and Nepali</li></ul>
   <p class="cta">${go('Get in touch', '/contact')}${cv('Download CV')}</p></div>
-  <figure>${[['-7%', '6%', 92, 'pk', 20], ['-11%', '24%', 64, 'cr', -30], ['-4%', '35%', 34, 'pk', 50], ['-9%', '52%', 118, 'hb', 10], ['-3%', '70%', 42, 'cr', 80], ['-10%', '78%', 82, 'pk', -15], ['-15%', '66%', 30, 'hb', 0], ['-13%', '15%', 28, 'hb', 30], ['-5%', '92%', 58, 'hb', 40]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}<img src="/site/img/bandipur-900.webp" width="900" height="1600" alt="Sudip Khatri outside the Bandipur Inn"></figure>
 </section>
-<section class="year" aria-labelledby="yr"><h2 id="yr">My 2026, month by month</h2>
-  <ol class="months" aria-hidden="true">${months.map((m) => `<li>${m}</li>`).join('')}</ol>
-  <div class="spans">
-    <article class="span sb"><p class="when">Jun to Jul, 6 weeks</p><h3>Core IT intern<br>Sanima Bank</h3></article>
-    <article class="span fm"><p class="when">Aug to Nov</p><h3>AI Engineering intern<br>Fusemachines Nepal</h3></article>
-    <article class="span dc"><p class="when">Dec</p><h3>Four systems from scratch</h3></article>
-  </div>
-  <div class="did"><p class="sbx"><b>Sanima Bank. </b>Worked with IT operations and networking basics at the bank.</p>
-  <p class="fmx"><b>Fusemachines Nepal. </b>Backend engineering on the Python and FastAPI services of the Content Generation System: LangGraph workflows, LLM integration, structured generation with validation, document ingestion and retrieval, and the integration with LMS authoring. <a href="/work/content-generation-system">Read the case study</a></p>
-  <p class="dcx"><b>December. </b>A <a href="/work/lsm-engine">database</a>, a <a href="/work/hybrid-search">search engine</a>, a <a href="/work/llm-gateway">model gateway</a> and a <a href="/work/agent-sandbox">sandbox</a>.</p></div>
-</section>
-<section class="edu"><h2>Education</h2><dl><div><dt>2026</dt><dd><b>BSc Computer Science and Information Technology</b>Tribhuvan University, Trinity International College</dd></div><div><dt>2021</dt><dd><b>+2 Science</b>Khwopa Higher Secondary School</dd></div></dl></section>
+<section class="can" aria-labelledby="cn"><h2 id="cn">What I can do for you</h2><div class="trio">${offers.map(([p, h, t, n, u, l]) => `
+  <article class="offer ground p-${p}"><div class="pic">${scenes[p]}</div><h3>${h}</h3><p>${t}</p><p class="proof"><b>${n}</b> ${u}</p><p class="see">See it in ${l.map(([a, b]) => `<a href="/work/${b}">${a}</a>`).join(' and ')}</p></article>`).join('')}
+</div></section>
+<section class="grow" aria-labelledby="gr"><h2 id="gr">How I got here</h2><div class="trunk"><svg class="vine" aria-hidden="true"></svg><ol>${story.map(([w, h, at, t], i) => `<li>${bloom('50%', '0', 74, ['cr', 'pk', 'hb'][i % 3] + ' bud', i * 40)}<div><p class="when">${w}</p><h3>${h}</h3><p class="at">${at}</p>${t ? `<p>${t}</p>` : ''}</div></li>`).join('')}</ol></div></section>
 <section class="kit" aria-labelledby="kt"><h2 id="kt">What I build with, and where</h2>
   <div class="who2" role="group" aria-label="Show the tools used in one project">${projects.map((p) => `<button type="button" class="ground p-${p.slug}" data-p="${p.slug}" aria-pressed="false">${p.short}</button>`).join('')}</div>
   <p class="say2" aria-live="polite">Pick a project to see what it is made of.</p>
@@ -526,18 +534,28 @@ ${strip('Hiring, or just curious?')}
 ${foot}`,
 })
 
-/* Contact: the address first, then three plain doors. The flower is only there to be pretty. */
-const [user, host] = email.split('@')
+/* Contact: a postcard. Pick the words, and the visitor's own mail app opens with the letter written. Nothing is sent from this page. */
+const pick = (id, label, l) => `<label class="sr" for="${id}">${label}</label><select id="${id}">${l.map((x) => `<option>${x}</option>`).join('')}</select>`
 page({
   file: 'contact.html', path: '/contact', cls: 'contact', theme: '#ffd3db',
   title: 'Contact | Sudip Khatri', desc: 'Contact Sudip Khatri, AI engineer and Python backend developer in Kathmandu, looking for a first full-time role.',
-  body: `<section class="reach">
-  <svg class="big" viewBox="-50 -50 100 100" aria-hidden="true">${[0, 72, 144, 216, 288].map((a, i) => `<g class="pt" data-i="${i}" style="--a:${a}deg"><path transform="rotate(${a})" d="M0-3C-22-12-24-42-7-47Q0-42 7-47C24-42 22-12 0-3Z"/><path class="vein" transform="rotate(${a})" d="M0-12V-34M-2-16Q-8-26-9-34M2-16Q8-26 9-34"/></g>`).join('')}<g class="st"><path d="M0 0Q11-10 15-25"/><circle r="6.5"/>${[[15, -27.5], [11, -24], [19, -23], [10.5, -18], [17, -17]].map(([x, y]) => `<circle class="po" cx="${x}" cy="${y}" r="1.9"/>`).join('')}</g></svg>
-  <div class="top"><h1>Hiring, or just curious? Write to me.</h1><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p><p class="clock">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div>
-  <p class="mail"><a href="mailto:${email}" data-petal="0"><span>${user}</span><span>@${host}</span></a></p>
-  <p class="cta"><a class="btn solid" href="mailto:${email}" data-petal="0">${lab('mail', 'Write an email')}</a><button type="button" class="btn line" data-copy="${email}" data-petal="1">${lab('copy', 'Copy address')}</button></p>
-</section>
-<nav class="doors" aria-label="Other ways to reach me">${[['LinkedIn', LI, 'Send me a message or connect', 2, 'hotel-pms'], ['GitHub', GH, 'Read the code behind the projects', 3, 'socraticrag'], ['CV', CV, 'One PDF with everything in it', 4, 'agent-sandbox']].map(([t, h, d, i, c]) => `<a class="ground p-${c}" href="${h}" target="_blank" rel="noopener" data-petal="${i}"><b>${t}</b><span>${d}</span>${arrow}<span class="sr"> (opens in a new tab)</span></a>`).join('')}</nav>`,
+  body: `<section class="post">
+  ${[['-9%', '46%', 240, 'hb', 10], ['-3%', '88%', 130, 'pk', -30], ['95%', '30%', 210, 'pk', 20], ['4%', '9%', 84, 'hb', 60], ['98%', '40%', 96, 'cr', 0], ['95%', '88%', 170, 'hb', -15], ['86%', '96%', 74, 'cr', 40], ['2%', '58%', 60, 'cr', 25]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}
+  <header><h1>Send me a postcard.</h1><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p></header>
+  <div class="pcw"><form class="pcard" data-to="${email}">
+    <div class="msg"><p>Hi Sudip,</p>
+      <p>I'm ${pick('w1', 'Who you are', ['hiring', 'building something', 'just curious'])} and I'd like to talk about ${pick('w2', 'What it is about', ['a full-time role', 'an internship', 'a freelance project', 'one of your projects'])}<span class="wh">. It would be ${pick('w3', 'Where', ['remote', 'in Nepal', 'part remote'])}</span>.</p>
+      <p class="from"><label for="w4">From</label> <input id="w4" type="text" autocomplete="name" placeholder="your name"></p>
+      <p class="cta"><button type="submit" class="btn solid">${lab('mail', 'Open in my mail app')}</button><button type="button" class="btn line" data-letter>${lab('copy', 'Copy the text')}</button></p>
+    </div>
+    <div class="adr">
+      <div class="stamp" aria-hidden="true"><img src="/site/img/bandipur-900.webp" alt="" width="900" height="1600"></div>
+      <svg class="mark" viewBox="0 0 210 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="55" cy="55" r="50"/><circle cx="55" cy="55" r="33"/><path d="M112 30q12-9 24 0t24 0 24 0 24 0M112 47q12-9 24 0t24 0 24 0 24 0M112 64q12-9 24 0t24 0 24 0 24 0M112 81q12-9 24 0t24 0 24 0 24 0"/></g><path id="arc" d="M14.500 55a40.500 40.500 0 1 1 81 0" fill="none"/><text class="ring2"><textPath href="#arc" startOffset="50%" text-anchor="middle">Kathmandu</textPath></text><text x="55" y="53" text-anchor="middle" class="tm" data-clock></text><text x="55" y="69" text-anchor="middle" class="dt" data-date></text></svg>
+      <address><span>Sudip Khatri</span><a href="mailto:${email}">${email}</a><span>Kathmandu, Nepal</span></address>
+    </div>
+  </form></div>
+  <p class="else"><span>Or find me here</span>${ext('LinkedIn', LI, 'il')}${ext('GitHub', GH, 'il')}${cv('CV', 'il')}<button type="button" class="il" data-copy="${email}">${lab('copy', 'Copy my address')}</button></p>
+</section>`,
 })
 
 writeFileSync(new URL('scenes.css', out), Object.entries(palette).map(([k, [g, t, m]]) => `.p-${k}{--g:${g};--t:${t};--m:${m}}`).join('\n') + '\n' + sceneCss)

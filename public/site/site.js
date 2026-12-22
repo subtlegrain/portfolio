@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add('js')
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
   const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches
   const narrow = matchMedia('(max-width:820px),(max-aspect-ratio:6/5)')
@@ -129,8 +130,10 @@
       cards.forEach((c, i) => { const p = i + 1 < tops.length ? Math.min(1, Math.max(0, 1 - (tops[i + 1] - 80) / (innerHeight - 80))) : 0; c.style.transform = p && !calm ? `scale(${(1 - p * .06).toFixed(4)})` : ''; c.style.visibility = p === 1 ? 'hidden' : '' })
       if (k === now) return
       if (now >= 0 && !calm) settle(cards[now]); now = k; if (!calm) cards[k].classList.add('play')
-      rail.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))
+      rail.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); glide()
     }
+    const tab = document.querySelector('.tab'), glide = () => { const a = rail[now]; if (!a) return; document.body.style.setProperty('--cur', getComputedStyle(cards[now]).getPropertyValue('--g')); tab.style.height = a.offsetHeight + 'px'; tab.style.transform = `translateY(${a.offsetTop}px)` }
+    addEventListener('resize', glide); document.fonts?.ready.then(glide)
     look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look)
     cards.forEach((c, i) => {
       const [a, b] = $$('[role=tab]', c), pick = (t, f) => { [a, b].forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', on) }); if (f) t.focus() }
@@ -322,16 +325,55 @@
       setTimeout(() => { at.textContent = label }, 1800)
     })
   })
-  $$('[data-petal]').forEach((a) => {
-    const p = document.querySelector(`.pt[data-i="${a.dataset.petal}"]`), set = (v) => () => p.classList.toggle('up', v)
-    a.addEventListener('pointerenter', set(true)); a.addEventListener('pointerleave', set(false)); a.addEventListener('focus', set(true)); a.addEventListener('blur', set(false))
-  })
+  /* Contact: the words on the postcard become the letter. The page sends nothing itself: it hands the text to the visitor's mail app */
+  const card = document.querySelector('.pcard')
+  if (card) {
+    const [w1, w2, w3, w4] = ['w1', 'w2', 'w3', 'w4'].map((i) => document.getElementById(i)), wh = card.querySelector('.wh'), job = () => w2.selectedIndex < 3
+    const letter = () => ({ subject: `About ${w2.value}`, body: `Hi Sudip,\n\nI'm ${w1.value} and I'd like to talk about ${w2.value}.${job() ? ` It would be ${w3.value}.` : ''}\n\n${w4.value.trim()}`.trimEnd() + '\n' })
+    const show = () => { wh.hidden = !job() }; w2.addEventListener('change', show); show()
+    card.addEventListener('submit', (e) => { e.preventDefault(); const l = letter(); fall(card.querySelector('[type=submit]')); location.href = `mailto:${card.dataset.to}?subject=${encodeURIComponent(l.subject)}&body=${encodeURIComponent(l.body)}` })
+    const copy = card.querySelector('[data-letter]'), at = copy.querySelector('.lb'), was = at.textContent; copy.setAttribute('aria-live', 'polite')
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(letter().body); at.textContent = 'Copied'; fall(copy) } catch { at.textContent = 'Not copied' } setTimeout(() => { at.textContent = was }, 1800) })
+    const d = document.querySelector('[data-date]'); d.textContent = new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'short', year: 'numeric' })
+    if (mouse && !calm) {
+      const box = card.parentElement
+      box.addEventListener('pointermove', (e) => { const b = box.getBoundingClientRect(); card.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 5 + 'deg'); card.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 4 + 'deg') })
+      box.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg') })
+    }
+  }
+
+  /* About: a vine grows down the page as you read, and every stop on the way flowers */
+  const vine = document.querySelector('.vine')
+  if (vine) {
+    const li = $$('.trunk li'), NS = 'http://www.w3.org/2000/svg', make = (d, c = '') => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); if (c) p.setAttribute('class', c); vine.append(p); return p }
+    let stem, len, stopsAt, leaves
+    const plant = () => {
+      vine.replaceChildren(); const top = vine.getBoundingClientRect().top, y = li.map((e) => e.getBoundingClientRect().top - top + 18), slim = narrow.matches, k = slim ? 13 : 58; let d = `M80 ${y[0]}`
+      for (let i = 1; i < y.length; i++) { const h = y[i] - y[i - 1], s = i % 2 ? 1 : -1; d += `C${80 + s * k} ${y[i - 1] + h * .3} ${80 - s * k} ${y[i] - h * .3} 80 ${y[i]}` }
+      stem = make(d); len = stem.getTotalLength(); stem.style.strokeDasharray = len; stopsAt = y; leaves = []
+      const n = Math.round(len / (slim ? 62 : 48))
+      for (let i = 1; i < n; i++) {
+        const l = len * i / n, a = stem.getPointAtLength(l), b = stem.getPointAtLength(l + 2); if (y.some((v) => Math.abs(v - a.y) < 40)) continue
+        const side = i % 2 ? 1 : -1, ang = Math.atan2(b.y - a.y, b.x - a.x) * 57.3 + side * 52, z = (slim ? .6 : .85) + (i * 37 % 10) / 28, g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${z.toFixed(2)})`)
+        const p = make('M0 0C8-15 30-16 44 0C30 13 9 13 0 0Z', 'leaf'); g.append(p); vine.append(g); leaves.push([a.y, p])
+      }
+      grow()
+    }
+    const grow = () => {
+      const top = vine.getBoundingClientRect().top, head = calm ? 1e9 : innerHeight * .66 - top, y0 = stopsAt[0], y1 = stopsAt.at(-1), f = Math.min(1, Math.max(0, (head - y0) / (y1 - y0)))
+      // Find the length whose height matches the reading line, so the tip stays level with the reader
+      let lo = 0, hi = len; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; stem.getPointAtLength(m).y < y0 + f * (y1 - y0) ? lo = m : hi = m }
+      stem.style.strokeDashoffset = f >= 1 ? 0 : len - lo; const tip = y0 + f * (y1 - y0); leaves.forEach(([y, p]) => p.classList.toggle('in', y < tip - 6)); li.forEach((e, i) => e.classList.toggle('in', head >= stopsAt[i] - 4))
+    }
+    plant(); document.fonts?.ready.then(plant); addEventListener('scroll', grow, { passive: true }); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; plant() } })
+    if (!calm) { const io = new IntersectionObserver((l) => l.forEach((e) => { if (!e.isIntersecting) settle(e.target) })); $$('.offer').forEach((o) => { io.observe(o); if (mouse) { o.addEventListener('pointerenter', () => o.classList.add('play')); o.addEventListener('pointerleave', () => settle(o)) } }); if (!mouse) { const near = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting ? e.target.classList.add('play') : settle(e.target)), { rootMargin: '-40% 0px -40% 0px' }); $$('.offer').forEach((o) => near.observe(o)) } }
+  }
 
   /* Menu */
   const bar = document.querySelector('.nav nav'), slide = bar.querySelector('.slide'), tabs = $$(':scope > a, .has > a', bar), here = bar.querySelector(':scope > [aria-current], .has > [aria-current]')
   const slideTo = (a) => {
-    tabs.forEach((t) => t.classList.toggle('lit', t === a))
-    if (!a) return
+    tabs.forEach((t) => t.classList.toggle('lit', t === a)); slide.style.opacity = a && !a.matches('.home') ? 1 : 0
+    if (!a || a.matches('.home')) return
     const p = bar.getBoundingClientRect(), b = a.getBoundingClientRect()
     slide.style.width = b.width + 'px'; slide.style.transform = `translateX(${b.left - p.left}px)`
   }
@@ -361,7 +403,7 @@
     b.addEventListener('click', (e) => { if (!mouse) { e.preventDefault(); const v = !say.classList.contains('open'); open(v); if (!v) b.blur() } })
     addEventListener('pointerdown', (e) => { if (!say.contains(e.target)) open(false) }); addEventListener('keydown', (e) => e.key === 'Escape' && open(false))
   }
-  const petals = $$('.home .fl path', bar)
+  const petals = $$('.home .pe path', bar)
   const read = () => {
     const room = document.documentElement.scrollHeight - innerHeight
     if (room < innerHeight * .8) return petals.forEach((p) => p.style.removeProperty('--o'))
