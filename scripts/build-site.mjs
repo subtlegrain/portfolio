@@ -302,7 +302,20 @@ const arrow = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const flower = '<svg class="fl" viewBox="-50 -50 100 100" aria-hidden="true">' +
   [0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a})" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/>`).join('') + '</svg>'
 const bloom = (x, y, size, cls = '', rot = 0) => `<svg class="bl ${cls}" viewBox="-50 -50 100 100" aria-hidden="true" style="left:${x};top:${y};width:${typeof size === 'number' ? size + 'px' : size};--r:${rot}deg">${[0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a})" d="M0-4C-20-14-22-42-6-46Q0-41 6-46C22-42 20-14 0-4Z"/>`).join('')}<g class="st"><circle r="9"/><path d="M0 0Q10-12 13-30"/><g class="po"><circle cx="13" cy="-33" r="2.9"/><circle cx="7.5" cy="-29" r="2.9"/><circle cx="18.5" cy="-28" r="2.9"/><circle cx="7" cy="-21" r="2.9"/><circle cx="16" cy="-20" r="2.9"/></g></g></svg>`
-const ext = (label, href, cls = 'btn line') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${label}<span class="sr"> (opens in a new tab)</span></a>`
+const line = (d, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
+const solid = (d) => `<svg class="ic so" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`
+const icon = {
+  mail: line('<path d="M3 8v9.5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/><path d="M3 8l9 6.4L21 8"/><path class="tp" d="M3 8a2 2 0 0 1 2-2.2h14A2 2 0 0 1 21 8"/><path class="fp" d="M3 8l9-6.2L21 8"/>', 'env'),
+  copy: line('<rect class="bk" x="4" y="4" width="11.5" height="11.5" rx="2.5"/><rect class="fr" x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/>', 'cpy'),
+  cv: line('<path d="M6.5 3h7.5L19 8v11a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M13.8 3.2V8.2H19"/><path class="wr" d="M8.2 12.6h7M8.2 16.4h4.6"/>', 'doc'),
+  LinkedIn: solid('M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z'),
+  GitHub: solid('M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z'),
+}
+const lab = (k, t) => `${icon[k] || ''}<span class="lb">${t}</span>`
+// The main button: its arrow sits in the middle of a flower that opens when you point at it
+const go = (t, href) => `<a class="btn solid go2" href="${href}"><span class="lb">${t}</span><span class="arr" aria-hidden="true">${flower}<i></i>${arrow}</span></a>`
+const ext = (label, href, cls = 'btn line') => `<a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener">${cls ? lab(Object.keys(icon).find((k) => label.endsWith(k)), label) : label}<span class="sr"> (opens in a new tab)</span></a>`
+const cv = (label, cls = 'btn line') => `<a class="${cls}" href="${CV}" target="_blank" rel="noopener">${lab('cv', label)}<span class="sr"> (PDF, opens in a new tab)</span></a>`
 const canvas = (p) => `<canvas class="marks" role="img" aria-label="${attr(p.caption)}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}"${p.marks.labels ? ` data-labels="${p.marks.labels.join('|')}"` : ''}></canvas>`
 
 function page({ file, title, desc, path, body, cls, theme }) {
@@ -311,7 +324,7 @@ function page({ file, title, desc, path, body, cls, theme }) {
   const work = `<a href="/work"${cur('/work')}>Work</a>`
   const nav = (path === '/work' ? work : `<div class="has">${work}<div class="drop wide"><div class="pan">${groups.map(([t, l]) => `<div class="col"><p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="/work/${p.slug}" data-slug="${p.slug}" data-big="${p.big}" data-unit="${attr(p.unit)}"${cur('/work/' + p.slug)}><i></i><b>${p.short}</b> <span>${p.say}</span></a>`).join('')}</div>`).join('')}<div class="peek ground play p-${here.slug}" aria-hidden="true" data-slug="${here.slug}"><div></div><p><b>${here.big}</b> <span>${here.unit}</span></p></div></div></div></div>`) +
     `<a href="/about"${cur('/about')}>About</a><a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a>` +
-    (path === '/contact' ? `<a class="hi" href="/contact" aria-current="page">Contact</a>` : `<div class="has say"><a class="hi" href="/contact">Contact</a><div class="drop"><div class="pan card"><h2>Write to me</h2><a class="em" href="mailto:${email}">${email}</a><p class="pair"><button type="button" data-copy="${email}">Copy address</button><a href="mailto:${email}">Open in mail</a></p><p class="out3">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="/contact">Contact page</a></p><p class="when2">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div></div></div>`)
+    (path === '/contact' ? `<a class="hi" href="/contact" aria-current="page">Contact</a>` : `<div class="has say"><a class="hi" href="/contact">Contact</a><div class="drop"><div class="pan card"><h2>Write to me</h2><a class="em" href="mailto:${email}">${email}</a><p class="pair"><button type="button" data-copy="${email}">${lab('copy', 'Copy address')}</button><a href="mailto:${email}">${lab('mail', 'Open in mail')}</a></p><p class="out3">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="/contact">Contact page</a></p><p class="when2">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div></div></div>`)
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -359,7 +372,7 @@ const foot = `<footer class="foot"><p>Sudip Khatri, Kathmandu</p><p><a href="mai
 const strip = (h, cls = '') => `<section class="bye ${cls}">${[['91%', '-9%', 210, 'hb', 12], ['83%', '30%', 74, 'cr', -20], ['96%', '62%', 120, 'pk', 40], ['88%', '84%', 46, 'hb', 70], ['77%', '-5%', 44, 'pk', 0]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}
   <h2>${h}</h2><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p>
   <a class="em" href="mailto:${email}">${email}</a>
-  <p class="cta"><button type="button" class="btn solid" data-copy="${email}">Copy address</button>${ext('LinkedIn', LI)}${ext('GitHub', GH)}<a class="btn line" href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></p>
+  <p class="cta"><button type="button" class="btn solid" data-copy="${email}">${lab('copy', 'Copy address')}</button>${ext('LinkedIn', LI)}${ext('GitHub', GH)}${cv('CV')}</p>
 </section>`
 
 /* Landing */
@@ -379,8 +392,8 @@ page({
   <div class="intro">
     <p class="who">AI engineer and Python backend developer</p>
     <p>I build LLM applications and retrieval systems in Kathmandu, then test how well they work.</p>
-    <p class="cta"><a class="btn solid" href="/work">See the work</a><a class="btn line" href="mailto:${email}">Email me</a></p>
-    <p class="links">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></p>
+    <p class="cta">${go('See the work', '/work')}<a class="btn line" href="mailto:${email}">${lab('mail', 'Email me')}</a></p>
+    <p class="links">${ext('LinkedIn', LI, 'il')}${ext('GitHub', GH, 'il')}${cv('CV', 'il')}</p>
   </div>
   <div class="field" aria-hidden="true"><div class="plot"></div><p><b></b> <span></span></p></div>
   <nav class="index" aria-label="Projects">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}">${p.short}<small>${p.kind}</small></a>`).join('')}</nav>
@@ -456,7 +469,7 @@ page({
   <div><h1>I build AI systems, and the backends that keep them honest.</h1>
   <p class="lead">I'm a 23-year-old engineer from Kathmandu. I build LLM applications, retrieval systems and the services around them, and I measure how well they work, including where they fail.</p>
   <p class="lead">I'm looking for my first full-time role, remote or in Nepal. I work in English and Nepali.</p>
-  <p class="cta"><a class="btn solid" href="/contact">Get in touch</a><a class="btn line" href="${CV}" target="_blank" rel="noopener">Download CV</a></p></div>
+  <p class="cta">${go('Get in touch', '/contact')}${cv('Download CV')}</p></div>
   <figure>${[['-7%', '6%', 92, 'pk', 20], ['-11%', '24%', 64, 'cr', -30], ['-4%', '35%', 34, 'pk', 50], ['-9%', '52%', 118, 'hb', 10], ['-3%', '70%', 42, 'cr', 80], ['-10%', '78%', 82, 'pk', -15], ['-15%', '66%', 30, 'hb', 0], ['-13%', '15%', 28, 'hb', 30], ['-5%', '92%', 58, 'hb', 40]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}<img src="/site/img/bandipur-900.webp" width="900" height="1600" alt="Sudip Khatri outside the Bandipur Inn"></figure>
 </section>
 <section class="year" aria-labelledby="yr"><h2 id="yr">My 2026, month by month</h2>
@@ -489,7 +502,7 @@ page({
   <svg class="big" viewBox="-50 -50 100 100" aria-hidden="true">${[0, 72, 144, 216, 288].map((a, i) => `<g class="pt" data-i="${i}" style="--a:${a}deg"><path transform="rotate(${a})" d="M0-3C-22-12-24-42-7-47Q0-42 7-47C24-42 22-12 0-3Z"/><path class="vein" transform="rotate(${a})" d="M0-12V-34M-2-16Q-8-26-9-34M2-16Q8-26 9-34"/></g>`).join('')}<g class="st"><path d="M0 0Q11-10 15-25"/><circle r="6.5"/>${[[15, -27.5], [11, -24], [19, -23], [10.5, -18], [17, -17]].map(([x, y]) => `<circle class="po" cx="${x}" cy="${y}" r="1.9"/>`).join('')}</g></svg>
   <div class="top"><h1>Hiring, or just curious? Write to me.</h1><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p><p class="clock">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div>
   <p class="mail"><a href="mailto:${email}" data-petal="0"><span>${user}</span><span>@${host}</span></a></p>
-  <p class="cta"><a class="btn solid" href="mailto:${email}" data-petal="0">Write an email</a><button type="button" class="btn line" data-copy="${email}" data-petal="1">Copy address</button></p>
+  <p class="cta"><a class="btn solid" href="mailto:${email}" data-petal="0">${lab('mail', 'Write an email')}</a><button type="button" class="btn line" data-copy="${email}" data-petal="1">${lab('copy', 'Copy address')}</button></p>
 </section>
 <nav class="doors" aria-label="Other ways to reach me">${[['LinkedIn', LI, 'Send me a message or connect', 2, 'hotel-pms'], ['GitHub', GH, 'Read the code behind the projects', 3, 'socraticrag'], ['CV', CV, 'One PDF with everything in it', 4, 'agent-sandbox']].map(([t, h, d, i, c]) => `<a class="ground p-${c}" href="${h}" target="_blank" rel="noopener" data-petal="${i}"><b>${t}</b><span>${d}</span>${arrow}<span class="sr"> (opens in a new tab)</span></a>`).join('')}</nav>`,
 })

@@ -296,10 +296,10 @@
     }
   }
   $$('[data-copy]').forEach((b) => {
-    const label = b.textContent; b.setAttribute('aria-live', 'polite')
+    const at = b.querySelector('.lb') || b, label = at.textContent; b.setAttribute('aria-live', 'polite')
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; if (b.dataset.copy.includes('@g')) fall(b) } catch { b.textContent = 'Not copied' }
-      setTimeout(() => { b.textContent = label }, 1800)
+      try { await navigator.clipboard.writeText(b.dataset.copy); at.textContent = 'Copied'; if (b.dataset.copy.includes('@g')) fall(b) } catch { at.textContent = 'Not copied' }
+      setTimeout(() => { at.textContent = label }, 1800)
     })
   })
   $$('[data-petal]').forEach((a) => {

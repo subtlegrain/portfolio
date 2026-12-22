@@ -21,10 +21,26 @@ main:focus{outline:0}
 .ground{background:var(--g);color:var(--t)}
 .lead{font-size:clamp(19px,1.55vw,23px);line-height:1.45}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:25px;border:1.5px solid currentColor;background:none;color:inherit;font:500 17px/1 Switzer,sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s var(--out),background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border-radius:27px;border:0;background:color-mix(in srgb,var(--b,var(--ink)) 13%,transparent);color:inherit;font:600 17px/1 Switzer,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .35s var(--out),background-color .25s,color .25s}
 .btn:active{transform:scale(.96)}
-.btn.solid{background:var(--b,var(--ink));color:var(--bt,#fff);border-color:transparent}
-@media (hover:hover){.btn.line:hover{background:var(--b,var(--ink));color:var(--bt,#fff);border-color:transparent}.btn.solid:hover{transform:scale(1.04)}}
+.btn.solid{background:var(--b,var(--ink));color:var(--bt,#fff)}
+.btn.line:is(:hover,:focus-visible){background:var(--b,var(--ink));color:var(--bt,#fff)}
+.btn.go2{padding:0 8px 0 23px;gap:13px}
+/* The arrow is the heart of a flower: point at the button and the petals open around it */
+.arr{position:relative;width:38px;height:38px;display:grid;place-items:center;color:var(--b,var(--ink))}
+.arr i{position:absolute;inset:0;border-radius:50%;background:var(--bt,#fff);transition:transform .5s var(--out)}
+.arr .fl{position:absolute;inset:-12px;width:62px;height:62px;max-width:none;overflow:visible;fill:#ff8fa6;transform:scale(.45) rotate(-80deg);transition:transform .75s var(--out)}
+.arr .ar{position:relative;width:20px;height:20px;stroke-width:2.4;transition:transform .5s var(--out)}
+.btn:is(:hover,:focus-visible) .arr .fl{transform:none}.btn:is(:hover,:focus-visible) .arr i{transform:scale(.8)}.btn:is(:hover,:focus-visible) .arr .ar{transform:translateX(1px) scale(.86)}
+/* Icons that do what they say: the envelope opens, the copy slides out, the CV gets written */
+.ic{flex:none;width:21px;height:21px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ic.so{width:18px;height:18px;fill:currentColor;stroke:none;transition:transform .5s var(--out)}
+.ic path,.ic rect{transition:transform .5s var(--out),opacity .2s,stroke-dashoffset .6s var(--out)}
+.env .fp{transform-origin:12px 8px;transform:scaleY(0);opacity:0}
+:is(a,button):is(:hover,:focus-visible)>.env .fp{transform:none;opacity:1}:is(a,button):is(:hover,:focus-visible)>.env .tp{opacity:0}
+:is(a,button):is(:hover,:focus-visible)>.cpy .bk{transform:translate(-2px,-2px)}:is(a,button):is(:hover,:focus-visible)>.cpy .fr{transform:translate(1.5px,1.5px)}
+.doc .wr{stroke-dasharray:12;stroke-dashoffset:0}:is(a,button):is(:hover,:focus-visible)>.doc .wr{animation:write .7s var(--out)}@keyframes write{from{stroke-dashoffset:12}}
+:is(a,button):is(:hover,:focus-visible)>.so{transform:rotate(-8deg) scale(1.14)}
+.il{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}.il .lb{line-height:1.2;padding:2px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s var(--out)}.il:is(:hover,:focus-visible) .lb{background-size:100% 2px}
 .ar{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--out)}
 
 /* Menu: milky glass. A petal slides to whatever you point at, Work shows what each project does, Contact holds every way to reach me */
@@ -54,7 +70,7 @@ main:focus{outline:0}
 .peek>div{flex:1;display:grid;place-items:center;min-height:178px}.peek .sc{width:112%;margin:0 -6%}.peek b{display:block;font:800 32px/1 Anek;letter-spacing:-.03em;margin-bottom:3px}
 .card{padding:22px;color:#6d0a22}.card h2{font-size:32px;font-weight:800}
 .em{display:block;font:700 23px/1.2 Anek;letter-spacing:-.015em;text-decoration-thickness:2px}.card .em{margin:12px 0 16px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair>*{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;border:0;background:#ffd3db;font:600 16px Switzer;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair>*{gap:7px;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;border:0;background:#ffd3db;font:600 16px Switzer;text-decoration:none;cursor:pointer;transition:background-color .2s}
 .pair>:first-child{background:var(--hibiscus);color:#fff5ee}
 @media (hover:hover){.pair>:hover{background:#ffbfca}.pair>:first-child:hover{background:#8f1230}}
 .out3{display:flex;justify-content:space-between;margin-top:10px;font-weight:500;font-size:16px}.out3 a{display:inline-flex;align-items:center;min-height:44px}
@@ -86,14 +102,14 @@ main:focus{outline:0}
 .intro,.field{position:absolute;z-index:4;left:var(--pad);top:clamp(88px,12.5svh,124px);width:calc(50% - var(--w)*.556 - var(--pad)*2);max-width:460px}
 .intro{font-size:clamp(17px,1.3vw,21px);line-height:1.42;transition:opacity .25s}
 .who{font:700 clamp(27px,2.75vw,50px)/.96 Anek,sans-serif;letter-spacing:-.02em;margin-bottom:.45em;text-wrap:balance}
-.intro .cta{margin-top:24px;gap:8px}.intro .btn{padding:0 19px;white-space:nowrap}
+.intro .cta{margin-top:24px;gap:8px;flex-wrap:nowrap;width:max-content}.intro .btn.line{padding:0 19px 0 16px}
 .field{height:calc(100svh - clamp(88px,12.5svh,124px) - min(17.6vw,40svh) - clamp(26px,6.5svh,70px) - 1.4vw);min-height:220px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s}
 .plot{flex:1}.field p{padding-top:16px;font-size:clamp(17px,1.3vw,21px);line-height:1.3}.field b{font:700 1.5em/1 Anek}
 .on .field{opacity:1;transition-delay:.12s}.on .intro{opacity:0;pointer-events:none}
 .index{position:absolute;z-index:4;top:clamp(78px,10.6svh,108px);left:calc(50% + var(--w)*.444 + var(--pad));right:calc(var(--pad) - 14px);display:grid;grid-template-columns:minmax(0,1fr)}
 .index a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:clamp(26px,calc((max(100svh,600px) - clamp(78px,10.6svh,108px) - min(17.6vw,40svh)*.92 - clamp(26px,6.5svh,70px) - 18px)/10),48px);padding:0;font:700 clamp(17px,min(1.9vw,3.5svh),36px)/1.1 Anek,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;transition:transform .5s var(--out),opacity .3s}
 .index small{font:500 clamp(14px,1.05vw,17px)/1 Switzer;letter-spacing:0;padding-right:14px}
-.links{display:flex;gap:4px 22px;margin-top:8px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.links{display:flex;gap:4px 20px;margin-top:10px;width:max-content}
 .on .index a{opacity:.74}.on .index a.at{opacity:1;transform:translateX(12px)}
 @media (prefers-reduced-motion:no-preference){
   .photo{animation:open 1.1s var(--out) both}
@@ -312,7 +328,7 @@ html.cur .dot,html.cur .bloom{opacity:1}
 }
 @media (max-width:400px){.nav nav>a,.has>a{padding:0 13px}}
 @media (max-width:1200px) and (min-width:821px) and (min-aspect-ratio:6/5){.index a{gap:6px;font-size:max(16px,1.65vw)}.index small{font-size:14px}}
-@media (max-width:1430px) and (min-width:821px) and (min-aspect-ratio:6/5){.intro .btn{padding:0 14px;min-height:46px;font-size:16px}.intro .cta{gap:6px;margin-top:18px}}
+@media (max-width:1430px) and (min-width:821px) and (min-aspect-ratio:6/5){.intro .btn{min-height:48px;font-size:16px}.intro .go2{padding:0 6px 0 18px;gap:10px}.intro .arr{width:36px;height:36px}.intro .arr .fl{inset:-10px;width:56px;height:56px}.intro .btn.line{padding:0 15px 0 13px;gap:7px}.intro .cta{gap:6px;margin-top:18px}.links{gap:4px 16px}}
 @media (max-height:810px) and (min-width:821px) and (min-aspect-ratio:6/5){.links{margin-top:2px}.intro .cta{margin-top:14px}}
 @media (max-height:740px) and (min-width:821px) and (min-aspect-ratio:6/5){.who{font-size:clamp(24px,2.2vw,38px)}.intro{font-size:clamp(16px,1.15vw,19px)}.intro .cta{margin-top:16px}}
 
