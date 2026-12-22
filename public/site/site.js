@@ -108,14 +108,34 @@
       a.cancel(); pic.animate([{ opacity: 0 }, { opacity: 1 }], 260)
     }).catch(() => {})
   }
-  const tiles = $$('.tile')
   if (!calm) {
-    const watch = (els, margin) => { const io = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting ? e.target.classList.add('play') : settle(e.target)), { rootMargin: margin }); els.forEach((e) => io.observe(e)) }
-    if (mouse) tiles.forEach((t) => {
-      t.addEventListener('pointerenter', () => t.classList.add('play')); t.addEventListener('pointerleave', () => settle(t))
-      t.addEventListener('focus', () => t.classList.add('play')); t.addEventListener('blur', () => settle(t))
-    }); else watch(tiles, '-42% 0px -42% 0px')
-    watch($$('.withpic .pic'), '-22% 0px -22% 0px')
+    const io = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting ? e.target.classList.add('play') : settle(e.target)), { rootMargin: '-22% 0px -22% 0px' })
+    $$('.withpic .pic').forEach((e) => io.observe(e))
+  }
+
+  /* Work: know which card is on top. Only its picture moves, and the card under it steps back as the next one arrives */
+  const cards = $$('.card2')
+  if (cards.length) {
+    const stops = $$('.stop2'), rail = $$('.rail a'), deck = document.querySelector('.deck'); let now = -1
+    const fit = () => {
+      deck.classList.remove('loose')
+      if (innerWidth <= 820 || cards.some((c) => { const t = c.firstElementChild; return t.scrollHeight > t.clientHeight + 1 })) deck.classList.add('loose')
+      cards.forEach((c) => c.style.setProperty('--ch', c.offsetHeight + 'px'))
+    }
+    let wide = 0; const refit = () => { if (innerWidth !== wide || mouse) { wide = innerWidth; fit() } }; refit(); document.fonts?.ready.then(fit); addEventListener('resize', refit)
+    const look = () => {
+      const tops = stops.map((e) => e.getBoundingClientRect().top), line = innerHeight * .5; let k = 0
+      tops.forEach((t, i) => { if (t < line) k = i })
+      cards.forEach((c, i) => { const p = i + 1 < tops.length ? Math.min(1, Math.max(0, 1 - (tops[i + 1] - 80) / (innerHeight - 80))) : 0; c.style.transform = p && !calm ? `scale(${(1 - p * .06).toFixed(4)})` : ''; c.style.visibility = p === 1 ? 'hidden' : '' })
+      if (k === now) return
+      if (now >= 0 && !calm) settle(cards[now]); now = k; if (!calm) cards[k].classList.add('play')
+      rail.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))
+    }
+    look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look)
+    cards.forEach((c, i) => {
+      const [a, b] = $$('[role=tab]', c), pick = (t, f) => { [a, b].forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', on) }); if (f) t.focus() }
+      ;[a, b].forEach((t) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(t === a ? b : a, true) } }) })
+    })
   }
 
   /* The name: letters widen under the pointer while each word keeps its place beside the photo's subject */
@@ -212,7 +232,7 @@
       at = a; links.forEach((l) => l.classList.toggle('at', l === a)); poster.classList.toggle('on', !!a)
       if (a) {
         const c = getComputedStyle(a); poster.style.setProperty('--g2', c.getPropertyValue('--g')); poster.style.setProperty('--t2', c.getPropertyValue('--t')); poster.style.setProperty('--m2', c.getPropertyValue('--m')); poster.ink = c.getPropertyValue('--m').trim()
-        field.querySelector('b').textContent = a.dataset.big; field.querySelector('span').textContent = a.dataset.unit
+        field.querySelector('.ln2').textContent = a.dataset.line; field.querySelector('b').textContent = a.dataset.big; field.querySelector('span').textContent = a.dataset.unit
         poster.style.viewTransitionName = 'p-' + a.dataset.slug; aim()
       } else { ['--g2', '--t2'].forEach((v) => poster.style.removeProperty(v)); poster.style.viewTransitionName = ''; bits = [] }
       wake()
@@ -325,14 +345,14 @@
   if (peek) {
     let ready
     const load = () => ready ||= new Promise((ok) => { const t = document.createElement('script'); t.src = '/site/scenes.js'; t.onload = ok; document.head.append(t) })
-    const show = async (slug, big, unit) => {
+    const show = async (slug, name, line) => {
       await load(); if (peek.dataset.on === slug) return
       peek.className = `peek ground play p-${slug}`; peek.dataset.on = slug; peek.firstElementChild.innerHTML = window.scenes[slug]
-      if (big) { peek.querySelector('b').textContent = big; peek.querySelector('span').textContent = unit }
+      if (name) { peek.querySelector('b').textContent = name; peek.querySelector('span').textContent = line }
     }
     const has = peek.closest('.has')
     has.addEventListener('pointerenter', () => show(peek.dataset.slug), { once: true }); has.addEventListener('focusin', () => show(peek.dataset.slug), { once: true })
-    $$('.col a', has).forEach((a) => ['pointerenter', 'focus'].forEach((e) => a.addEventListener(e, () => show(a.dataset.slug, a.dataset.big, a.dataset.unit))))
+    $$('.col a', has).forEach((a) => ['pointerenter', 'focus'].forEach((e) => a.addEventListener(e, () => show(a.dataset.slug, a.dataset.name, a.dataset.line))))
   }
   /* Contact: on a touch screen the button opens the panel instead of leaving the page */
   const say = bar.querySelector('.say')

@@ -293,6 +293,19 @@ const palette = {
   'llm-gateway': ['#c2e8e3', '#0f4547', '#26837f'], // painted window
   'agent-sandbox': ['#ffe7a3', '#4b2c10', '#a87012'], // brass handle
 }
+// What someone hiring should know after ten seconds: the problem, what was built, the result, and the main tools.
+const brief = {
+  'content-generation-system': ['Instructors have a brief and some PDFs, and need structured course content inside their LMS.', 'As an intern, I worked on the backend and the AI workflow: retrieval, step by step writing, and checks on the output.', '<b>Used in the LMS:</b> one of its two paths is the production path behind the authoring screen.', 'Python, FastAPI, LangGraph, PostgreSQL, pgvector, Docker', 'Company code, private'],
+  'hotel-pms': ['Small hotels in Nepal need one system for rooms, guests, bills and bookings, and two guests must never get the same room.', 'Software for many hotels at once, where the database itself enforces the rules, so a bug in the app cannot break them.', '<b>563 tests,</b> including attempts to reach another hotel\'s data. Overlapping bookings are refused.', 'Next.js, TypeScript, PostgreSQL, Drizzle ORM, Three.js, Docker', 'Private code'],
+  socraticrag: ['A chatbot that hands over the answer teaches little, and research papers in Nepali are hard to search.', 'A tutor that reads the paper, asks questions about it, and gives small hints before bigger ones.', '<b>25 of 25</b> test questions found the right page first, in English and Nepali, with its best setup.', 'Python, LangGraph, FastAPI, Qdrant, Gemini API, Docker'],
+  'bank-agents': ['Managers cannot query their own data, and banking rules are buried in messy Nepali PDFs.', 'One agent that writes safe, read-only SQL, and one that answers with the exact rule and its page.', '<b>0 of 30 attacks</b> changed the database, and search found the right rule for 66 of 70 questions.', 'Python, LangGraph, PostgreSQL, pgvector, XGBoost, FastAPI', 'Private code'],
+  dotrules: ['Every AI coding tool wants its own rule file. They drift apart and start to disagree.', 'A command line tool that keeps one short rule file, points six tools to it, and blocks them from reading secrets.', '<b>Published on npm.</b> Every change it makes can be previewed first and undone later.', 'TypeScript, Node.js, Vitest, tsup, npm'],
+  dotmcp: ['AI agents load tool servers from many different files, and nobody can see which ones, or where the secrets are.', 'A command line tool that lists, checks and syncs those servers across six agents, and always hides secrets.', '<b>Published on npm.</b> It finds secrets left in config files and settings that drifted apart.', 'TypeScript, Node.js, Vitest, tsup, npm'],
+  'lsm-engine': ['A database must not lose your data, even when the power goes at the worst possible moment.', 'A small storage engine with no libraries: a log, sorted files, fast lookups and merging.', '<b>4,870 simulated power cuts,</b> and no confirmed write was lost.', 'Python, pytest, mypy, Ruff, GitHub Actions'],
+  'hybrid-search': ['Search by words misses the meaning. Search by meaning misses exact names and codes.', 'Both kinds of search written by hand, then combined and tested on 229,000 real documents.', '<b>99% of the best results, 6 times faster</b> than checking everything. Combining both helped on one collection, not on the other.', 'Python, NumPy, BM25, HNSW, pytest'],
+  'llm-gateway': ['An app that depends on one AI model stops working when that model does.', 'One address in front of many models. It switches when one fails, and sends easy questions to cheaper ones.', '<b>3 to 8 milliseconds added,</b> and none of 59 reused answers was wrong at the strict setting.', 'Python, Starlette, httpx, NumPy, Ollama'],
+  'agent-sandbox': ['AI agents write code that has to run somewhere, without putting your files at risk.', 'A sandbox built directly on the walls the Linux kernel offers, with no Docker inside.', '<b>No test attack gets out</b> when all 14 walls are up, and each wall was tested by taking it away.', 'Python, Linux namespaces, cgroups, seccomp, pytest'],
+}
 const groups = [['AI products and agents', projects.filter((p) => !p.scratch)], ['Built from scratch', projects.filter((p) => p.scratch)]]
 const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][projects.length]
 const Count = count[0].toUpperCase() + count.slice(1)
@@ -308,6 +321,8 @@ const icon = {
   mail: line('<path d="M3 8v9.5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/><path d="M3 8l9 6.4L21 8"/><path class="tp" d="M3 8a2 2 0 0 1 2-2.2h14A2 2 0 0 1 21 8"/><path class="fp" d="M3 8l9-6.2L21 8"/>', 'env'),
   copy: line('<rect class="bk" x="4" y="4" width="11.5" height="11.5" rx="2.5"/><rect class="fr" x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/>', 'cpy'),
   cv: line('<path d="M6.5 3h7.5L19 8v11a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M13.8 3.2V8.2H19"/><path class="wr" d="M8.2 12.6h7M8.2 16.4h4.6"/>', 'doc'),
+  lock: line('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', 'lck'),
+  npm: line('<path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4L12 3Z"/><path d="M4.3 7.6L12 12l7.7-4.4M12 12v8.6"/>', 'box'),
   LinkedIn: solid('M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z'),
   GitHub: solid('M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z'),
 }
@@ -322,7 +337,7 @@ function page({ file, title, desc, path, body, cls, theme }) {
   const cur = (h) => path === h ? ' aria-current="page"' : path.startsWith(h + '/') ? ' aria-current="true"' : ''
   const here = projects.find((p) => path === '/work/' + p.slug) || projects[0]
   const work = `<a href="/work"${cur('/work')}>Work</a>`
-  const nav = (path === '/work' ? work : `<div class="has">${work}<div class="drop wide"><div class="pan">${groups.map(([t, l]) => `<div class="col"><p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="/work/${p.slug}" data-slug="${p.slug}" data-big="${p.big}" data-unit="${attr(p.unit)}"${cur('/work/' + p.slug)}><i></i><b>${p.short}</b> <span>${p.say}</span></a>`).join('')}</div>`).join('')}<div class="peek ground play p-${here.slug}" aria-hidden="true" data-slug="${here.slug}"><div></div><p><b>${here.big}</b> <span>${here.unit}</span></p></div></div></div></div>`) +
+  const nav = (path === '/work' ? work : `<div class="has">${work}<div class="drop wide"><div class="pan">${groups.map(([t, l]) => `<div class="col"><p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="/work/${p.slug}" data-slug="${p.slug}" data-name="${attr(p.name)}" data-line="${attr(p.line)}"${cur('/work/' + p.slug)}><i></i><b>${p.short}</b> <span>${p.say}</span></a>`).join('')}</div>`).join('')}<div class="peek ground play p-${here.slug}" aria-hidden="true" data-slug="${here.slug}"><div></div><p><b>${here.name}</b> <span>${here.line}</span></p></div></div></div></div>`) +
     `<a href="/about"${cur('/about')}>About</a><a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a>` +
     (path === '/contact' ? `<a class="hi" href="/contact" aria-current="page">Contact</a>` : `<div class="has say"><a class="hi" href="/contact">Contact</a><div class="drop"><div class="pan card"><h2>Write to me</h2><a class="em" href="mailto:${email}">${email}</a><p class="pair"><button type="button" data-copy="${email}">${lab('copy', 'Copy address')}</button><a href="mailto:${email}">${lab('mail', 'Open in mail')}</a></p><p class="out3">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="/contact">Contact page</a></p><p class="when2">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div></div></div>`)
   const html = `<!DOCTYPE html>
@@ -395,22 +410,40 @@ page({
     <p class="cta">${go('See the work', '/work')}<a class="btn line" href="mailto:${email}">${lab('mail', 'Email me')}</a></p>
     <p class="links">${ext('LinkedIn', LI, 'il')}${ext('GitHub', GH, 'il')}${cv('CV', 'il')}</p>
   </div>
-  <div class="field" aria-hidden="true"><div class="plot"></div><p><b></b> <span></span></p></div>
-  <nav class="index" aria-label="Projects">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}">${p.short}<small>${p.kind}</small></a>`).join('')}</nav>
+  <div class="field" aria-hidden="true"><p class="ln2"></p><div class="plot"></div><p><b></b> <span></span></p></div>
+  <nav class="index" aria-label="Projects">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}" data-line="${attr(p.line)}">${p.short}<small>${p.kind}</small></a>`).join('')}</nav>
 </section>`,
 })
 
-/* Work: a quilt of pastel tiles. Only the one you point at moves. */
+/* Work: one project fills the screen at a time. The card alone should tell someone hiring what it is, why, how well it works and with what. */
+const deck = groups.flatMap(([, l]) => l)
+const card = (p, i) => {
+  const [problem, built, result, stack, closed] = brief[p.slug], x = p.parts[0], code = (p.links || []).find(([t]) => /GitHub/.test(t)), npm = (p.links || []).find(([t]) => /npm/.test(t)), id = 'c-' + p.slug
+  return `
+  <i class="stop2" id="${p.slug}" style="--i:${i}"></i>
+  <article class="card2 ground p-${p.slug}" style="view-transition-name:p-${p.slug}" data-i="${i}" aria-labelledby="${id}">
+    <div class="txt">
+      <p class="kind">${p.kind}<span class="nth">${i + 1} of ${deck.length}</span></p>
+      <h2 id="${id}">${p.name}</h2>
+      <p class="what">${p.line}</p>
+      <div class="tabs" role="tablist" aria-label="${attr(p.name)}"><button type="button" role="tab" id="${id}-t1" aria-controls="${id}-1" aria-selected="true">At a glance</button><button type="button" role="tab" id="${id}-t2" aria-controls="${id}-2" aria-selected="false" tabindex="-1">How it's built</button></div>
+      <div class="panes">
+        <dl class="pane on" role="tabpanel" id="${id}-1" aria-labelledby="${id}-t1"><div><dt>Problem</dt><dd>${problem}</dd></div><div><dt>What I ${closed && closed.startsWith('Company') ? 'did' : 'built'}</dt><dd>${built}</dd></div><div><dt>Result</dt><dd>${result}</dd></div></dl>
+        <div class="pane" role="tabpanel" id="${id}-2" aria-labelledby="${id}-t2"><ol>${x.steps.map((t) => `<li>${t}</li>`).join('')}</ol><p class="full"><b>Tech stack.</b> ${x.stack}</p></div>
+      </div>
+      <ul class="chips" aria-label="Main tools">${stack.split(', ').map((t) => `<li>${t}</li>`).join('')}</ul>
+      <p class="cta">${go('Read the case study', '/work/' + p.slug)}${code ? `<a class="btn line" href="${code[1]}" target="_blank" rel="noopener">${lab('GitHub', 'Source code')}<span class="sr"> of ${p.name} on GitHub (opens in a new tab)</span></a>` : ''}${npm ? `<a class="btn line" href="${npm[1]}" target="_blank" rel="noopener">${lab('npm', 'npm')}<span class="sr"> package (opens in a new tab)</span></a>` : ''}${closed ? `<span class="shutc">${icon.lock}${closed}</span>` : ''}</p>
+    </div>
+    <div class="pic">${scenes[p.slug]}</div>
+  </article>`
+}
 page({
   file: 'work.html', path: '/work', cls: 'workpage', theme: '#fffaf4',
-  title: 'Work | Sudip Khatri', desc: `${Count} projects by Sudip Khatri, each with a moving picture of how it works: AI products and agents, and systems built from scratch.`,
-  body: `<header class="wk">${[['90%', '20%', 150, 'hb', 10], ['81%', '58%', 88, 'pk', -30], ['95%', '76%', 62, 'cr2', 20], ['74%', '24%', 40, 'pk', 60], ['86%', '-4%', 54, 'cr2', 0]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}
-  <h1>${Count} projects, and how each one works.</h1><p class="lead"><span class="ms">Point at a picture and it starts to move.</span><span class="tc">Each picture starts to move when you reach it.</span></p></header>
-${groups.map(([t, l]) => `<section aria-label="${t}"><h2 class="grp">${t}</h2><div class="quilt">${l.map((p) => `
-  <a class="tile ground p-${p.slug}" style="view-transition-name:p-${p.slug}" href="/work/${p.slug}">
-    <div class="cap"><h3>${p.name}</h3><p>${p.line}</p><p class="num"><b>${p.big}</b> ${p.unit}</p></div>${arrow}
-    <div class="pic">${scenes[p.slug]}</div>
-  </a>`).join('')}</div></section>`).join('')}
+  title: 'Work | Sudip Khatri', desc: `${Count} projects by Sudip Khatri. For each one: the problem, what was built, the result, the tech stack and the source code.`,
+  body: `<div class="wd">
+<nav class="rail" aria-label="Projects on this page"><h1>${Count} projects</h1>${groups.map(([t, l]) => `<p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="#${p.slug}"><i></i>${p.short}</a>`).join('')}`).join('')}</nav>
+<div class="deck" style="--n:${deck.length}">${deck.map(card).join('')}
+</div></div>
 ${strip('See something you could use?')}
 ${foot}`,
 })
