@@ -90,6 +90,108 @@
       paint(); st.append(box, tree, out)
     },
 
+    crash(st) {
+      // The same order of steps as the engine: log first, then memory, then sorted tables, then merging.
+      const K = ['Pokhara', 'Ilam', 'Bandipur', 'Jumla', 'Namche', 'Lumbini', 'Dharan', 'Palpa', 'Gorkha', 'Mustang', 'Patan', 'Butwal', 'Dolpa', 'Kirtipur', 'Manang', 'Janakpur', 'Chitwan', 'Bardiya', 'Tansen', 'Rara']
+      let next = 0, log = [], mem = [], tables = [], safe = 0, busy = false
+      const box = el('div', 'engine', '<div class="lg"><h4>Log, on disk</h4><ol></ol></div><div class="mm"><h4>Memory, sorted</h4><ol></ol></div><div class="tb"><h4>Sorted tables, on disk</h4><div></div></div>'), [ll, ml] = $$('ol', box), tl = box.querySelector('.tb>div'), out = el('p', 'out'); out.setAttribute('aria-live', 'polite')
+      const chip = (t, cls = '') => el('li', cls, t)
+      const paint = (fresh) => { ll.replaceChildren(...log.map((k) => chip(k, k === fresh ? 'in' : ''))); ml.replaceChildren(...[...mem].sort().map((k) => chip(k, k === fresh || fresh === true ? 'in' : ''))); tl.replaceChildren(...tables.map((t) => el('p', t.fresh ? 'in' : '', t.k.join(', ')))); tables.forEach((t) => { t.fresh = false }) }
+      const write = () => {
+        const k = K[next % K.length] + (next >= K.length ? ' ' + (Math.floor(next / K.length) + 1) : ''); next++; log.push(k); mem.push(k); safe++
+        let say = `<b>Confirmed.</b> ${k} is in the log, so it is safe. ${safe} confirmed so far.`
+        if (mem.length === 5) { tables.unshift({ k: [...mem].sort(), fresh: true }); mem = []; log = []; say = '<b>Memory was full.</b> It became a sorted table on disk, and the log could start again.' }
+        if (tables.length === 4) { tables = [{ k: tables.flatMap((t) => t.k).sort(), fresh: true }]; say = '<b>Merged.</b> Four tables became one, so reading stays fast.' }
+        paint(k); out.innerHTML = say
+      }
+      const cut = (half) => {
+        if (busy) return; busy = true
+        if (half) { ll.append(chip(K[next % K.length].slice(0, 3), 'torn')) }
+        setTimeout(() => {
+          mem = []; ml.replaceChildren(); box.classList.add('dark'); out.innerHTML = `<b>Power gone.</b> Everything in memory is lost.`
+          setTimeout(() => {
+            box.classList.remove('dark'); mem = [...log]; paint(true); busy = false
+            out.innerHTML = `<b>Back. ${safe} of ${safe} there.</b> It read ${log.length} ${log.length === 1 ? 'write' : 'writes'} from the log and rebuilt its memory.` + (half ? ' The half-written one failed its checksum and was dropped. It was never confirmed.' : '')
+          }, calm ? 300 : 1300)
+        }, half ? 650 : 0)
+      }
+      const b = el('div', 'opts'); [['Write a key', () => busy || write()], ['Cut the power', () => cut(false)], ['Cut it halfway through a write', () => cut(true)]].forEach(([t, f], i) => { const x = el('button', i ? '' : 'go2', t); x.type = 'button'; x.addEventListener('click', f); b.append(x) })
+      for (let i = 0; i < 8; i++) write(); tables.forEach((t) => { t.fresh = false }); paint(); out.innerHTML = 'Eight keys are saved. Three of them are only in the log and in memory. Cut the power and see what happens.'
+      st.append(b, box, out)
+    },
+
+    walk(st) {
+      // A small HNSW: points get random levels, link to their nearest neighbours, and a search goes down level by level.
+      let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, N = 420, M = 5
+      const P = []; while (P.length < N) { const p = [rnd(), rnd()]; if (P.every((q) => Math.hypot((p[0] - q[0]) * 1.8, p[1] - q[1]) > .038)) P.push(p) }
+      const d = (a, b) => Math.hypot((a[0] - b[0]) * 1.8, a[1] - b[1]), level = P.map(() => Math.min(2, Math.floor(-Math.log(rnd() + 1e-9) / Math.log(M)))), G = [0, 1, 2].map(() => new Map()); level[0] = 2
+      P.forEach((p, i) => { for (let l = 0; l <= level[i]; l++) { const g = G[l], best = [...g.keys()].sort((a, b) => d(P[a], p) - d(P[b], p)).slice(0, l ? 3 : M); g.set(i, new Set(best)); best.forEach((j) => g.get(j).add(i)) } })
+      const search = (q, ef) => {
+        const seen = new Map(), look = (i) => { if (!seen.has(i)) seen.set(i, d(P[i], q)); return seen.get(i) }; let at = 0; look(0); const path = [0]
+        for (let l = 2; l > 0; l--) for (;;) { let b = at; G[l].get(at).forEach((j) => { if (look(j) < look(b)) b = j }); if (b === at) break; at = b; path.push(at) }
+        let best = [at]; const todo = [at], been = new Set([at])
+        while (todo.length) { todo.sort((a, b) => look(a) - look(b)); const c = todo.shift(); if (best.length >= ef && look(c) > look(best.at(-1))) break; if (look(c) < look(path.at(-1))) path.push(c); G[0].get(c).forEach((j) => { if (been.has(j)) return; been.add(j); if (best.length < ef || look(j) < look(best.at(-1))) { best.push(j); todo.push(j); best.sort((a, b) => look(a) - look(b)); best = best.slice(0, ef) } }) }
+        if (path.at(-1) !== best[0]) path.push(best[0]); const truth = P.reduce((a, p, i) => d(p, q) < d(P[a], q) ? i : a, 0)
+        return { path, seen: [...seen.keys()], hit: best[0] === truth, truth }
+      }
+      let ef = 1, q = [.86, .3], r, t0 = 0, raf = 0
+      const cv = el('canvas', 'graph'), c = cv.getContext('2d'), out = el('p', 'out'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `A map of ${N} connected points. Press to search for the point closest to your pointer.`); out.setAttribute('aria-live', 'polite')
+      const draw = (t) => {
+        raf = 0; const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(devicePixelRatio || 1, 2); if (!w) return
+        if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k) } c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h)
+        const S = getComputedStyle(st), ink = S.color, z = Math.max(.62, Math.min(1, w / 760)), X = (i) => 14 + P[i][0] * (w - 28), Y = (i) => 14 + P[i][1] * (h - 28), p = calm ? 1 : Math.min(1, Math.max(0, t - t0) / 1500)
+        c.strokeStyle = c.fillStyle = ink; c.globalAlpha = .17; c.lineWidth = 1; c.beginPath(); G[0].forEach((s, i) => s.forEach((j) => { if (j > i) { c.moveTo(X(i), Y(i)); c.lineTo(X(j), Y(j)) } })); c.stroke()
+        const seen = new Set(r.seen.slice(0, Math.ceil(r.seen.length * p)))
+        P.forEach((_, i) => { c.globalAlpha = seen.has(i) ? 1 : .34; c.beginPath(); c.arc(X(i), Y(i), z * (seen.has(i) ? 4.6 : 3), 0, 7); c.fill() })
+        const n = (r.path.length - 1) * p, f = Math.floor(n); c.globalAlpha = 1; c.lineWidth = 4 * z; c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.moveTo(X(r.path[0]), Y(r.path[0])); for (let i = 1; i <= f; i++) c.lineTo(X(r.path[i]), Y(r.path[i]))
+        let hx = X(r.path[f]), hy = Y(r.path[f]); if (f < r.path.length - 1) { const a = n - f; hx += (X(r.path[f + 1]) - hx) * a; hy += (Y(r.path[f + 1]) - hy) * a; c.lineTo(hx, hy) } c.stroke()
+        c.beginPath(); c.arc(hx, hy, 9 * z, 0, 7); c.fill(); const qx = 14 + q[0] * (w - 28), qy = 14 + q[1] * (h - 28); c.lineWidth = 3; c.beginPath(); c.moveTo(qx - 9, qy); c.lineTo(qx + 9, qy); c.moveTo(qx, qy - 9); c.lineTo(qx, qy + 9); c.stroke()
+        if (p === 1) { c.beginPath(); c.arc(X(r.path.at(-1)), Y(r.path.at(-1)), 17 * z, 0, 7); c.stroke() } else raf = requestAnimationFrame(draw)
+      }
+      const go = () => { r = search(q, ef); t0 = performance.now(); if (!raf) raf = requestAnimationFrame(draw); out.innerHTML = `<b>${r.seen.length} of ${N} compared.</b> ${r.hit ? 'It found the closest point.' : 'It stopped at a near miss. Look harder and try again.'}` }
+      cv.addEventListener('click', (e) => { const b = cv.getBoundingClientRect(); q = [Math.min(1, Math.max(0, (e.clientX - b.left - 14) / (b.width - 28))), Math.min(1, Math.max(0, (e.clientY - b.top - 14) / (b.height - 28)))]; go() })
+      const dice = el('button', '', 'Search somewhere else'); dice.type = 'button'; dice.addEventListener('click', () => { q = [Math.random(), Math.random()]; go() })
+      const o = options('How hard to look', ['Quick', 'Normal', 'Thorough'], (i) => { ef = [1, 6, 24][i]; go() }); o.append(dice); st.append(o, cv, out); r = search(q, ef); go(); new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(draw) }).observe(cv)
+    },
+
+    route(st) {
+      const names = ['Small', 'Big', 'Paid'], state = [2, 0, 0], S = ['Works', 'Too busy', 'Down'], why = ['', 'is busy and asks for a break', 'does not answer']; let last = null, asked = new Set(), run = 0
+      const box = el('div', 'gate', `<div class="stops"><div class="stop q"><b>Question</b></div><div class="stop c"><b>Cache</b><small>asked before?</small></div><div class="stop r"><b>Router</b><small>easy or hard?</small></div></div><div class="models"></div><i class="pkt"></i>`), ms = box.querySelector('.models'), pk = box.querySelector('.pkt'), out = el('p', 'out'); out.setAttribute('aria-live', 'polite')
+      const M = names.map((n, i) => { const m = el('div', 'model', `<b>${n} model</b>`), b = el('button', '', S[state[i]]); b.type = 'button'; const set = () => { b.textContent = S[state[i]]; b.setAttribute('aria-label', `${n} model: ${S[state[i]]}. Press to change.`); m.classList.toggle('bad', !!state[i]) }; b.addEventListener('click', () => { state[i] = (state[i] + 1) % 3; set() }); set(); m.append(b); ms.append(m); return m })
+      const wait = (t) => new Promise((ok) => setTimeout(ok, calm ? 60 : t)), stop = (k) => box.querySelector('.' + k)
+      const to = async (e, back) => { const a = box.getBoundingClientRect(), b = e.getBoundingClientRect(), x = b.left - a.left + (e.classList.contains('model') ? 0 : b.width / 2), y = b.top - a.top + b.height / 2; pk.style.transform = `translate(${x}px,${y}px)`; await wait(back ? 340 : 430); e.classList.add('lit'); setTimeout(() => e.classList.remove('lit'), 420) }
+      const send = async (kind) => {
+        const me = ++run, ok = () => me === run; if (kind) last = kind; const key = last; $$('.win', box).forEach((n) => n.classList.remove('win')); pk.classList.add('on'); out.textContent = 'On its way.'
+        await to(stop('q')); if (!ok()) return; await to(stop('c')); if (!ok()) return
+        if (asked.has(key)) { await to(stop('q'), 1); if (ok()) { pk.classList.remove('on'); out.innerHTML = '<b>From the cache.</b> The very same question was answered before, so no model was asked.' } return }
+        await to(stop('r')); if (!ok()) return; const order = key === 'easy' ? [0, 1, 2] : [1, 2, 0], bad = []
+        for (const i of order) {
+          await to(M[i]); if (!ok()) return
+          if (!state[i]) { M[i].classList.add('win'); asked.add(key); await wait(260); await to(stop('q'), 1); if (!ok()) return; pk.classList.remove('on'); out.innerHTML = `<b>Answered by the ${names[i].toLowerCase()} model.</b> ${bad.length ? bad.map((j) => `The ${names[j].toLowerCase()} one ${why[state[j]]}`).join(', and t').replace(/, and tThe/g, ', and the') + ', so it was skipped before the reader saw a word.' : key === 'easy' ? 'An easy question, so the cheap one was enough.' : 'A hard question goes to a strong model first.'}`; return }
+          bad.push(i); M[i].classList.add('shake'); setTimeout(() => M[i].classList.remove('shake'), 420); await wait(200); await to(stop('r'), 1); if (!ok()) return
+        }
+        pk.classList.remove('on'); out.innerHTML = '<b>No model left.</b> The gateway waits for one to come back, and after its time limit it says so with a clear error.'
+      }
+      const b = el('div', 'opts', '<span>Send</span>'); [['An easy question', () => send('easy')], ['A hard question', () => send('hard')], ['The last one again', () => send(last || 'easy')], ['Empty the cache', () => { asked.clear(); out.textContent = 'The cache is empty.' }]].forEach(([t, f], i) => { const x = el('button', i ? '' : 'go2', t); x.type = 'button'; x.addEventListener('click', f); b.append(x) })
+      out.textContent = 'The small model is down. Send an easy question and see who answers. Press a model to change its state.'; st.append(b, box, out)
+    },
+
+    walls(st) {
+      // Every wall guards its own way out, so the code leaves through the side you take away.
+      const W = [['Network', 'the network', 'A server on the real machine was reached.'], ['Other programs', 'programs', 'Other running programs were visible.'], ['Own root folder', 'your files', '11 places outside were visible or readable.'], ['Old root removed', 'a secret', 'The secret file was read with <code>../..</code>'], ['Read-only system', 'the system', 'Files were created in <code>/dev</code>, <code>/etc</code> and <code>/</code>'], ['Allowed requests', 'the kernel', 'Dangerous requests reached the kernel.'], ['No powers', 'powers', 'Powers were left that a program could use.'], ['Hard limits', 'all memory', 'Each bomb went past its limit.']]
+      const at = (r, d) => [200 + r * Math.sin(d * Math.PI / 180), 200 - r * Math.cos(d * Math.PI / 180)], px = ([x, y], more = '') => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)${more}`
+      const box = el('div', 'jail', `<div class="opts"></div><svg viewBox="-70 -14 540 428" aria-hidden="true">${W.map(([, l], i) => { const a = at(158, i * 45 - 20.5), b = at(158, i * 45 + 20.5), t = at(198, i * 45), s = Math.sin(i * Math.PI / 4); return `<path class="wl" d="M${a.map((v) => v.toFixed(1)).join(' ')}L${b.map((v) => v.toFixed(1)).join(' ')}"/><text x="${(t[0] + s * -14).toFixed(1)}" y="${t[1].toFixed(1)}" text-anchor="${Math.abs(s) < .1 ? 'middle' : s > 0 ? 'start' : 'end'}">${l}</text>` }).join('')}<g class="bg"><rect x="-24" y="-24" width="48" height="48" rx="11"/><circle cx="-8" cy="-4" r="5"/><circle cx="8" cy="-4" r="5"/></g></svg><div class="verdict" aria-live="polite"></div>`), [o, sv, v] = box.children, walls = $$('.wl', sv), names = $$('text', sv), bug = sv.querySelector('.bg'); let gone = -1, anim
+      const roam = () => { anim?.cancel(); bug.style.transform = px([200, 200]); if (!calm) anim = bug.animate([[0, 0], [104, 45], [104, 200], [104, 320], [104, 110], [104, 250], [0, 0]].map(([r, d]) => ({ transform: px(at(r, d)) })), { duration: 5200, iterations: Infinity, easing: 'linear' }) }
+      const bs = W.map(([t], i) => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => set(gone === i ? -1 : i)); b.addEventListener('pointerenter', () => walls[i].classList.add('hot')); b.addEventListener('pointerleave', () => walls[i].classList.remove('hot')); o.append(b); return b })
+      const set = (i) => {
+        gone = i; bs.forEach((b, k) => b.setAttribute('aria-pressed', k !== i)); walls.forEach((r, k) => r.classList.toggle('off', k === i)); names.forEach((n, k) => n.classList.toggle('got', k === i)); v.classList.remove('in'); v.offsetWidth; v.classList.add('in')
+        if (i < 0) { roam(); v.innerHTML = '<b>Held</b><p>All walls are up. Nothing gets out.</p>'; return }
+        anim?.cancel(); const end = px(at(142, i * 45), ` rotate(${i % 2 ? 24 : -18}deg)`); bug.style.transform = end; if (!calm) anim = bug.animate([{ transform: px([200, 200]) }, { transform: px(at(60, i * 45 + 180)), offset: .35, easing: 'cubic-bezier(.6,0,.2,1)' }, { transform: end }], { duration: 850 })
+        v.innerHTML = `<b>Out</b><p>${W[i][2]} Press the wall again to put it back.</p>`
+      }
+      st.append(box); set(-1)
+    },
+
     sync(st) {
       const js = (key, t, type) => `{\n  "mcpServers": {\n    "github": {\n${type ? '      "type": "http",\n' : ''}      "${key}": "https://api.githubcopilot.com/mcp/",\n      "headers": {\n        "Authorization": "Bearer <mark>${t}</mark>"\n      }\n    }\n  }\n}`
       const F = [['Claude Code, Copilot', '.mcp.json', js('url', '${GITHUB_TOKEN}', 1), 'The source. Claude Code and Copilot read it directly.'], ['Cursor', '.cursor/mcp.json', js('url', '${env:GITHUB_TOKEN}'), 'Cursor needs env: in front of the name.'], ['Gemini CLI', '.gemini/settings.json', js('httpUrl', '$GITHUB_TOKEN'), 'Gemini calls it httpUrl, and drops the braces.'], ['Codex CLI', '.codex/config.toml', '[mcp_servers.github]\nurl = "https://api.githubcopilot.com/mcp/"\nbearer_token_env_var = "<mark>GITHUB_TOKEN</mark>"', 'Codex uses TOML, with no variable syntax at all.'], ['Devin Desktop', '.devin/mcp_config.json', js('url', '${env:GITHUB_TOKEN}'), 'Devin matches Cursor, in a file of its own.']]

@@ -1,5 +1,6 @@
 // Writes every page in public/site. Edit the content here, then run: node scripts/build-site.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { scenes, sceneCss } from './scenes.mjs'
 
 const out = new URL('../public/site/', import.meta.url)
 const email = readFileSync(new URL('../public/home/index.html', import.meta.url), 'utf8').match(/mailto:([^"?]+)/)[1]
@@ -9,7 +10,7 @@ const CV = '/sudip-khatri-cv.pdf'
 
 const projects = [
   {
-    slug: 'content-generation-system', name: 'Content generation system', short: 'Content generation',
+    slug: 'content-generation-system', kind: 'Fusemachines', say: 'Writes course lessons from a brief', name: 'Content generation system', short: 'Content generation',
     line: "Turns an instructor's brief and PDFs into course content for an LMS.",
     lede: "An asynchronous backend that turns an instructor's brief and reference PDFs into structured course content for an LMS.",
     marks: { n: 6, shape: 'slab', labels: ['Ingest', 'Plan', 'Write', 'Review', 'Revise', 'Render'] },
@@ -33,7 +34,7 @@ const projects = [
     }],
   },
   {
-    slug: 'hotel-pms', name: 'Hotel PMS for Nepal', short: 'Hotel PMS',
+    slug: 'hotel-pms', kind: 'Hotel software', say: 'Refuses double bookings by itself', name: 'Hotel PMS for Nepal', short: 'Hotel PMS',
     line: 'Hotel software where the database itself refuses a double booking.',
     lede: 'Multi-tenant hotel software for independent hotels in Nepal, where the database enforces the rules.',
     marks: { n: 563, shape: 'room' },
@@ -55,7 +56,7 @@ const projects = [
     }],
   },
   {
-    slug: 'socraticrag', name: 'SocraticRAG', short: 'SocraticRAG',
+    slug: 'socraticrag', kind: 'Paper tutor', say: 'Gives hints before answers', name: 'SocraticRAG', short: 'SocraticRAG',
     line: 'A tutor for research papers, in English and Nepali, that gives hints before answers.',
     lede: 'Upload a research paper in English or Nepali. It reads the text, figures, tables and equations, writes questions from recall to critique, then tutors you: hints first, never the answer up front.',
     marks: { n: 25, shape: 'page' },
@@ -79,7 +80,7 @@ const projects = [
     }],
   },
   {
-    slug: 'bank-agents', name: 'Bank agents', short: 'Bank agents',
+    slug: 'bank-agents', kind: 'SQL and policy', say: 'Safe SQL, and rules with their page', name: 'Bank agents', short: 'Bank agents',
     line: 'One agent answers with safe SQL. The other cites the banking rule and its page.',
     lede: 'Two agents for Nepali banking. An analyst that answers business questions with safe, read-only SQL, and a policy agent that answers from Nepal Rastra Bank circulars with the page cited.',
     marks: { n: 70, fill: 66, shape: 'dot' },
@@ -119,7 +120,7 @@ const projects = [
     }],
   },
   {
-    slug: 'dotrules', name: 'dotrules', short: 'dotrules',
+    slug: 'dotrules', kind: 'npm package', say: 'One rule file for six coding agents', name: 'dotrules', short: 'dotrules',
     line: 'Short rules and real guardrails for six AI coding agents, from one file.',
     lede: 'A CLI that sets up AI coding agents with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.',
     marks: { n: 80, shape: 'line' },
@@ -143,7 +144,7 @@ const projects = [
     }],
   },
   {
-    slug: 'dotmcp', name: 'dotmcp', short: 'dotmcp',
+    slug: 'dotmcp', kind: 'npm package', say: 'Shows every tool server agents load', name: 'dotmcp', short: 'dotmcp',
     line: 'See, audit and sync every MCP server your agents load, with secrets masked.',
     lede: 'A CLI to see, audit and sync every MCP server your AI agents load, across six coding agents. No API keys, and secrets are always masked.',
     marks: { n: 128, shape: 'ring' },
@@ -165,6 +166,102 @@ const projects = [
       stack: 'TypeScript, Node.js 20.12+, tsup, Vitest, pnpm, smol-toml, picocolors',
     }],
   },
+  {
+    slug: 'lsm-engine', scratch: true, kind: 'Database', say: 'A database that survives power cuts', name: 'LSM storage engine', short: 'LSM engine',
+    line: 'A small database that keeps every confirmed write, even when the power goes.',
+    lede: 'A small database that keeps its data on disk and survives being killed in the middle of a write. It has the same design as RocksDB, small enough to read.',
+    marks: { n: 487, shape: 'bolt' },
+    big: '4,870', unit: 'simulated power cuts, no confirmed write lost', caption: '487 disk operations. The power was cut at each one, with ten different outcomes every time.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Uses', 'Only Python, no libraries']],
+    links: [['Code on GitHub', GH + '/lsm-engine']],
+    parts: [{
+      demo: 'crash',
+      stats: [['4,870', 'simulated power cuts, no confirmed write lost'], ['23,296', 'safe writes a second, in batches of 100'], ['6 times', 'faster to learn that a key is missing, with Bloom filters'], ['0', 'libraries']],
+      problem: ['A database that works is easy to test. One that survives a crash at the worst moment is not, because you have to find the worst moment.'],
+      approach: [['<b>A log first.</b> Every write goes to a log on disk before it is confirmed, so memory can be rebuilt after a crash.',
+        '<b>Memory, then sorted tables.</b> New data is kept in memory and saved as a sorted file when memory is full. A half-written file is never used.',
+        '<b>Bloom filters</b> tell it which files cannot hold a key, so it does not have to read them.',
+        '<b>Compaction</b> merges old files into fewer ones. A small list of the files in use is replaced in one step, so a crash leaves the old set or the new one, never a mix.']],
+      steps: ['A write goes into the log', 'The disk confirms it', 'It is kept in memory', 'Full memory becomes a sorted file', 'Old files are merged'],
+      results: ['A test runs 120 batches of changes, which is 487 disk operations, and cuts the power at every single one with ten different outcomes. No confirmed write was lost. To check the test itself, ten mistakes were put into the code on purpose. All ten were caught.',
+        'Waiting for the disk is the real cost: one safe write at a time reaches about 220 a second, and batches of 100 reach about 23,000. Measured on a MacBook with an M1.'],
+      next: 'Damage in the middle of the log still hides the records after it. It should be reported, as it already is for tables.',
+      stack: 'Python 3.13, pytest, mypy, Ruff, GitHub Actions',
+      note: ['Good to know', 'The power cuts are simulated, and the simulation trusts the disk when it says that data is saved. RocksDB is far faster. This one is written to be read.'],
+    }],
+  },
+  {
+    slug: 'hybrid-search', scratch: true, kind: 'Search engine', say: 'Finds by exact words and by meaning', name: 'Hybrid search', short: 'Hybrid search',
+    line: 'Keyword search and vector search built by hand, then tested on 229,000 documents.',
+    lede: 'Keyword search and vector search built by hand, combined, and measured on 229,000 real documents with answers judged by people.',
+    marks: { n: 100, fill: 99, shape: 'gem' },
+    big: '99%', unit: 'of the best results found, 6 times faster', caption: '100 marks for the results an exact search finds. The fast index misses about one of them.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Data', '171,332 research papers and 57,638 finance answers']],
+    links: [['Code on GitHub', GH + '/hybrid-search']],
+    parts: [{
+      demo: 'walk',
+      stats: [['171,332', 'research papers in the larger test'], ['99%', 'of the exact results, from the fast index'], ['1.1 ms', 'for a typical search, 6.9 ms when checking everything'], ['0.647', 'nDCG@10 with both, 0.581 with words alone']],
+      problem: ['Search by words misses a good answer that uses other words. Search by meaning misses exact names and codes. The usual advice is to combine both. I wanted to know if that is true.'],
+      approach: [['<b>Keyword search</b> is BM25 over an inverted index. The scores match the formula worked out by hand.',
+        '<b>Vector search</b> comes twice: an exact one that checks everything, used as the answer key, and a fast graph index called HNSW.',
+        '<b>Combining</b> uses Reciprocal Rank Fusion: each search votes with its ranking, not with its scores.',
+        '<b>Checked against others.</b> The keyword results match the bm25s library apart from one tie, and the vector results match published numbers.']],
+      steps: ['A question comes in', 'Search by exact words', 'Search by meaning', 'Combine both rankings', 'The ten best results'],
+      results: ['Combining is not always better. On the research papers both together won clearly. On the finance questions the meaning search alone was slightly better, because people ask about money in other words than the ones used in the answers.',
+        'The fast index saves more time as the collection grows: 2 times faster with 57,638 documents and 6 times faster with 171,332.'],
+      next: 'Word endings and very common words are not handled yet. Doing that could make the keyword half better.',
+      stack: 'Python, NumPy, BM25, HNSW, Reciprocal Rank Fusion, pytest, GitHub Actions',
+      note: ['Good to know', 'The model that turns text into vectors is not mine, only the search is. The research paper test has 50 questions, so its margins are wide.'],
+    }],
+  },
+  {
+    slug: 'llm-gateway', scratch: true, kind: 'Model router', say: 'One door in front of many AI models', name: 'LLM gateway', short: 'LLM gateway',
+    line: 'One address in front of many AI models. If one fails, the next takes over.',
+    lede: 'One address in front of local and paid models. It streams answers, sends easy questions to cheap models, switches when a model fails, and reuses answers when that is safe.',
+    marks: { n: 275, fill: 271, shape: 'bubble' },
+    big: '4', unit: 'of 275 reused answers were wrong, so the default is stricter', caption: '275 reused answers at a loose setting. The four hollow ones belonged to another question.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Works with', "Any client that speaks OpenAI's format"]],
+    links: [['Code on GitHub', GH + '/llm-gateway']],
+    parts: [{
+      demo: 'route',
+      stats: [['3 to 8', 'milliseconds added, for up to 10 users at once'], ['0 of 59', 'reused answers were wrong at the strict default'], ['4 of 275', 'were wrong at a looser setting'], ['+3.2', 'points over chance from the trained router']],
+      problem: ['An app that talks to one AI model stops when that model stops. It also pays the full price for easy questions, and for questions it has already answered.'],
+      approach: [['<b>Switching.</b> Busy, slow and broken models are skipped and left alone for a while. The switch happens before the first word is sent, so the reader never sees half an answer.',
+        '<b>Reuse.</b> The same question gets the same answer from the cache. A similar one does too, but only if numbers, negations and opposites also match.',
+        '<b>Routing.</b> Easy questions go to a cheap model first and hard ones to a strong model.',
+        '<b>Measuring.</b> Speed and cost for each model are shown on one page.']],
+      steps: ['A question arrives', 'Asked before? Use that answer', 'Easy or hard?', 'Try the best model first', 'If it fails, try the next', 'Stream the answer'],
+      results: ['Reusing answers can go wrong. At a loose setting, 4 of 275 reused answers belonged to another question. At the strict default there were none in 59, but it finds only 4% of the repeats. A safe cache saves much less than people hope.',
+        'Choosing a model by the question helps a little. The trained router beat chance by 3.2 points, and a simple rule did not beat it at all.'],
+      next: 'Test it with a paid model. So far it has only run with local ones.',
+      stack: 'Python, Starlette, httpx, NumPy, server-sent events, Ollama, pytest, GitHub Actions',
+      note: ['Good to know', 'It is made for one person or a small team, not for the public internet. There is one key for all clients, and the cache is gone after a restart.'],
+    }],
+  },
+  {
+    slug: 'agent-sandbox', scratch: true, kind: 'Safe code runner', say: 'Runs code from an AI behind walls', name: 'Agent sandbox', short: 'Agent sandbox',
+    line: 'Runs code written by an AI without trusting it. No Docker inside.',
+    lede: 'Runs code written by an AI without trusting it. It asks the Linux kernel for each wall directly, with no Docker inside and no libraries.',
+    marks: { n: 14, shape: 'wall' },
+    big: '14', unit: 'walls, each one tested by taking it away', caption: '14 walls, one inside the other. Each was taken away once, and each time something got through.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Runs on', 'Linux, on Intel and ARM']],
+    links: [['Code on GitHub', GH + '/agent-sandbox']],
+    parts: [{
+      demo: 'walls',
+      stats: [['14', 'walls, each one tested by taking it away'], ['0', 'of the attacks get out when all walls are up'], ['57', 'rare kinds of socket it has to refuse'], ['75 to 100', 'milliseconds added to each run']],
+      problem: ['An AI agent that writes code also has to run it. That code can loop forever, fill the disk, read your files or call home, and most of the time only because it made a mistake.'],
+      approach: [['<b>Its own small world.</b> The code cannot see your files, other programs or the network.',
+        '<b>Hard limits</b> on time, memory, processes, CPU, disk and output, counted for everything it starts together.',
+        '<b>A list of allowed requests.</b> Anything else it asks the kernel for is refused.',
+        '<b>All or nothing.</b> If one wall cannot be built, nothing runs.']],
+      steps: ['Code arrives', 'Build the walls', 'Give up every power', 'Run with hard limits', 'Return the output', 'Throw the folder away'],
+      results: ['A folder of real attacks runs on every change, and none of them gets out. To check that the attacks are worth something, each wall was taken away once. Each time, something got through.',
+        'That check also improved the tests. The first time, three missing walls made no test fail, because the tests were not exact enough. Now they are.'],
+      next: 'Have a security expert look at it. That has not happened yet.',
+      stack: 'Python, Linux namespaces, cgroups v2, seccomp, pytest, Docker for testing on a Mac, GitHub Actions',
+      note: ['Good to know', 'It shares the kernel with the machine it runs on, so a bug in Linux itself could still be a way out. For code from strangers, use a virtual machine as well.'],
+    }],
+  },
 ]
 
 // Each demo shows one real behaviour of the project. The SQL verdicts and the config files are the tools' own output.
@@ -175,9 +272,30 @@ const demos = {
   guard: ['Try to break into the bank', "Pick a query and send it to the guard. The verdicts are the guard's real answers, word for word."],
   font: ['Read a page that lies', 'Many Nepali banking PDFs look right on screen but store something else underneath. This is what the agent has to undo before it can search anything.'],
   files: ['Choose your agents', 'One file holds the rules. dotrules writes a small file for each agent you use, and every one of them points back.'],
+  crash: ['Pull the plug', 'Write a few keys, then cut the power whenever you like. This is a small copy of the engine in your browser, with the same steps in the same order.'],
+  walk: ['Walk the graph', 'Press anywhere. The search starts far away and keeps moving to a closer neighbour, so it never has to look at most of the points. This is a small copy of the index, in two dimensions.'],
+  route: ['Break a model', 'Choose what is wrong with each model, then send a question. As long as one of them works, the reader gets an answer.'],
+  walls: ['Take a wall away', 'Press a wall to remove it and let the same code try again. What gets out is the real result from the attack tests.'],
   sync: ['One server, five dialects', 'This is real output from dotmcp sync. The same server, rewritten the way each agent expects it. The token itself is never written down, only its name.'],
 }
 const demo = (k) => `<section class="try" data-demo="${k}"><header><h3>${demos[k][0]}</h3><p>${demos[k][1]}</p></header><div class="stage"></div></section>`
+
+// Pastels of the colours in the photo: ground, dark text, and one middle tone for the drawings.
+const palette = {
+  'content-generation-system': ['#cfdfe6', '#1b3a47', '#3d7288'], // old door
+  'hotel-pms': ['#c5dbf3', '#14335a', '#3b70ad'], // denim
+  socraticrag: ['#cde6cf', '#17442f', '#37855a'], // leaf
+  'bank-agents': ['#ffd8b8', '#5b2509', '#c75c20'], // marigold
+  dotrules: ['#f8ead0', '#5a1a24', '#b9415a'], // shirt and hibiscus
+  dotmcp: ['#e4edb0', '#38450f', '#6f8a1c'], // sunlit creeper
+  'lsm-engine': ['#dfd2f3', '#3a2162', '#7a55b4'], // bougainvillea
+  'hybrid-search': ['#ffd3db', '#6d0a22', '#cf3a5a'], // petal
+  'llm-gateway': ['#c2e8e3', '#0f4547', '#26837f'], // painted window
+  'agent-sandbox': ['#ffe7a3', '#4b2c10', '#a87012'], // brass handle
+}
+const groups = [['AI products and agents', projects.filter((p) => !p.scratch)], ['Built from scratch', projects.filter((p) => p.scratch)]]
+const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][projects.length]
+const Count = count[0].toUpperCase() + count.slice(1)
 
 const attr = (s) => s.replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 const arrow = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
@@ -188,11 +306,12 @@ const ext = (label, href, cls = 'btn line') => `<a class="${cls}" href="${href}"
 const canvas = (p) => `<canvas class="marks" role="img" aria-label="${attr(p.caption)}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}"${p.marks.labels ? ` data-labels="${p.marks.labels.join('|')}"` : ''}></canvas>`
 
 function page({ file, title, desc, path, body, cls, theme }) {
-  const nav = [['/work', 'Work'], ['/about', 'About'], ['/contact', 'Contact']]
-    .map(([h, t]) => {
-      const a = `<a href="${h}"${path === h ? ' aria-current="page"' : path.startsWith(h + '/') ? ' aria-current="true"' : ''}>${t}</a>`
-      return h !== '/work' || path === '/work' ? a : `<div class="has">${a}<div class="drop"><div>${projects.map((p) => `<a class="ground p-${p.slug}" href="/work/${p.slug}"${path === '/work/' + p.slug ? ' aria-current="page"' : ''}><b>${p.big}</b><span>${p.short}</span></a>`).join('')}</div></div></div>`
-    }).join('')
+  const cur = (h) => path === h ? ' aria-current="page"' : path.startsWith(h + '/') ? ' aria-current="true"' : ''
+  const here = projects.find((p) => path === '/work/' + p.slug) || projects[0]
+  const work = `<a href="/work"${cur('/work')}>Work</a>`
+  const nav = (path === '/work' ? work : `<div class="has">${work}<div class="drop wide"><div class="pan">${groups.map(([t, l]) => `<div class="col"><p>${t}</p>${l.map((p) => `<a class="p-${p.slug}" href="/work/${p.slug}" data-slug="${p.slug}" data-big="${p.big}" data-unit="${attr(p.unit)}"${cur('/work/' + p.slug)}><i></i><b>${p.short}</b> <span>${p.say}</span></a>`).join('')}</div>`).join('')}<div class="peek ground play p-${here.slug}" aria-hidden="true" data-slug="${here.slug}"><div></div><p><b>${here.big}</b> <span>${here.unit}</span></p></div></div></div></div>`) +
+    `<a href="/about"${cur('/about')}>About</a><a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a>` +
+    (path === '/contact' ? `<a class="hi" href="/contact" aria-current="page">Contact</a>` : `<div class="has say"><a class="hi" href="/contact">Contact</a><div class="drop"><div class="pan card"><h2>Write to me</h2><a class="em" href="mailto:${email}">${email}</a><p class="pair"><button type="button" data-copy="${email}">Copy address</button><a href="mailto:${email}">Open in mail</a></p><p class="out3">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="/contact">Contact page</a></p><p class="when2">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div></div></div>`)
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,12 +336,13 @@ function page({ file, title, desc, path, body, cls, theme }) {
 <link rel="preload" href="/site/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/site/scenes.css">
 <link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/"${path === '/' ? ' aria-current="page"' : ''} aria-label="Sudip Khatri, home">${flower}</a>${nav}<a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></nav></header>
+<header class="nav"><nav aria-label="Main"><span class="slide" aria-hidden="true"></span><a class="home" href="/"${path === '/' ? ' aria-current="page"' : ''} aria-label="Sudip Khatri, home">${flower}</a>${nav}</nav></header>
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -235,6 +355,12 @@ ${body}
 }
 
 const foot = `<footer class="foot"><p>Sudip Khatri, Kathmandu</p><p><a href="mailto:${email}">Email</a>${ext('GitHub', GH, '')}${ext('LinkedIn', LI, '')}<a href="${CV}" target="_blank" rel="noopener">CV</a></p></footer>`
+
+const strip = (h, cls = '') => `<section class="bye ${cls}">${[['91%', '-9%', 210, 'hb', 12], ['83%', '30%', 74, 'cr', -20], ['96%', '62%', 120, 'pk', 40], ['88%', '84%', 46, 'hb', 70], ['77%', '-5%', 44, 'pk', 0]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}
+  <h2>${h}</h2><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p>
+  <a class="em" href="mailto:${email}">${email}</a>
+  <p class="cta"><button type="button" class="btn solid" data-copy="${email}">Copy address</button>${ext('LinkedIn', LI)}${ext('GitHub', GH)}<a class="btn line" href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></p>
+</section>`
 
 /* Landing */
 const letters = (w) => [...w].map((c) => `<i>${c}</i>`).join('')
@@ -252,37 +378,40 @@ page({
   <div class="intro">
     <p class="who">AI engineer and Python backend developer</p>
     <p>I build LLM applications and retrieval systems in Kathmandu, then test how well they work.</p>
-    <p class="cta"><a class="btn solid" href="/work">See the work</a><a class="btn line" href="${CV}" target="_blank" rel="noopener">Download CV</a></p>
+    <p class="cta"><a class="btn solid" href="/work">See the work</a><a class="btn line" href="mailto:${email}">Email me</a></p>
+    <p class="links">${ext('LinkedIn', LI, '')}${ext('GitHub', GH, '')}<a href="${CV}" target="_blank" rel="noopener">CV<span class="sr"> (PDF, opens in a new tab)</span></a></p>
   </div>
   <div class="field" aria-hidden="true"><div class="plot"></div><p><b></b> <span></span></p></div>
-  <nav class="index" aria-label="Projects">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}">${p.short}<small>${p.big}</small></a>`).join('')}</nav>
+  <nav class="index" aria-label="Projects">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}">${p.short}<small>${p.kind}</small></a>`).join('')}</nav>
 </section>`,
 })
 
-/* Work */
+/* Work: a quilt of pastel tiles. Only the one you point at moves. */
 page({
-  file: 'work.html', path: '/work', cls: 'workpage', theme: '#26383f',
-  title: 'Work | Sudip Khatri', desc: 'Six projects by Sudip Khatri, each drawn as its own number: 563 tests, 70 questions, 25 pages, 128 tools.',
-  body: `<h1 class="sr">Work</h1>
-<div class="shutters">${projects.map((p) => `
-  <a class="shutter ground p-${p.slug}" style="view-transition-name:p-${p.slug}" href="/work/${p.slug}">
-    ${canvas(p)}
-    <div class="lab"><h2>${p.name}</h2><div class="more"><p class="num"><b>${p.big}</b> ${p.unit}</p><p>${p.line}</p><span class="go">Read the case study ${arrow}</span></div></div>
-  </a>`).join('')}
-</div>`,
+  file: 'work.html', path: '/work', cls: 'workpage', theme: '#fffaf4',
+  title: 'Work | Sudip Khatri', desc: `${Count} projects by Sudip Khatri, each with a moving picture of how it works: AI products and agents, and systems built from scratch.`,
+  body: `<header class="wk">${[['90%', '20%', 150, 'hb', 10], ['81%', '58%', 88, 'pk', -30], ['95%', '76%', 62, 'cr2', 20], ['74%', '24%', 40, 'pk', 60], ['86%', '-4%', 54, 'cr2', 0]].map(([x, y, z, c, q]) => bloom(x, y, z, c, q)).join('')}
+  <h1>${Count} projects, and how each one works.</h1><p class="lead"><span class="ms">Point at a picture and it starts to move.</span><span class="tc">Each picture starts to move when you reach it.</span></p></header>
+${groups.map(([t, l]) => `<section aria-label="${t}"><h2 class="grp">${t}</h2><div class="quilt">${l.map((p) => `
+  <a class="tile ground p-${p.slug}" style="view-transition-name:p-${p.slug}" href="/work/${p.slug}">
+    <div class="cap"><h3>${p.name}</h3><p>${p.line}</p><p class="num"><b>${p.big}</b> ${p.unit}</p></div>${arrow}
+    <div class="pic">${scenes[p.slug]}</div>
+  </a>`).join('')}</div></section>`).join('')}
+${strip('See something you could use?')}
+${foot}`,
 })
 
 /* Case studies */
 const prose = (blocks) => blocks.map((b) => Array.isArray(b) ? `<ul>${b.map((x) => `<li>${x}</li>`).join('')}</ul>` : `<p>${b}</p>`).join('')
 const row = (h, inner, cls = '') => `<section class="row ${cls}"><h3>${h}</h3><div class="prose">${inner}</div></section>`
-const part = (x) => `
+const part = (x, pic) => `
 <article class="part">
   ${x.name ? `<header class="row head"><p class="status">${x.status}</p><div><h2>${x.name}</h2><p class="lead">${x.intro}</p></div></header>` : ''}
-  <dl class="stats">${x.stats.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
+  <dl class="stats">${x.stats.map(([n, t]) => `<div><dt>${t}</dt><dd${n.length > 7 ? ' class="l"' : ''}>${n}</dd></div>`).join('')}</dl>
   ${row('The problem', prose(x.problem))}
+  <section class="flow ground${pic ? ' withpic' : ''}"><h3>How it runs</h3>${pic ? `<div class="pic">${pic}</div>` : ''}<ol style="--n:${x.steps.length}">${x.steps.map((s, i) => `<li style="--i:${i}"><i></i>${s}</li>`).join('')}</ol>${bloom(0, 0, 58, 'rider', 0)}</section>
   ${x.demo ? demo(x.demo) : ''}
   ${row('What I built', prose(x.approach))}
-  <section class="flow ground"><h3>How it runs</h3><ol style="--n:${x.steps.length}">${x.steps.map((s, i) => `<li style="--i:${i}"><i></i>${s}</li>`).join('')}</ol>${bloom(0, 0, 58, 'rider', 0)}</section>
   ${x.shot ? `<figure class="shot"><img src="${x.shot[0]}" width="${x.shot[1]}" height="${x.shot[2]}" loading="lazy" alt="${attr(x.shot[3])}" style="aspect-ratio:${x.shot[1]}/${x.shot[2]}"></figure>` : ''}
   ${row('What happened', prose(x.results))}
   ${x.next ? row("What I'd do next", `<p>${x.next}</p>`) : ''}
@@ -293,7 +422,7 @@ mkdirSync(new URL('work/', out), { recursive: true })
 projects.forEach((p, i) => {
   const n = projects[(i + 1) % projects.length]
   page({
-    file: `work/${p.slug}.html`, path: `/work/${p.slug}`, cls: `case p-${p.slug}`, theme: '#26383f',
+    file: `work/${p.slug}.html`, path: `/work/${p.slug}`, cls: `case p-${p.slug}`, theme: palette[p.slug][0],
     title: `${p.name} | Sudip Khatri`, desc: p.lede,
     body: `<header class="cover ground" style="view-transition-name:p-${p.slug}">
   <div class="say"><h1${p.name.length > 14 ? ' class="long"' : ''}>${p.name}</h1><p class="lead">${p.lede}</p>
@@ -302,20 +431,22 @@ projects.forEach((p, i) => {
   <figure>${canvas(p)}<figcaption>${p.caption}</figcaption></figure>
 </header>
 <dl class="facts">${p.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-${p.parts.map(part).join('')}
+${p.parts.map((x, k) => part(x, k ? '' : scenes[p.slug])).join('')}
 <a class="next ground p-${n.slug}" style="view-transition-name:p-${n.slug}" href="/work/${n.slug}"><span>Next project</span><b>${n.name}</b>${canvas(n)}</a>
+${strip('Want to talk about this one?')}
 ${foot}`,
   })
 })
 
 /* About */
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const [C, H, R, B, D, M] = projects.map((p) => p.slug)
+const [C, H, R, B, D, M, L, Y, W, S] = projects.map((p) => p.slug)
 const tools = [
-  ['Models and retrieval', { LangGraph: [C, R, B], 'Gemini API': [R, B], 'Hybrid search': [C, R], 'Reciprocal Rank Fusion': [C, R], Reranking: [C], 'Text to SQL': [B], XGBoost: [B] }],
-  ['Backends', { Python: [C, R, B], FastAPI: [C, R, B], Pydantic: [C], SQLAlchemy: [C, R, B], TypeScript: [H, D, M], 'Next.js': [H] }],
-  ['Data', { PostgreSQL: [C, H, B], pgvector: [C, B], 'Row-level security': [H], Qdrant: [R], 'Drizzle ORM': [H], Redis: [C] }],
-  ['Around the code', { Docker: [C, H, R, B], 'GitHub Actions': [C, R], Alembic: [C, R], Docling: [C], 'Tesseract OCR': [B], Caddy: [H], npm: [D, M], Vitest: [D, M] }],
+  ['Models and retrieval', { LangGraph: [C, R, B], 'Gemini API': [R, B], Ollama: [B, W], 'Hybrid search': [C, R, Y], 'Reciprocal Rank Fusion': [C, R, Y], Reranking: [C], 'Text to SQL': [B], XGBoost: [B] }],
+  ['Backends', { Python: [C, R, B, L, Y, W, S], FastAPI: [C, R, B], Pydantic: [C], SQLAlchemy: [C, R, B], Starlette: [W], TypeScript: [H, D, M], 'Next.js': [H] }],
+  ['Data', { PostgreSQL: [C, H, B], pgvector: [C, B], 'Row-level security': [H], Qdrant: [R], 'Drizzle ORM': [H], Redis: [C], NumPy: [Y, W] }],
+  ['Written by hand', { BM25: [Y], HNSW: [Y], 'Write-ahead log': [L], 'Bloom filters': [L], 'Streaming parser': [W], 'Semantic cache': [W], 'Linux namespaces': [S], seccomp: [S] }],
+  ['Around the code', { Docker: [C, H, R, B, S], 'GitHub Actions': [C, R, L, Y, W, S], pytest: [L, Y, W, S], Alembic: [C, R], Docling: [C], 'Tesseract OCR': [B], Caddy: [H], npm: [D, M], Vitest: [D, M] }],
 ]
 page({
   file: 'about.html', path: '/about', cls: 'about', theme: '#dfe9f0',
@@ -332,9 +463,11 @@ page({
   <div class="spans">
     <article class="span sb"><p class="when">Jun to Jul, 6 weeks</p><h3>Core IT intern<br>Sanima Bank</h3></article>
     <article class="span fm"><p class="when">Aug to Nov</p><h3>AI Engineering intern<br>Fusemachines Nepal</h3></article>
+    <article class="span dc"><p class="when">Dec</p><h3>Four systems from scratch</h3></article>
   </div>
   <div class="did"><p class="sbx"><b>Sanima Bank. </b>Worked with IT operations and networking basics at the bank.</p>
-  <p class="fmx"><b>Fusemachines Nepal. </b>Backend engineering on the Python and FastAPI services of the Content Generation System: LangGraph workflows, LLM integration, structured generation with validation, document ingestion and retrieval, and the integration with LMS authoring. <a href="/work/content-generation-system">Read the case study</a></p></div>
+  <p class="fmx"><b>Fusemachines Nepal. </b>Backend engineering on the Python and FastAPI services of the Content Generation System: LangGraph workflows, LLM integration, structured generation with validation, document ingestion and retrieval, and the integration with LMS authoring. <a href="/work/content-generation-system">Read the case study</a></p>
+  <p class="dcx"><b>December. </b>A <a href="/work/lsm-engine">database</a>, a <a href="/work/hybrid-search">search engine</a>, a <a href="/work/llm-gateway">model gateway</a> and a <a href="/work/agent-sandbox">sandbox</a>.</p></div>
 </section>
 <section class="edu"><h2>Education</h2><dl><div><dt>2026</dt><dd><b>BSc Computer Science and Information Technology</b>Tribhuvan University, Trinity International College</dd></div><div><dt>2021</dt><dd><b>+2 Science</b>Khwopa Higher Secondary School</dd></div></dl></section>
 <section class="kit" aria-labelledby="kt"><h2 id="kt">What I build with, and where</h2>
@@ -342,24 +475,25 @@ page({
   <p class="say2" aria-live="polite">Pick a project to see what it is made of.</p>
   ${tools.map(([h, t]) => `<div class="shelf"><h3>${h}</h3><p>${Object.entries(t).map(([n, u]) => `<span data-u="${u.join(' ')}">${n}</span>`).join(' ')}</p></div>`).join('')}
 </section>
+${strip('Hiring, or just curious?')}
 ${foot}`,
 })
 
-/* Contact */
+/* Contact: the address first, then three plain doors. The flower is only there to be pretty. */
 const [user, host] = email.split('@')
 page({
-  file: 'contact.html', path: '/contact', cls: 'contact', theme: '#f4b8c4',
+  file: 'contact.html', path: '/contact', cls: 'contact', theme: '#ffd3db',
   title: 'Contact | Sudip Khatri', desc: 'Contact Sudip Khatri, AI engineer and Python backend developer in Kathmandu, looking for a first full-time role.',
   body: `<section class="reach">
-  <div class="top"><h1>Hiring, or just curious? Write to me.</h1><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p><p class="clock">It's <time data-clock></time> in Kathmandu</p></div>
-  <svg class="five" viewBox="-50 -50 100 100" role="group" aria-label="Five ways to reach me">${[['Email', `mailto:${email}`], ['LinkedIn', LI], ['GitHub', GH], ['CV', CV], ['Copy', '']].map(([t, h], i) => {
-    const a = i * 72, x = (Math.sin(a * Math.PI / 180) * 28).toFixed(2), y = (-Math.cos(a * Math.PI / 180) * 28).toFixed(2)
-    const inner = `<g class="pt" style="--a:${a}deg"><path transform="rotate(${a})" d="M0-3C-22-12-24-42-7-47Q0-42 7-47C24-42 22-12 0-3Z"/><text x="${x}" y="${y}">${t}</text></g>`
-    return h ? `<a href="${h}"${h.startsWith('mailto') ? '' : ' target="_blank" rel="noopener"'} aria-label="${t}${h.startsWith('mailto') ? '' : ', opens in a new tab'}">${inner}</a>` : `<g class="cp" role="button" tabindex="0" aria-label="Copy my email address" data-copy="${email}">${inner}</g>`
-  }).join('')}<g class="st" aria-hidden="true"><circle r="8.5"/>${[0, 60, 120, 180, 240, 300].map((a) => `<circle class="po" r="1.1" cx="${(Math.cos(a / 57.3) * 5).toFixed(2)}" cy="${(Math.sin(a / 57.3) * 5).toFixed(2)}"/>`).join('')}<circle class="po" r="1.1"/></g></svg>
-  <p class="mail"><a href="mailto:${email}"><span>${user}</span><span>@${host}</span></a></p>
-</section>`,
+  <svg class="big" viewBox="-50 -50 100 100" aria-hidden="true">${[0, 72, 144, 216, 288].map((a, i) => `<g class="pt" data-i="${i}" style="--a:${a}deg"><path transform="rotate(${a})" d="M0-3C-22-12-24-42-7-47Q0-42 7-47C24-42 22-12 0-3Z"/><path class="vein" transform="rotate(${a})" d="M0-12V-34M-2-16Q-8-26-9-34M2-16Q8-26 9-34"/></g>`).join('')}<g class="st"><path d="M0 0Q11-10 15-25"/><circle r="6.5"/>${[[15, -27.5], [11, -24], [19, -23], [10.5, -18], [17, -17]].map(([x, y]) => `<circle class="po" cx="${x}" cy="${y}" r="1.9"/>`).join('')}</g></svg>
+  <div class="top"><h1>Hiring, or just curious? Write to me.</h1><p class="lead">I'm looking for my first full-time role in AI engineering or Python backend development, remote or in Nepal.</p><p class="clock">It's <time data-clock></time> in Kathmandu<span data-gap></span></p></div>
+  <p class="mail"><a href="mailto:${email}" data-petal="0"><span>${user}</span><span>@${host}</span></a></p>
+  <p class="cta"><a class="btn solid" href="mailto:${email}" data-petal="0">Write an email</a><button type="button" class="btn line" data-copy="${email}" data-petal="1">Copy address</button></p>
+</section>
+<nav class="doors" aria-label="Other ways to reach me">${[['LinkedIn', LI, 'Send me a message or connect', 2, 'hotel-pms'], ['GitHub', GH, 'Read the code behind the projects', 3, 'socraticrag'], ['CV', CV, 'One PDF with everything in it', 4, 'agent-sandbox']].map(([t, h, d, i, c]) => `<a class="ground p-${c}" href="${h}" target="_blank" rel="noopener" data-petal="${i}"><b>${t}</b><span>${d}</span>${arrow}<span class="sr"> (opens in a new tab)</span></a>`).join('')}</nav>`,
 })
 
+writeFileSync(new URL('scenes.css', out), Object.entries(palette).map(([k, [g, t, m]]) => `.p-${k}{--g:${g};--t:${t};--m:${m}}`).join('\n') + '\n' + sceneCss)
+writeFileSync(new URL('scenes.js', out), 'window.scenes=' + JSON.stringify(scenes))
 writeFileSync(new URL('icon.svg', out), flower.replace('<svg class="fl"', '<svg xmlns="http://www.w3.org/2000/svg" fill="#b3193b"'))
 console.log('build-site: wrote', projects.length + 4, 'pages')

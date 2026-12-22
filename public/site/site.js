@@ -5,7 +5,21 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 
   /* Marks: a project's real number, drawn one mark at a time. They reflow when their space changes and part around the pointer. */
-  const aspect = { slab: 0, room: .78, page: .74, dot: 1, line: 0, ring: 1 }
+  const aspect = { slab: 0, room: .78, page: .74, dot: 1, line: 0, ring: 1, bolt: .62, gem: 1, bubble: 1.12, wall: 0 }
+  const mark = (c, shape, x, y, w, h, hollow, lw) => {
+    const r = Math.min(w, h) / 2, X = x + w / 2, Y = y + h / 2, thin = Math.max(1.6, r * .24)
+    c.beginPath()
+    if (shape === 'dot' || shape === 'ring') {
+      const t = shape === 'ring' ? r * .52 : hollow ? thin : 0
+      c.arc(X, Y, r - t / 2, 0, 7)
+      if (t) { c.lineWidth = t; c.stroke() } else c.fill()
+    } else if (shape === 'page') { const f = w * .32; c.moveTo(x, y); c.lineTo(x + w - f, y); c.lineTo(x + w, y + f); c.lineTo(x + w, y + h); c.lineTo(x, y + h); c.fill() }
+    else if (shape === 'bolt') { [[.66, 0], [.04, .58], [.44, .58], [.32, 1], [.96, .4], [.56, .4]].forEach(([a, b]) => c.lineTo(x + w * a, y + h * b)); c.fill() }
+    else if (shape === 'gem') { const g = hollow ? thin * .7 : 0; c.moveTo(X, y + g); c.lineTo(x + w - g, Y); c.lineTo(X, y + h - g); c.lineTo(x + g, Y); c.closePath(); if (hollow) { c.lineWidth = thin; c.stroke() } else c.fill() }
+    else if (shape === 'bubble') { const g = hollow ? thin / 2 : 0, b = y + h * .78 - g; c.roundRect(x + g, y + g, w - g * 2, b - y - g, r * .5); if (hollow) { c.lineWidth = thin; c.stroke(); c.beginPath() } c.moveTo(x + w * .2, b - 1); c.lineTo(x + w * .2, y + h); c.lineTo(x + w * .5, b - 1); c.fill() }
+    else if (shape === 'wall') { c.lineWidth = lw; c.roundRect(x + lw / 2, y + lw / 2, Math.max(1, w - lw), Math.max(1, h - lw), Math.max(2, Math.min(w, h) * .07)); c.stroke() }
+    else { c.roundRect(x, y, w, h, shape === 'room' ? [w / 2, w / 2, 0, 0] : shape === 'line' ? h / 2 : 4); c.fill() }
+  }
   class Marks {
     constructor(el) {
       this.el = el; this.c = el.getContext('2d')
@@ -37,6 +51,7 @@
         const cols = w > 420 ? 2 : 1, rows = Math.ceil(n / cols), s = h / rows, cw = w / cols
         return this.p.forEach((q, i) => { q.tw = (cw - (cols > 1 ? 22 : 0)) * q.r; q.th = Math.max(1.5, s * .56); q.tx = Math.floor(i / rows) * cw; q.ty = (i % rows) * s })
       }
+      if (shape === 'wall') { const s = Math.min(w, h) / (n * 2 + 7); this.lw = s * .5; return this.p.forEach((q, i) => { q.tx = q.ty = i * s; q.tw = w - 2 * i * s; q.th = h - 2 * i * s }) }
       let best = 0, cols = 1
       for (let c = 1; c <= n; c++) { const s = Math.min(w / c / a, h / Math.ceil(n / c)); if (s > best) { best = s; cols = c } }
       const rows = Math.ceil(n / cols), sx = w / cols, sy = h / rows, g = n > 300 ? .74 : .84
@@ -52,7 +67,8 @@
       for (const q of this.p) {
         let { tx, ty, tw, th } = q
         const dx = tx + tw / 2 - this.mx, dy = ty + th / 2 - this.my, dist = solid ? Math.abs(dy) : Math.hypot(dx, dy)
-        if (dist < R && this.mx > -999) {
+        if (this.shape === 'wall') { if (this.mx > -999) { const f = this.p.indexOf(q) / this.n * .05; tx += (this.mx - this.w / 2) * f; ty += (this.my - this.h / 2) * f } }
+        else if (dist < R && this.mx > -999) {
           const f = (1 - dist / R) ** 2
           if (solid) tw = Math.min(this.w - tx, tw + (this.w * .3) * f)
           else { const push = f * R * .42; tx += dx / (dist || 1) * push; ty += dy / (dist || 1) * push }
@@ -71,21 +87,10 @@
         const o = Math.min(1, Math.max(0, (age - i / n * 800) / 260)); if (!o) return
         const s = .5 + .5 * o, w = q.w * (shape === 'line' || shape === 'slab' ? o : s), h = q.h * (shape === 'line' || shape === 'slab' ? 1 : s)
         const x = shape === 'line' || shape === 'slab' ? q.x : q.x + (q.w - w) / 2, y = q.y + (q.h - h) / 2
-        c.globalAlpha = o; c.beginPath()
-        if (shape === 'dot' || shape === 'ring') {
-          const r = Math.min(w, h) / 2
-          if (shape === 'ring') { c.lineWidth = r * .52; c.arc(x + w / 2, y + h / 2, r * .74, 0, 7); c.stroke() }
-          else if (i >= this.fill) { c.lineWidth = Math.max(1.6, r * .24); c.arc(x + w / 2, y + h / 2, r - c.lineWidth / 2, 0, 7); c.stroke() }
-          else { c.arc(x + w / 2, y + h / 2, r, 0, 7); c.fill() }
-        } else if (shape === 'page') {
-          const f = w * .32; c.moveTo(x, y); c.lineTo(x + w - f, y); c.lineTo(x + w, y + f); c.lineTo(x + w, y + h); c.lineTo(x, y + h); c.fill()
-        } else if (shape === 'room') { c.roundRect(x, y, w, h, [w / 2, w / 2, 0, 0]); c.fill() }
-        else {
-          c.roundRect(x, y, w, h, shape === 'line' ? h / 2 : 4); c.fill()
-          if (shape === 'slab' && this.w > 260) {
-            c.globalAlpha = o * Math.min(1, (this.w - 260) / 120); c.fillStyle = getComputedStyle(this.el.closest('.ground')).backgroundColor
-            c.font = `700 ${Math.min(h * .5, 44)}px Anek`; c.textBaseline = 'middle'; c.fillText(this.labels[i], x + 16, y + h * .54); c.fillStyle = this.color
-          }
+        c.globalAlpha = o; mark(c, shape, x, y, w, h, i >= this.fill, this.lw)
+        if (shape === 'slab' && this.w > 260) {
+          c.globalAlpha = o * Math.min(1, (this.w - 260) / 120); c.fillStyle = getComputedStyle(this.el.closest('.ground')).backgroundColor
+          c.font = `700 ${Math.min(h * .5, 44)}px Anek`; c.textBaseline = 'middle'; c.fillText(this.labels[i], x + 16, y + h * .54); c.fillStyle = this.color
         }
       })
       c.globalAlpha = 1
@@ -94,17 +99,23 @@
   const marks = $$('canvas.marks').map((el) => new Marks(el))
   document.fonts?.ready.then(() => marks.forEach((m) => m.draw(performance.now())))
 
-  /* Shutters */
-  const row = document.querySelector('.shutters')
-  if (row) {
-    const all = $$('.shutter', row)
-    const open = (el) => {
-      all.forEach((s) => s.classList.toggle('open', s === el))
-      if (!narrow.matches) row.style.gridTemplateColumns = all.map((s) => s === el ? '3.6fr' : '1fr').join(' ')
-    }
-    open(all[0])
-    all.forEach((s) => { s.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && open(s)); s.addEventListener('focus', () => open(s)) })
-    addEventListener('resize', () => { if (narrow.matches) row.style.gridTemplateColumns = ''; else open(row.querySelector('.open')) })
+  /* Moving pictures: they run only while you look at them, then settle back on their still frame */
+  const settle = (el) => {
+    const pic = el.querySelector('.sc'); if (!pic || !el.classList.contains('play')) return
+    el.classList.remove('play')
+    pic.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.then((a) => {
+      if (!el.classList.contains('play')) pic.getAnimations({ subtree: true }).forEach((k) => { if (k.animationName) k.currentTime = 0 })
+      a.cancel(); pic.animate([{ opacity: 0 }, { opacity: 1 }], 260)
+    }).catch(() => {})
+  }
+  const tiles = $$('.tile')
+  if (!calm) {
+    const watch = (els, margin) => { const io = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting ? e.target.classList.add('play') : settle(e.target)), { rootMargin: margin }); els.forEach((e) => io.observe(e)) }
+    if (mouse) tiles.forEach((t) => {
+      t.addEventListener('pointerenter', () => t.classList.add('play')); t.addEventListener('pointerleave', () => settle(t))
+      t.addEventListener('focus', () => t.classList.add('play')); t.addEventListener('blur', () => settle(t))
+    }); else watch(tiles, '-42% 0px -42% 0px')
+    watch($$('.withpic .pic'), '-22% 0px -22% 0px')
   }
 
   /* The name: letters widen under the pointer while each word keeps its place beside the photo's subject */
@@ -182,9 +193,10 @@
       if (at) aim()
     }
     const aim = () => {
-      const n = +at.dataset.n, shape = at.dataset.shape, p = rel(plot), w = p.r - p.l, h = p.b - p.t, a = { room: .78, page: .74 }[shape] || 1
+      const n = +at.dataset.n, shape = at.dataset.shape, p = rel(plot), w = p.r - p.l, h = p.b - p.t, a = aspect[shape] || 1
       const goal = []
-      if (shape === 'slab') for (let i = 0; i < n; i++) goal.push([p.l, p.t + i * h / n, w * (.4 + .6 * i / (n - 1)), h / n * .86])
+      if (shape === 'wall') { const s = Math.min(w, h) / (n * 2 + 7); for (let i = 0; i < n; i++) goal.push([p.l + i * s, p.t + i * s, w - 2 * i * s, h - 2 * i * s, s * .5]) }
+      else if (shape === 'slab') for (let i = 0; i < n; i++) goal.push([p.l, p.t + i * h / n, w * (.4 + .6 * i / (n - 1)), h / n * .86])
       else if (shape === 'line') for (let i = 0; i < n; i++) goal.push([p.l + (i % 2) * (w / 2 + 8), p.t + Math.floor(i / 2) * h / 40, (w / 2 - 8) * (.42 + ((i * 53) % 29) / 50), h / 40 * .55])
       else {
         let best = 0, cols = 1
@@ -193,7 +205,7 @@
         for (let i = 0; i < n; i++) goal.push([p.l + (i % cols) * (w - mw) / (cols - 1), p.t + Math.floor(i / cols) * (h - mh) / Math.max(1, rows - 1), mw, mh])
       }
       const from = bits.length ? bits : blooms.map((b) => ({ x: b.x - 6, y: b.y - 6, w: 12, h: 12 }))
-      bits = goal.map(([tx, ty, tw, th], i) => { const o = from[i % from.length]; return { x: o.x, y: o.y, w: o.w * .6, h: o.h * .6, tx, ty, tw, th, k: calm ? 1e4 : 5.5 + ((i * 37) % 13) * .55, hollow: i >= +at.dataset.fill } })
+      bits = goal.map(([tx, ty, tw, th, lw], i) => { const o = from[i % from.length]; return { lw, x: o.x, y: o.y, w: o.w * .6, h: o.h * .6, tx, ty, tw, th, k: calm ? 1e4 : 5.5 + ((i * 37) % 13) * .55, hollow: i >= +at.dataset.fill } })
     }
     const pick = (a) => {
       if (at === a) return
@@ -235,10 +247,7 @@
           const e = 1 - Math.exp(-dt * q.k)
           q.x += (q.tx - q.x) * e; q.y += (q.ty - q.y) * e; q.w += (q.tw - q.w) * e; q.h += (q.th - q.h) * e
           if (Math.abs(q.tx - q.x) + Math.abs(q.ty - q.y) + Math.abs(q.tw - q.w) > .2) busy = true
-          const { x, y, w, h } = q; cb.beginPath()
-          if (shape === 'dot' || shape === 'ring') { const r = Math.min(w, h) / 2, lw = shape === 'ring' ? r * .5 : q.hollow ? r * .24 : 0; cb.arc(x + w / 2, y + h / 2, r - lw / 2, 0, 7); if (lw) { cb.lineWidth = lw; cb.stroke() } else cb.fill() }
-          else if (shape === 'page') { const f = w * .32; cb.moveTo(x, y); cb.lineTo(x + w - f, y); cb.lineTo(x + w, y + f); cb.lineTo(x + w, y + h); cb.lineTo(x, y + h); cb.fill() }
-          else { cb.roundRect(x, y, w, h, shape === 'room' ? [w / 2, w / 2, 0, 0] : shape === 'line' ? h / 2 : 4); cb.fill() }
+          mark(cb, shape, q.x, q.y, q.w, q.h, q.hollow, q.lw)
         }
       }
       vx *= .9; vy *= .9
@@ -267,21 +276,35 @@
       if (e.pointerType !== 'mouse') return
       x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`
       if (!on) { on = true; bx = x; by = y; document.documentElement.classList.add('cur') }
-      bloom.classList.toggle('on', !!e.target.closest?.('a,button,[role=button]')); bloom.classList.toggle('off', !!e.target.closest?.('.index'))
+      bloom.classList.toggle('on', !!e.target.closest?.('a,button,[role=button]')); bloom.classList.toggle('off', !!e.target.closest?.('.index,.drop'))
       if (!going) { going = true; requestAnimationFrame(move) }
     }, { passive: true })
     document.documentElement.addEventListener('pointerleave', () => { on = false; document.documentElement.classList.remove('cur') })
     addEventListener('pointerdown', () => bloom.classList.add('dn')); addEventListener('pointerup', () => bloom.classList.remove('dn'))
   }
 
-  $$('[data-copy]').forEach((b) => {
-    const at = b.querySelector('text') || b, label = at.textContent; b.setAttribute('aria-live', 'polite')
-    const copy = async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); at.textContent = 'Copied' } catch { at.textContent = 'Not copied' }
-      setTimeout(() => { at.textContent = label }, 1800)
+  /* Copying the address lets a few petals fall */
+  const petal = document.querySelector('.fl path').getAttribute('d')
+  const fall = (el) => {
+    if (calm) return
+    const b = el.getBoundingClientRect()
+    for (let i = 0; i < 11; i++) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), x = b.left + b.width * (i + .5) / 11 - 13, y = b.top - 6, side = (i % 2 ? 1 : -1) * (30 + (i * 37) % 60)
+      p.setAttribute('viewBox', '-24 -50 48 50'); p.setAttribute('class', 'fallen'); p.innerHTML = `<path d="${petal}"/>`; document.body.append(p)
+      p.style.fill = ['#cf3a5a', '#ff8fa6', '#b3193b'][i % 3]
+      p.animate([{ transform: `translate(${x}px,${y}px) rotate(0) scale(.3)`, opacity: 0 }, { transform: `translate(${x + side * .4}px,${y - 60 - (i * 29) % 50}px) rotate(${side}deg) scale(1)`, opacity: 1, offset: .22, easing: 'ease-in' }, { transform: `translate(${x + side}px,${y + 190 + (i * 53) % 120}px) rotate(${side * 5}deg) scale(.8)`, opacity: 0 }], { duration: 1500 + (i * 71) % 500, easing: 'cubic-bezier(.2,.8,.4,1)' }).onfinish = () => p.remove()
     }
-    b.addEventListener('click', copy)
-    if (b !== at) b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy() } })
+  }
+  $$('[data-copy]').forEach((b) => {
+    const label = b.textContent; b.setAttribute('aria-live', 'polite')
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; if (b.dataset.copy.includes('@g')) fall(b) } catch { b.textContent = 'Not copied' }
+      setTimeout(() => { b.textContent = label }, 1800)
+    })
+  })
+  $$('[data-petal]').forEach((a) => {
+    const p = document.querySelector(`.pt[data-i="${a.dataset.petal}"]`), set = (v) => () => p.classList.toggle('up', v)
+    a.addEventListener('pointerenter', set(true)); a.addEventListener('pointerleave', set(false)); a.addEventListener('focus', set(true)); a.addEventListener('blur', set(false))
   })
 
   /* Menu */
@@ -297,6 +320,27 @@
   tabs.forEach((t) => { t.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && slideTo(t)); t.addEventListener('focus', () => slideTo(t)) })
   bar.addEventListener('pointerleave', () => slideTo(here)); bar.addEventListener('focusout', (e) => !bar.contains(e.relatedTarget) && slideTo(here))
   addEventListener('keydown', (e) => { if (e.key === 'Escape') bar.classList.add('shut') }); bar.addEventListener('pointerleave', () => bar.classList.remove('shut')); bar.addEventListener('focusin', (e) => e.target.matches('.has > a') && bar.classList.remove('shut'))
+  /* Work: the preview plays the picture of the project you point at */
+  const peek = bar.querySelector('.peek')
+  if (peek) {
+    let ready
+    const load = () => ready ||= new Promise((ok) => { const t = document.createElement('script'); t.src = '/site/scenes.js'; t.onload = ok; document.head.append(t) })
+    const show = async (slug, big, unit) => {
+      await load(); if (peek.dataset.on === slug) return
+      peek.className = `peek ground play p-${slug}`; peek.dataset.on = slug; peek.firstElementChild.innerHTML = window.scenes[slug]
+      if (big) { peek.querySelector('b').textContent = big; peek.querySelector('span').textContent = unit }
+    }
+    const has = peek.closest('.has')
+    has.addEventListener('pointerenter', () => show(peek.dataset.slug), { once: true }); has.addEventListener('focusin', () => show(peek.dataset.slug), { once: true })
+    $$('.col a', has).forEach((a) => ['pointerenter', 'focus'].forEach((e) => a.addEventListener(e, () => show(a.dataset.slug, a.dataset.big, a.dataset.unit))))
+  }
+  /* Contact: on a touch screen the button opens the panel instead of leaving the page */
+  const say = bar.querySelector('.say')
+  if (say) {
+    const b = say.firstElementChild, open = (v) => { say.classList.toggle('open', v); b.setAttribute('aria-expanded', v) }
+    b.addEventListener('click', (e) => { if (!mouse) { e.preventDefault(); const v = !say.classList.contains('open'); open(v); if (!v) b.blur() } })
+    addEventListener('pointerdown', (e) => { if (!say.contains(e.target)) open(false) }); addEventListener('keydown', (e) => e.key === 'Escape' && open(false))
+  }
   const petals = $$('.home .fl path', bar)
   const read = () => {
     const room = document.documentElement.scrollHeight - innerHeight
@@ -318,6 +362,10 @@
     }
     go(); addEventListener('scroll', go, { passive: true }); addEventListener('resize', go)
   })
-  const clock = document.querySelector('[data-clock]')
-  if (clock) { const f = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit' }) }; f(); setInterval(f, 5000) }
+  const clocks = $$('[data-clock]')
+  if (clocks.length) {
+    const f = () => { const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit' }); clocks.forEach((c) => { c.textContent = t }) }; f(); setInterval(f, 5000)
+    const gap = 345 + new Date().getTimezoneOffset(), g = Math.abs(gap), h = Math.floor(g / 60), m = g % 60 // Nepal is 5 h 45 min ahead of UTC
+    if (g) $$('[data-gap]').forEach((e) => { e.textContent = `, ${[h && h + ' h', m && m + ' min'].filter(Boolean).join(' ')} ${gap > 0 ? 'ahead of' : 'behind'} you` })
+  }
 })()
