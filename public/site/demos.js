@@ -192,6 +192,67 @@
       st.append(box); set(-1)
     },
 
+    luck(st) {
+      // Two versions take 25 tasks, 5 times each. The true gain is known here, so you can see how often luck fools you.
+      const N = 25, R = 5, box = el('div', 'luck', '<div class="exams"><div><h4>Old version<b></b></h4><p></p></div><div><h4>New version<b></b></h4><p></p></div></div><div class="range" aria-hidden="true"><i class="zero"></i><i class="bar2"></i><i class="pin"></i><span>worse</span><span>no change</span><span>better</span></div>'), out = el('p', 'out'), [pa, pb] = $$('.exams p', box), [na, nb] = $$('.exams b', box); out.setAttribute('aria-live', 'polite')
+      ;[pa, pb].forEach((p) => { for (let i = 0; i < N; i++) p.append(el('i')) })
+      let gain = 0, seen = 0, fooled = 0
+      const go = () => {
+        const hard = Array.from({ length: N }, () => Math.random() ** 1.6), run = (p) => { let k = 0; for (let i = 0; i < R; i++) k += Math.random() < p; return k / R }
+        const a = hard.map((p) => run(p * .7)), b = hard.map((p) => run(Math.min(1, p * .7 + gain))), mean = (l) => l.reduce((x, y) => x + y, 0) / l.length, d = mean(b) - mean(a)
+        const again = Array.from({ length: 1500 }, () => { let t = 0; for (let i = 0; i < N; i++) { const k = Math.floor(Math.random() * N); t += run(b[k]) - run(a[k]) } return t / N }).sort((x, y) => x - y), lo = again[37], hi = again[1462], sure = lo > 0 || hi < 0
+        ;[[pa, a, na], [pb, b, nb]].forEach(([p, l, n]) => { [...p.children].forEach((c, i) => c.style.setProperty('--p', l[i])); n.textContent = Math.round(mean(l) * N * R) + ' of ' + N * R })
+        const at = (v) => 50 + v * 90, r = box.querySelector('.range'); r.style.setProperty('--a', at(lo) + '%'); r.style.setProperty('--b', at(hi) + '%'); r.style.setProperty('--d', at(d) + '%')
+        seen++; if (!gain && Math.abs(d) >= .03) fooled++; const pts = (v) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(Math.round(v * 100))
+        out.innerHTML = `<b>${sure ? (lo > 0 ? 'Better.' : 'Worse.') : 'No clear difference.'}</b> ${pts(d)} points, and the true change is probably between ${pts(lo)} and ${pts(hi)}. ` + (gain ? `The new version really is better. ${sure ? 'This time the test could see it.' : 'But 25 tasks were too few to be sure.'}` : `Both versions are the same. In ${fooled} of ${seen} tries, luck alone moved the score by 3 points or more.`)
+      }
+      const o = options('The new version is really', ['the same', 'a little better', 'much better'], (i) => { gain = [0, .1, .3][i]; seen = fooled = 0; go() }), b = el('button', '', 'Test again'); b.type = 'button'; b.addEventListener('click', go); o.append(b); st.append(o, box, out); go()
+    },
+
+    story(st) {
+      // The real model, in 8 bits, running on the visitor's own device. Nothing they type leaves the page.
+      const box = el('div', 'story', '<label for="sty">Start a story</label><input id="sty" type="text" maxlength="160" value="Once upon a time, a little fox found a red kite"><div class="page2" aria-live="polite"><p></p></div><div class="guess" aria-hidden="true"></div>'), inp = box.querySelector('input'), page = box.querySelector('.page2 p'), gs = box.querySelector('.guess'), out = el('p', 'out', 'The model is a 5 MB download. It starts when you press the button.')
+      let heat = .7, M, run = 0
+      const load = async () => {
+        if (M) return M; const m = await (await fetch('/site/model/stories.json')).json(), r = (await fetch('/site/model/stories.bin')).body.getReader(), all = new Uint8Array(m.bytes); let got = 0
+        for (;;) { const { done, value } = await r.read(); if (done) break; all.set(value, got); got += value.length; out.textContent = `Fetching the model, ${Math.round(got / m.bytes * 100)}%.` }
+        const W = {}; for (const [n, t] of Object.entries(m.index)) { if (t.scale === undefined) { W[n] = new Float32Array(all.buffer, t.at * 4, t.shape[0]); continue } const [h, w] = t.shape, q = new Int8Array(all.buffer, t.at, h * w), s = new Float32Array(all.buffer, t.scale * 4, h), f = new Float32Array(h * w); for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) f[i * w + j] = q[i * w + j] * s[i]; W[n] = f }
+        const vocab = Array.from({ length: 256 }, (_, i) => [i]), rank = new Map(); m.merges.forEach(([a, b], i) => { rank.set(a * 65536 + b, i); vocab.push([...vocab[a], ...vocab[b]]) })
+        return M = { ...m.config, W, vocab, rank }
+      }
+      const encode = (t) => (t.match(/ ?[\p{L}\p{N}_]+| ?[^\p{L}\p{N}_\s]+|\s+/gu) || []).flatMap((c) => { let ids = [...new TextEncoder().encode(c)]; for (;;) { let best = 1e9, at = -1; for (let i = 0; i + 1 < ids.length; i++) { const r = M.rank.get(ids[i] * 65536 + ids[i + 1]); if (r < best) { best = r; at = i } } if (at < 0) return ids; const a = ids[at], b = ids[at + 1], n = []; for (let i = 0; i < ids.length; i++) if (ids[i] === a && ids[i + 1] === b) { n.push(256 + best); i++ } else n.push(ids[i]); ids = n } })
+      const start = () => {
+        const { W, width: D, heads: H, layers: L, context: C } = M, V = M.vocab.length, S = D / H, K = Array.from({ length: L }, () => new Float32Array(C * D)), U = Array.from({ length: L }, () => new Float32Array(C * D))
+        const lin = (n, x, o) => { const w = W[n + '.weight'], b = W[n + '.bias'], d = x.length, y = new Float32Array(o); for (let i = 0; i < o; i++) { let s = b[i], k = i * d; for (let j = 0; j < d; j++) s += w[k + j] * x[j]; y[i] = s } return y }
+        const norm = (n, x) => { let m = 0, v = 0; for (const a of x) m += a; m /= D; for (const a of x) v += (a - m) ** 2; const s = 1 / Math.sqrt(v / D + 1e-5), w = W[n + '.weight'], b = W[n + '.bias']; return x.map((a, i) => (a - m) * s * w[i] + b[i]) }
+        return (tok, pos) => {
+          let x = new Float32Array(D); for (let i = 0; i < D; i++) x[i] = W['token.weight'][tok * D + i] + W['place.weight'][pos * D + i]
+          for (let l = 0; l < L; l++) {
+            const p = `blocks.${l}.`, y = lin(p + 'attention.qkv', norm(p + 'norm1', x), 3 * D), mix = new Float32Array(D); K[l].set(y.subarray(D, 2 * D), pos * D); U[l].set(y.subarray(2 * D), pos * D)
+            for (let h = 0; h < H; h++) { const e = new Float32Array(pos + 1); let top = -1e9; for (let t = 0; t <= pos; t++) { let s = 0; for (let i = h * S; i < (h + 1) * S; i++) s += y[i] * K[l][t * D + i]; e[t] = s / Math.sqrt(S); if (e[t] > top) top = e[t] } let sum = 0; for (let t = 0; t <= pos; t++) sum += e[t] = Math.exp(e[t] - top); for (let t = 0; t <= pos; t++) { const a = e[t] / sum; for (let i = h * S; i < (h + 1) * S; i++) mix[i] += a * U[l][t * D + i] } }
+            const o = lin(p + 'attention.out', mix, D); for (let i = 0; i < D; i++) x[i] += o[i]
+            const u = lin(p + 'up', norm(p + 'norm2', x), 4 * D); for (let i = 0; i < u.length; i++) u[i] = .5 * u[i] * (1 + Math.tanh(.7978845608 * (u[i] + .044715 * u[i] ** 3)))
+            const w = lin(p + 'down', u, D); for (let i = 0; i < D; i++) x[i] += w[i]
+          }
+          x = norm('norm', x); const s = new Float32Array(V); for (let t = 0; t < V; t++) { let a = 0; for (let i = 0; i < D; i++) a += W['token.weight'][t * D + i] * x[i]; s[t] = a } return s
+        }
+      }
+      const pickOne = (s) => { let top = -1e9; for (const a of s) if (a > top) top = a; const p = Array.from(s, (a, i) => [Math.exp((a - top) / heat), i]).sort((a, b) => b[0] - a[0]), sum = p.reduce((a, b) => a + b[0], 0); let keep = 0, k = 0; while (k < p.length && keep < .95 * sum) keep += p[k++][0]; let r = Math.random() * keep, i = 0; while (i < k - 1 && (r -= p[i][0]) > 0) i++; return [p[i][1], p.slice(0, 5).map(([v, t]) => [v / sum, t])] }
+      const text = (t) => new TextDecoder().decode(new Uint8Array(M.vocab[t])), safe = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      const write = async () => {
+        const me = ++run; b.textContent = 'Stop'; try { await load() } catch { out.textContent = 'The model could not be fetched. Please try again.'; b.textContent = 'Write on'; return } if (me !== run) return
+        const ids = encode(inp.value.trim() || 'Once upon a time').slice(-120), step = start(), bytes = []; let s; ids.forEach((t, i) => { s = step(t, i) }); const head = safe(inp.value.trim() || 'Once upon a time'); let n = 0; const t0 = performance.now()
+        for (let pos = ids.length; pos < M.context && me === run; pos++) {
+          const [t, five] = pickOne(s); bytes.push(...M.vocab[t]); const said = new TextDecoder().decode(new Uint8Array(bytes)), end = said.indexOf('<|'); page.innerHTML = head + `<em>${safe(end < 0 ? said : said.slice(0, end)).replace(/\n+/g, '<br>')}</em>`; if (end >= 0) break
+          gs.innerHTML = five.map(([p, k]) => `<span style="--p:${p.toFixed(3)}"${k === t ? ' class="won"' : ''}><b>${safe(text(k)).trim() || (text(k).includes('\n') ? 'new line' : 'space')}</b>${Math.round(p * 100)}%</span>`).join(''); n++
+          out.innerHTML = `The bars are its five best guesses for the last piece. ${Math.round(n / ((performance.now() - t0) / 1000))} pieces a second, on your own device.`; await new Promise((ok) => setTimeout(ok, calm ? 0 : 28)); if (me === run) s = step(t, pos)
+        }
+        if (me === run) { run++; b.textContent = 'Write another' }
+      }
+      const b = el('button', 'go2', 'Write on'); b.type = 'button'; b.addEventListener('click', () => { if (b.textContent === 'Stop') { run++; b.textContent = 'Write another' } else write() }); inp.addEventListener('keydown', (e) => e.key === 'Enter' && write())
+      const o = options('Mood', ['Careful', 'Normal', 'Wild'], (i) => { heat = [.35, .7, 1.25][i] }, 1); o.prepend(b); page.textContent = inp.value; inp.addEventListener('input', () => { if (b.textContent !== 'Stop') { page.textContent = inp.value; gs.innerHTML = '' } }); st.append(box, o, out); box.after(o)
+    },
+
     sync(st) {
       const js = (key, t, type) => `{\n  "mcpServers": {\n    "github": {\n${type ? '      "type": "http",\n' : ''}      "${key}": "https://api.githubcopilot.com/mcp/",\n      "headers": {\n        "Authorization": "Bearer <mark>${t}</mark>"\n      }\n    }\n  }\n}`
       const F = [['Claude Code, Copilot', '.mcp.json', js('url', '${GITHUB_TOKEN}', 1), 'The source. Claude Code and Copilot read it directly.'], ['Cursor', '.cursor/mcp.json', js('url', '${env:GITHUB_TOKEN}'), 'Cursor needs env: in front of the name.'], ['Gemini CLI', '.gemini/settings.json', js('httpUrl', '$GITHUB_TOKEN'), 'Gemini calls it httpUrl, and drops the braces.'], ['Codex CLI', '.codex/config.toml', '[mcp_servers.github]\nurl = "https://api.githubcopilot.com/mcp/"\nbearer_token_env_var = "<mark>GITHUB_TOKEN</mark>"', 'Codex uses TOML, with no variable syntax at all.'], ['Devin Desktop', '.devin/mcp_config.json', js('url', '${env:GITHUB_TOKEN}'), 'Devin matches Cursor, in a file of its own.']]

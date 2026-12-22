@@ -262,6 +262,54 @@ const projects = [
       note: ['Good to know', 'It shares the kernel with the machine it runs on, so a bug in Linux itself could still be a way out. For code from strangers, use a virtual machine as well.'],
     }],
   },
+  {
+    slug: 'agent-evals', scratch: true, kind: 'Agent testing', say: 'Tells a real gain from luck', name: 'Agent evals', short: 'Agent evals',
+    line: 'Tests an AI agent on 25 messy tasks, and says whether a change helped or was luck.',
+    lede: 'Gives an AI agent 25 messy office tasks, records every step, grades the results by itself, and then says whether a change made it better or whether it was luck.',
+    marks: { n: 125, fill: 50, shape: 'tile' },
+    big: '29 to 50', unit: 'of 125 runs passed after one change to the prompt', caption: '125 runs with the new prompt. The 50 filled ones passed. With the old prompt it was 29.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Tested on', 'A small local model, 375 recorded runs']],
+    links: [['Code on GitHub', GH + '/agent-evals']],
+    parts: [{
+      demo: 'luck',
+      stats: [['29 to 50', 'of 125 runs passed after one change to the prompt'], ['0', 'points of difference when the old prompt met itself'], ['375', 'of 375 recordings replay to the same result'], ['254', 'tests, most of them for the graders']],
+      problem: ['You change the prompt of an AI agent and the score goes up. Did the change help, or was it luck? The same agent can pass a task once and fail it the next time, so a higher score alone says very little.'],
+      approach: [['<b>25 tasks with traps.</b> Dates in five styles, an invoice with a discount, a customer who tells the AI to do something else.',
+        '<b>Graders that are tested too.</b> Each one has to accept a right answer and refuse believable wrong ones. A grader that nobody tested measures its own mistakes.',
+        '<b>Recordings.</b> Every step is saved, and a run can be played again without a model.',
+        '<b>An honest comparison.</b> It redraws tasks and runs 10,000 times and reports a range, not only a score. It also names every task that quietly broke.']],
+      steps: ['A fresh folder for each task', 'The agent works, step by step', 'Every step is recorded', 'A grader checks the result', 'Two versions are compared', 'Better, worse or no clear difference'],
+      results: ['A longer prompt that gives the agent a fixed order of work raised the passes from 29 to 50 of 125. The true gain is probably between 2 and 33 points. The old prompt against itself showed no difference, as it should.',
+        'Eight of the tasks had been looked at before the new prompt was written, so they are not a fair test. On the other 17 the gain is about as big, but no longer certain. The report says so instead of hiding it.'],
+      next: 'Test the next prompt on new tasks that were put aside before it was written. A person also still has to check a sample of the guessed causes of failure.',
+      stack: 'Python, httpx, Ollama, pytest, mypy, GitHub Actions',
+      note: ['Good to know', 'The tasks were written for this project. They show whether a change helped, not how much office work an AI can do. 11 of the 25 were too hard for this small model.'],
+    }],
+  },
+  {
+    slug: 'llm-from-scratch', scratch: true, kind: 'Language model', say: 'A small model, trained and run by hand', name: 'LLM from scratch', short: 'LLM from scratch',
+    line: 'A small language model I trained on my laptop. You can try it on this site.',
+    lede: 'A small language model, built from the first step to the last: the tokenizer, the transformer, the training, and an engine that runs it with nothing but NumPy.',
+    marks: { n: 256, shape: 'page' },
+    big: '5.3 million', unit: 'weights, trained in 29 minutes on a laptop', caption: '256 pieces of text: everything the model can see at once.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Trained on', "22 MB of short children's stories (TinyStories)"]],
+    links: [['Code on GitHub', GH + '/llm-from-scratch']],
+    parts: [{
+      demo: 'story',
+      stats: [['5.3M', 'weights, trained in 29 minutes on a laptop with 8 GB'], ['1.84', 'loss on stories it never saw, 3.46 for a simple baseline'], ['2.7 times', 'faster writing with a cache, and the same text'], ['A quarter', 'of the memory with 8-bit weights']],
+      problem: ['Everyone uses language models, and most explanations stop at "it predicts the next word". I wanted to be able to follow every number from the question to the answer.'],
+      approach: [['<b>A tokenizer</b> that cuts any text into pieces, Nepali included.',
+        '<b>A transformer</b> with the same shape as GPT-2. With the real GPT-2 weights from OpenAI, its scores differ from the well-known version by less than 0.0002.',
+        '<b>Training</b> that first has to learn four short texts by heart. If it cannot do that, something is broken.',
+        '<b>An engine in NumPy</b> with a cache, sampling, 8-bit weights and many requests at once. It is checked against PyTorch, score by score.']],
+      steps: ['Text becomes pieces', 'Each piece becomes numbers', 'Every piece looks at the ones before it', 'Six layers refine the numbers', 'Every possible next piece gets a score', 'One is chosen, and it starts again'],
+      results: ['The model writes simple stories with names, feelings and mostly correct grammar. It also loses the thread, because it is about 30,000 times smaller than GPT-3.',
+        'With a cache it writes 2.7 times faster and the text stays the same. Stored in 8 bits it needs a quarter of the memory, and the loss changes by less than 0.001.'],
+      next: 'Teach it something other than stories, for example simple Nepali.',
+      stack: 'Python, PyTorch, NumPy, pytest, mypy, GitHub Actions',
+      note: ['Good to know', 'It is made to be understood, not to be useful. It knows nothing about the world, cannot answer questions, and only continues stories in English.'],
+    }],
+  },
 ]
 
 // Each demo shows one real behaviour of the project. The SQL verdicts and the config files are the tools' own output.
@@ -276,6 +324,8 @@ const demos = {
   walk: ['Walk the graph', 'Press anywhere. The search starts far away and keeps moving to a closer neighbour, so it never has to look at most of the points. This is a small copy of the index, in two dimensions.'],
   route: ['Break a model', 'Choose what is wrong with each model, then send a question. As long as one of them works, the reader gets an answer.'],
   walls: ['Take a wall away', 'Press a wall to remove it and let the same code try again. What gets out is the real result from the attack tests.'],
+  luck: ['Luck, or better?', 'Two versions take the same 25 tasks, five times each. Choose how good the new one really is, test it a few times, and see how often the score alone would fool you.'],
+  story: ['Let it write', 'This is the model I trained, not a call to a big one. It runs on your own device, and nothing you type leaves this page. It has only ever read short children\'s stories, so that is all it can write.'],
   sync: ['One server, five dialects', 'This is real output from dotmcp sync. The same server, rewritten the way each agent expects it. The token itself is never written down, only its name.'],
 }
 const demo = (k) => `<section class="try" data-demo="${k}"><header><h3>${demos[k][0]}</h3><p>${demos[k][1]}</p></header><div class="stage"></div></section>`
@@ -292,6 +342,8 @@ const palette = {
   'hybrid-search': ['#ffd3db', '#6d0a22', '#cf3a5a'], // petal
   'llm-gateway': ['#c2e8e3', '#0f4547', '#26837f'], // painted window
   'agent-sandbox': ['#ffe7a3', '#4b2c10', '#a87012'], // brass handle
+  'agent-evals': ['#f6d3ea', '#5a1746', '#b2468f'], // flowers at the fence
+  'llm-from-scratch': ['#d3dcfb', '#1f2a6b', '#5566c9'], // evening shade
 }
 // What someone hiring should know after ten seconds: the problem, what was built, the result, and the main tools.
 const brief = {
@@ -304,6 +356,8 @@ const brief = {
   'lsm-engine': ['A database must not lose your data, even when the power goes at the worst possible moment.', 'A small storage engine with no libraries: a log, sorted files, fast lookups and merging.', '<b>4,870 simulated power cuts,</b> and no confirmed write was lost.', 'Python, pytest, mypy, Ruff, GitHub Actions'],
   'hybrid-search': ['Search by words misses the meaning. Search by meaning misses exact names and codes.', 'Both kinds of search written by hand, then combined and tested on 229,000 real documents.', '<b>99% of the best results, 6 times faster</b> than checking everything. Combining both helped on one collection, not on the other.', 'Python, NumPy, BM25, HNSW, pytest'],
   'llm-gateway': ['An app that depends on one AI model stops working when that model does.', 'One address in front of many models. It switches when one fails, and sends easy questions to cheaper ones.', '<b>3 to 8 milliseconds added,</b> and none of 59 reused answers was wrong at the strict setting.', 'Python, Starlette, httpx, NumPy, Ollama'],
+  'agent-evals': ['An AI agent scores higher after a change. Nobody knows if the change helped or if it was luck.', '25 messy tasks with tested graders, full recordings, and a comparison that says how sure it is.', '<b>29 to 50 of 125 runs passed</b> after one change to the prompt. On tasks nobody had seen before, the gain is not certain yet.', 'Python, httpx, Ollama, pytest, GitHub Actions'],
+  'llm-from-scratch': ['Everyone uses language models. Few people can say what happens between the question and the answer.', 'A small language model trained by me, and an engine that runs it, written by hand with NumPy.', '<b>It writes little stories,</b> and scores 1.84 on text it never saw, where counting word pairs gives 3.46. Lower is better.', 'Python, PyTorch, NumPy, pytest, GitHub Actions'],
   'agent-sandbox': ['AI agents write code that has to run somewhere, without putting your files at risk.', 'A sandbox built directly on the walls the Linux kernel offers, with no Docker inside.', '<b>No test attack gets out</b> when all 14 walls are up, and each wall was tested by taking it away.', 'Python, Linux namespaces, cgroups, seccomp, pytest'],
 }
 const groups = [['AI products and agents', projects.filter((p) => !p.scratch)], ['Built from scratch', projects.filter((p) => p.scratch)]]
@@ -413,7 +467,7 @@ page({
     <p class="links">${ext('LinkedIn', LI, 'il')}${ext('GitHub', GH, 'il')}${cv('CV', 'il')}</p>
   </div>
   <div class="field" aria-hidden="true"><p class="ln2"></p><div class="plot"></div><p><b></b> <span></span></p></div>
-  <nav class="index" aria-label="Projects">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}" data-line="${attr(p.line)}">${p.short}<small>${p.kind}</small></a>`).join('')}</nav>
+  <nav class="index" aria-label="Projects" style="--n:${projects.length}">${projects.map((p) => `<a href="/work/${p.slug}" class="p-${p.slug}" data-slug="${p.slug}" data-n="${p.marks.n}" data-fill="${p.marks.fill ?? p.marks.n}" data-shape="${p.marks.shape}" data-big="${p.big}" data-unit="${attr(p.unit)}" data-line="${attr(p.line)}">${p.short}<small>${p.kind}</small></a>`).join('')}</nav>
 </section>`,
 })
 
@@ -489,13 +543,13 @@ ${foot}`,
 
 /* About */
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const [C, H, R, B, D, M, L, Y, W, S] = projects.map((p) => p.slug)
+const [C, H, R, B, D, M, L, Y, W, S, E, T] = projects.map((p) => p.slug)
 const tools = [
-  ['Models and retrieval', { LangGraph: [C, R, B], 'Gemini API': [R, B], Ollama: [B, W], 'Hybrid search': [C, R, Y], 'Reciprocal Rank Fusion': [C, R, Y], Reranking: [C], 'Text to SQL': [B], XGBoost: [B] }],
-  ['Backends', { Python: [C, R, B, L, Y, W, S], FastAPI: [C, R, B], Pydantic: [C], SQLAlchemy: [C, R, B], Starlette: [W], TypeScript: [H, D, M], 'Next.js': [H] }],
-  ['Data', { PostgreSQL: [C, H, B], pgvector: [C, B], 'Row-level security': [H], Qdrant: [R], 'Drizzle ORM': [H], Redis: [C], NumPy: [Y, W] }],
-  ['Written by hand', { BM25: [Y], HNSW: [Y], 'Write-ahead log': [L], 'Bloom filters': [L], 'Streaming parser': [W], 'Semantic cache': [W], 'Linux namespaces': [S], seccomp: [S] }],
-  ['Around the code', { Docker: [C, H, R, B, S], 'GitHub Actions': [C, R, L, Y, W, S], pytest: [L, Y, W, S], Alembic: [C, R], Docling: [C], 'Tesseract OCR': [B], Caddy: [H], npm: [D, M], Vitest: [D, M] }],
+  ['Models and retrieval', { LangGraph: [C, R, B], 'Gemini API': [R, B], Ollama: [B, W, E], 'Agent evals': [E], 'Hybrid search': [C, R, Y], 'Reciprocal Rank Fusion': [C, R, Y], Reranking: [C], 'Text to SQL': [B], XGBoost: [B] }],
+  ['Backends', { Python: [C, R, B, L, Y, W, S, E, T], PyTorch: [T], FastAPI: [C, R, B], Pydantic: [C], SQLAlchemy: [C, R, B], Starlette: [W], TypeScript: [H, D, M], 'Next.js': [H] }],
+  ['Data', { PostgreSQL: [C, H, B], pgvector: [C, B], 'Row-level security': [H], Qdrant: [R], 'Drizzle ORM': [H], Redis: [C], NumPy: [Y, W, T] }],
+  ['Written by hand', { BM25: [Y], HNSW: [Y], 'Write-ahead log': [L], 'Bloom filters': [L], 'Streaming parser': [W], 'Semantic cache': [W], Transformer: [T], 'KV cache': [T], Tokenizer: [T], 'Linux namespaces': [S], seccomp: [S] }],
+  ['Around the code', { Docker: [C, H, R, B, S], 'GitHub Actions': [C, R, L, Y, W, S, E, T], pytest: [L, Y, W, S, E, T], Alembic: [C, R], Docling: [C], 'Tesseract OCR': [B], Caddy: [H], npm: [D, M], Vitest: [D, M] }],
 ]
 const offers = [
   ['hybrid-search', 'Make AI answer from your documents', "It finds the right page, answers from it, and says so when it doesn't know.", '25 of 25', 'test questions found the right page first', [['SocraticRAG', 'socraticrag'], ['Hybrid search', 'hybrid-search']]],
@@ -507,7 +561,7 @@ const story = [
   ['2026', 'BSc Computer Science and Information Technology', 'Tribhuvan University, Trinity International College', ''],
   ['Jun to Jul 2026', 'Core IT intern', 'Sanima Bank, 6 weeks', 'Worked with IT operations and networking basics at the bank.'],
   ['Aug to Nov 2026', 'AI Engineering intern', 'Fusemachines Nepal', 'Python and FastAPI services for a system that writes course content: LangGraph workflows, checked output, document retrieval and the link to the LMS. <a href="/work/content-generation-system">Read the case study</a>'],
-  ['Dec 2026', 'Four systems from scratch', 'On my own', 'A <a href="/work/lsm-engine">database</a>, a <a href="/work/hybrid-search">search engine</a>, a <a href="/work/llm-gateway">model gateway</a> and a <a href="/work/agent-sandbox">sandbox</a>, to understand what I had been using.'],
+  ['Dec 2026', 'Six systems from scratch', 'On my own', 'A <a href="/work/lsm-engine">database</a>, a <a href="/work/hybrid-search">search engine</a>, a <a href="/work/llm-gateway">model gateway</a>, a <a href="/work/agent-sandbox">sandbox</a>, an <a href="/work/agent-evals">agent test</a> and a small <a href="/work/llm-from-scratch">language model</a>, to understand what I had been using.'],
   ['Next', 'My first full-time role', 'Maybe with you', '<a href="/contact">Write to me</a>'],
 ]
 page({

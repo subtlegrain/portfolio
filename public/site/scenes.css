@@ -8,6 +8,8 @@
 .p-hybrid-search{--g:#ffd3db;--t:#6d0a22;--m:#cf3a5a}
 .p-llm-gateway{--g:#c2e8e3;--t:#0f4547;--m:#26837f}
 .p-agent-sandbox{--g:#ffe7a3;--t:#4b2c10;--m:#a87012}
+.p-agent-evals{--g:#f6d3ea;--t:#5a1746;--m:#b2468f}
+.p-llm-from-scratch{--g:#d3dcfb;--t:#1f2a6b;--m:#5566c9}
 /* Moving pictures: written by scripts/scenes.mjs */
 .sc{width:100%;height:auto;overflow:visible;font-family:Anek,sans-serif;font-weight:700}
 .sc .w{fill:#fffdf8}.sc .l{fill:color-mix(in oklab,var(--g) 74%,var(--m))}.sc .m{fill:var(--m)}.sc .f,.sc text.t{fill:var(--t)}.sc .g{fill:var(--g)}.sc .mid{text-anchor:middle}
@@ -54,4 +56,13 @@
 .sc .yes{animation-name:yes}@keyframes yes{0%,50%{opacity:0}54%,92%{opacity:1}98%,100%{opacity:0}}
 .sc .tok{animation-name:tok}@keyframes tok{0%,54%{transform:translate(388px,190px);opacity:0}56%{opacity:1}76%{transform:translate(168px,190px);opacity:1}78%,100%{transform:translate(168px,190px);opacity:0}}.sc .t1{animation-delay:calc(var(--at) - .22s)}.sc .t2{animation-delay:calc(var(--at) - .44s)}.sc .t3{animation-delay:calc(var(--at) + .22s)}.sc .t4{animation-delay:calc(var(--at) + .44s)}
 .sc .bug{animation-name:bug;transform-box:view-box}@keyframes bug{0%{transform:translate(300px,190px)}12%{transform:translate(214px,150px)}14%{transform:translate(214px,150px) scaleX(.8)}30%{transform:translate(386px,226px)}32%{transform:translate(386px,226px) scaleX(.8)}48%{transform:translate(280px,104px)}50%{transform:translate(280px,104px) scaleY(.8)}68%{transform:translate(330px,276px)}70%{transform:translate(330px,276px) scaleY(.8)}100%{transform:translate(300px,190px)}}
+.sc .mm{fill:var(--m)}.sc .mt2{fill:var(--m)}
+.sc .e0{animation-name:dl1}.sc .e1{animation-name:dl2}.sc .e2{animation-name:dl3}.sc .e3{animation-name:dl4}.sc .e4{animation-name:dl5}
+.sc .rng{animation-name:rng;transform-origin:50% 50%}@keyframes rng{0%,56%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}70%{transform:translateX(26px);opacity:1}78%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .n1{animation-name:nw1}@keyframes nw1{0%,16%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}24%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .n2{animation-name:nw2}@keyframes nw2{0%,44%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}52%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .n3{animation-name:nw3}@keyframes nw3{0%,72%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}80%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .g1{animation-name:gs1}@keyframes gs1{0%{opacity:0}4%,24%{opacity:1}28%,100%{opacity:0}}
+.sc .g2{animation-name:gs2}@keyframes gs2{0%,28%{opacity:0}32%,52%{opacity:1}56%,100%{opacity:0}}
+.sc .g3{animation-name:gs3}@keyframes gs3{0%,56%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
 .sc .hitw{animation-name:hitw}@keyframes hitw{0%,12%{opacity:0}13%{opacity:.9}20%,30%{opacity:0}31%{opacity:.9}38%,48%{opacity:0}49%{opacity:.9}56%,68%{opacity:0}69%{opacity:.9}76%,100%{opacity:0}}

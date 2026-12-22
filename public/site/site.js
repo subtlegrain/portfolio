@@ -6,7 +6,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 
   /* Marks: a project's real number, drawn one mark at a time. They reflow when their space changes and part around the pointer. */
-  const aspect = { slab: 0, room: .78, page: .74, dot: 1, line: 0, ring: 1, bolt: .62, gem: 1, bubble: 1.12, wall: 0 }
+  const aspect = { slab: 0, room: .78, page: .74, dot: 1, line: 0, ring: 1, bolt: .62, gem: 1, bubble: 1.12, wall: 0, tile: 1.1 }
   const mark = (c, shape, x, y, w, h, hollow, lw) => {
     const r = Math.min(w, h) / 2, X = x + w / 2, Y = y + h / 2, thin = Math.max(1.6, r * .24)
     c.beginPath()
@@ -19,6 +19,7 @@
     else if (shape === 'gem') { const g = hollow ? thin * .7 : 0; c.moveTo(X, y + g); c.lineTo(x + w - g, Y); c.lineTo(X, y + h - g); c.lineTo(x + g, Y); c.closePath(); if (hollow) { c.lineWidth = thin; c.stroke() } else c.fill() }
     else if (shape === 'bubble') { const g = hollow ? thin / 2 : 0, b = y + h * .78 - g; c.roundRect(x + g, y + g, w - g * 2, b - y - g, r * .5); if (hollow) { c.lineWidth = thin; c.stroke(); c.beginPath() } c.moveTo(x + w * .2, b - 1); c.lineTo(x + w * .2, y + h); c.lineTo(x + w * .5, b - 1); c.fill() }
     else if (shape === 'wall') { c.lineWidth = lw; c.roundRect(x + lw / 2, y + lw / 2, Math.max(1, w - lw), Math.max(1, h - lw), Math.max(2, Math.min(w, h) * .07)); c.stroke() }
+    else if (shape === 'tile') { const g = hollow ? thin / 2 : 0; c.roundRect(x + g, y + g, w - g * 2, h - g * 2, r * .42); if (hollow) { c.lineWidth = thin; c.stroke() } else c.fill() }
     else { c.roundRect(x, y, w, h, shape === 'room' ? [w / 2, w / 2, 0, 0] : shape === 'line' ? h / 2 : 4); c.fill() }
   }
   class Marks {

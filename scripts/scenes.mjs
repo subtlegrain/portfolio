@@ -89,6 +89,16 @@ export const scenes = {
     times(4, (i) => R(118 + i * 24, 14 + i * 22, 364 - i * 48, 352 - i * 44, 'wall w' + i, 28 - i * 4)) +
     R(18, 158, 64, 52, 'w', 8) + L('M18 166q0-14 12-14h16l8 10H18Z', 'w') + C(550, 184, 30, 'w') + L('M520 184h60M550 154c-18 18-18 42 0 60M550 154c18 18 18 42 0 60', 'ln thin') +
     G('hitw', R(190, 80, 220, 220, 'flash', 16)) + G('bug', R(-19, -19, 38, 38, 'm', 9) + C(-7, -3, 4, 'w') + C(7, -3, 4, 'w'))),
+  // Two exams side by side: 25 tasks each, and below them the range that says how sure we can be
+  'agent-evals': svg('evl', 6.6, 8,
+    [[40, 'Old prompt', [0, 1, 4, 8, 23, 6]], [322, 'New prompt', [0, 1, 4, 5, 8, 11, 13, 16, 18, 20, 23]]].map(([x, t, ok], k) => T(x, 40, t, 't', 24) + times(25, (i) => R(x + (i % 5) * 48, 56 + Math.floor(i / 5) * 40, 40, 32, 'l', 7)) +
+      times(5, (c) => G('dl e' + c, ok.filter((i) => i % 5 === c).map((i) => R(x + c * 48, 56 + Math.floor(i / 5) * 40, 40, 32, k ? 't f' : 'm', 7) + L(`M${x + c * 48 + 12} ${73 + Math.floor(i / 5) * 40}l6 6 11-13`, 'ck')).join('')))).join('') +
+    L('M40 322H560', 'ln thin') + L('M188 304v36', 'ln') + T(188, 372, 'no change', 't mid', 20) + T(560, 372, 'better', 't', 20, 'text-anchor="end"') + G('rng', R(172, 309, 316, 26, 'm', 13) + C(330, 322, 9, 'w'))),
+
+  // The model guesses the next word again and again
+  'llm-from-scratch': svg('llm', 3.4, 8,
+    R(36, 40, 528, 84, 'w', 18) + T(62, 93, 'Once upon a', 't', 36) + G('nw n1', T(262, 93, 'time', 'mt2', 36)) + G('nw n2', T(344, 93, 'there', 'mt2', 36)) + G('nw n3', T(440, 93, 'was', 'mt2', 36)) +
+    [['time', .94, 'day', .3, 'hill', .16], ['there', .86, 'a', .42, 'in', .24], ['was', .9, 'lived', .5, 'were', .2]].map((w, k) => G('gs g' + (k + 1), [0, 1, 2].map((i) => R(176, 158 + i * 68, 388, 50, 'l', 12) + R(176, 158 + i * 68, Math.round(388 * w[i * 2 + 1]), 50, i ? 'mm' : 't f', 12) + T(158, 192 + i * 68, w[i * 2], 't', 28, 'text-anchor="end"')).join(''))).join('')),
 }
 
 const css = `/* Moving pictures: written by scripts/scenes.mjs */
@@ -137,6 +147,15 @@ const css = `/* Moving pictures: written by scripts/scenes.mjs */
 .yes{animation-name:yes}@keyframes yes{0%,50%{opacity:0}54%,92%{opacity:1}98%,100%{opacity:0}}
 .tok{animation-name:tok}@keyframes tok{0%,54%{transform:translate(388px,190px);opacity:0}56%{opacity:1}76%{transform:translate(168px,190px);opacity:1}78%,100%{transform:translate(168px,190px);opacity:0}}.t1{animation-delay:calc(var(--at) - .22s)}.t2{animation-delay:calc(var(--at) - .44s)}.t3{animation-delay:calc(var(--at) + .22s)}.t4{animation-delay:calc(var(--at) + .44s)}
 .bug{animation-name:bug;transform-box:view-box}@keyframes bug{0%{transform:translate(300px,190px)}12%{transform:translate(214px,150px)}14%{transform:translate(214px,150px) scaleX(.8)}30%{transform:translate(386px,226px)}32%{transform:translate(386px,226px) scaleX(.8)}48%{transform:translate(280px,104px)}50%{transform:translate(280px,104px) scaleY(.8)}68%{transform:translate(330px,276px)}70%{transform:translate(330px,276px) scaleY(.8)}100%{transform:translate(300px,190px)}}
+.mm{fill:var(--m)}.mt2{fill:var(--m)}
+.e0{animation-name:dl1}.e1{animation-name:dl2}.e2{animation-name:dl3}.e3{animation-name:dl4}.e4{animation-name:dl5}
+.rng{animation-name:rng;transform-origin:50% 50%}@keyframes rng{0%,56%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}70%{transform:translateX(26px);opacity:1}78%,94%{transform:none;opacity:1}100%{opacity:0}}
+.n1{animation-name:nw1}@keyframes nw1{0%,16%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}24%,94%{transform:none;opacity:1}100%{opacity:0}}
+.n2{animation-name:nw2}@keyframes nw2{0%,44%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}52%,94%{transform:none;opacity:1}100%{opacity:0}}
+.n3{animation-name:nw3}@keyframes nw3{0%,72%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}80%,94%{transform:none;opacity:1}100%{opacity:0}}
+.g1{animation-name:gs1}@keyframes gs1{0%{opacity:0}4%,24%{opacity:1}28%,100%{opacity:0}}
+.g2{animation-name:gs2}@keyframes gs2{0%,28%{opacity:0}32%,52%{opacity:1}56%,100%{opacity:0}}
+.g3{animation-name:gs3}@keyframes gs3{0%,56%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
 .hitw{animation-name:hitw}@keyframes hitw{0%,12%{opacity:0}13%{opacity:.9}20%,30%{opacity:0}31%{opacity:.9}38%,48%{opacity:0}49%{opacity:.9}56%,68%{opacity:0}69%{opacity:.9}76%,100%{opacity:0}}
 `
 // Every class name stays inside the pictures.
