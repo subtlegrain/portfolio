@@ -120,6 +120,29 @@ const projects = [
     }],
   },
   {
+    slug: 'rag-support-agent', kind: 'Support agent', say: 'Cites the page, or hands you to a person', name: 'RAG support agent', short: 'Support agent',
+    line: 'A hotel support agent that quotes the policy page for every claim, or passes the guest to a person.',
+    lede: "A guest-support agent for a made-up hotel in Pokhara. It answers policy questions only from the hotel's PDFs, with the file, page and exact quote for every claim, works out prices with real tools, and hands off to the front desk instead of guessing.",
+    marks: { n: 10, shape: 'bubble' },
+    big: '10', unit: 'of 10 test conversations passed', caption: '10 bubbles, one for each test conversation. All 10 passed.',
+    facts: [['Type', 'Personal project, open source'], ['Role', 'My own project, built with AI coding agents'], ['When', 'December 2026'], ['Data', 'A made-up hotel, its policy PDFs and its prices']],
+    links: [['Code on GitHub', GH + '/rag-support-demo']],
+    parts: [{
+      stats: [['10 of 10', 'test conversations passed against the live model'], ['4 of 4', 'citations with the exact file and page'], ['0', 'made-up answers on the questions it should refuse'], ['1.8 s', 'average answer, 3.15 s at the 95th percentile']],
+      problem: ['A hotel chatbot that guesses a policy or a price makes trouble at the front desk. Guests need answers they can check, and questions the documents do not cover should go to a person.'],
+      approach: [['<b>A router</b> makes one structured call to the model to decide whether a message is a policy question, a price quote, a request for the front desk or out of scope, and pulls out the details. Greetings are matched by a rule, with no model call.',
+        '<b>Retrieval</b> fetches the four closest passages from ChromaDB and asks Gemini for a JSON draft with numbered markers and word-for-word quotes.',
+        "<b>Tools</b> work out prices in Python with exact decimal maths: the season's nightly rate, a 15% long-stay discount, pet fees, a 10% service charge and 13% VAT. A second tool checks a guest's details and saves a front-desk ticket.",
+        "<b>A verifier</b> checks every answer before it is shown. Each marker must point at a retrieved passage, the file and page come from the system's own records, a quote that is not word for word is replaced with the real text, and every number must come from a tool. Anything it cannot check is blocked and handed off.",
+        '<b>A live trace</b> streams each step, with its inputs and timing, to the Next.js page over Server-Sent Events.']],
+      steps: ['Guest message', 'Router picks the intent', 'Policy search or price tool', 'Verifier checks quotes and numbers', 'Cited answer, or a handoff'],
+      results: ['On 10 test conversations against the live model (13 December 2026), all 10 passed: 4 of 4 citations had the exact file and page, 3 of 3 tool calls had the right details and the right maths, and 3 of 3 refusals held, including a prompt injection, with nothing made up. The test script works out the expected prices on its own, not with the agent\'s tool.',
+        'Answers took 1.8 seconds on average with Gemini 3.5 Flash-Lite, and 3.15 seconds at the 95th percentile.'],
+      stack: 'Python 3.11, LangGraph, FastAPI, Pydantic, ChromaDB, pypdf, Gemini API, Next.js, TypeScript, Tailwind CSS',
+      note: ['Good to know', 'The hotel, its prices and its contact details are all made up for the demo.'],
+    }],
+  },
+  {
     slug: 'dotrules', kind: 'npm package', say: 'One rule file for six coding agents', name: 'dotrules', short: 'dotrules',
     line: 'Short rules and real guardrails for six AI coding agents, from one file.',
     lede: 'A CLI that sets up AI coding agents with short rules they actually follow, guardrails for what must never happen, and a clear view of what each agent loads. Everything can be undone.',
@@ -336,6 +359,7 @@ const palette = {
   'hotel-pms': ['#c5dbf3', '#14335a', '#3b70ad'], // denim
   socraticrag: ['#cde6cf', '#17442f', '#37855a'], // leaf
   'bank-agents': ['#ffd8b8', '#5b2509', '#c75c20'], // marigold
+  'rag-support-agent': ['#ecd9cf', '#4a2419', '#a0533e'], // roof tiles
   dotrules: ['#f8ead0', '#5a1a24', '#b9415a'], // shirt and hibiscus
   dotmcp: ['#e4edb0', '#38450f', '#6f8a1c'], // sunlit creeper
   'lsm-engine': ['#dfd2f3', '#3a2162', '#7a55b4'], // bougainvillea
@@ -351,6 +375,7 @@ const brief = {
   'hotel-pms': ['Small hotels in Nepal need one system for rooms, guests, bills and bookings, and two guests must never get the same room.', 'Software for many hotels at once, where the database itself enforces the rules, so a bug in the app cannot break them.', '<b>563 tests,</b> including attempts to reach another hotel\'s data. Overlapping bookings are refused.', 'Next.js, TypeScript, PostgreSQL, Drizzle ORM, Three.js, Docker', 'Private code'],
   socraticrag: ['A chatbot that hands over the answer teaches little, and research papers in Nepali are hard to search.', 'A tutor that reads the paper, asks questions about it, and gives small hints before bigger ones.', '<b>25 of 25</b> test questions found the right page first, in English and Nepali, with its best setup.', 'Python, LangGraph, FastAPI, Qdrant, Gemini API, Docker'],
   'bank-agents': ['Managers cannot query their own data, and banking rules are buried in messy Nepali PDFs.', 'One agent that writes safe, read-only SQL, and one that answers with the exact rule and its page.', '<b>0 of 30 attacks</b> changed the database, and search found the right rule for 66 of 70 questions.', 'Python, LangGraph, PostgreSQL, pgvector, XGBoost, FastAPI', 'Private code'],
+  'rag-support-agent': ['A hotel chatbot that guesses a policy or a price makes trouble, and guests cannot check what it says.', "A support agent that answers only from the hotel's PDFs with the page quoted, takes prices from real tools, and hands off when it cannot check.", '<b>10 of 10</b> test conversations passed, with nothing made up on the questions it should refuse.', 'Python, LangGraph, FastAPI, ChromaDB, Gemini API, Next.js'],
   dotrules: ['Every AI coding tool wants its own rule file. They drift apart and start to disagree.', 'A command line tool that keeps one short rule file, points six tools to it, and blocks them from reading secrets.', '<b>Published on npm.</b> Every change it makes can be previewed first and undone later.', 'TypeScript, Node.js, Vitest, tsup, npm'],
   dotmcp: ['AI agents load tool servers from many different files, and nobody can see which ones, or where the secrets are.', 'A command line tool that lists, checks and syncs those servers across six agents, and always hides secrets.', '<b>Published on npm.</b> It finds secrets left in config files and settings that drifted apart.', 'TypeScript, Node.js, Vitest, tsup, npm'],
   'lsm-engine': ['A database must not lose your data, even when the power goes at the worst possible moment.', 'A small storage engine with no libraries: a log, sorted files, fast lookups and merging.', '<b>4,870 simulated power cuts,</b> and no confirmed write was lost.', 'Python, pytest, mypy, Ruff, GitHub Actions'],
@@ -361,7 +386,7 @@ const brief = {
   'agent-sandbox': ['AI agents write code that has to run somewhere, without putting your files at risk.', 'A sandbox built directly on the walls the Linux kernel offers, with no Docker inside.', '<b>No test attack gets out</b> when all 14 walls are up, and each wall was tested by taking it away.', 'Python, Linux namespaces, cgroups, seccomp, pytest'],
 }
 const groups = [['AI products and agents', projects.filter((p) => !p.scratch)], ['Built from scratch', projects.filter((p) => p.scratch)]]
-const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][projects.length]
+const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'][projects.length]
 const Count = count[0].toUpperCase() + count.slice(1)
 
 const attr = (s) => s.replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
@@ -543,11 +568,11 @@ ${foot}`,
 
 /* About */
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const [C, H, R, B, D, M, L, Y, W, S, E, T] = projects.map((p) => p.slug)
+const [C, H, R, B, Q, D, M, L, Y, W, S, E, T] = projects.map((p) => p.slug)
 const tools = [
-  ['Models and retrieval', { LangGraph: [C, R, B], 'Gemini API': [R, B], Ollama: [B, W, E], 'Agent evals': [E], 'Hybrid search': [C, R, Y], 'Reciprocal Rank Fusion': [C, R, Y], Reranking: [C], 'Text to SQL': [B], XGBoost: [B] }],
-  ['Backends', { Python: [C, R, B, L, Y, W, S, E, T], PyTorch: [T], FastAPI: [C, R, B], Pydantic: [C], SQLAlchemy: [C, R, B], Starlette: [W], TypeScript: [H, D, M], 'Next.js': [H] }],
-  ['Data', { PostgreSQL: [C, H, B], pgvector: [C, B], 'Row-level security': [H], Qdrant: [R], 'Drizzle ORM': [H], Redis: [C], NumPy: [Y, W, T] }],
+  ['Models and retrieval', { LangGraph: [C, R, B, Q], 'Gemini API': [R, B, Q], Ollama: [B, W, E], 'Agent evals': [E], 'Hybrid search': [C, R, Y], 'Reciprocal Rank Fusion': [C, R, Y], Reranking: [C], 'Text to SQL': [B], XGBoost: [B] }],
+  ['Backends', { Python: [C, R, B, Q, L, Y, W, S, E, T], PyTorch: [T], FastAPI: [C, R, B, Q], Pydantic: [C, Q], SQLAlchemy: [C, R, B], Starlette: [W], TypeScript: [H, Q, D, M], 'Next.js': [H, Q] }],
+  ['Data', { PostgreSQL: [C, H, B], pgvector: [C, B], 'Row-level security': [H], Qdrant: [R], ChromaDB: [Q], 'Drizzle ORM': [H], Redis: [C], NumPy: [Y, W, T] }],
   ['Written by hand', { BM25: [Y], HNSW: [Y], 'Write-ahead log': [L], 'Bloom filters': [L], 'Streaming parser': [W], 'Semantic cache': [W], Transformer: [T], 'KV cache': [T], Tokenizer: [T], 'Linux namespaces': [S], seccomp: [S] }],
   ['Around the code', { Docker: [C, H, R, B, S], 'GitHub Actions': [C, R, L, Y, W, S, E, T], pytest: [L, Y, W, S, E, T], Alembic: [C, R], Docling: [C], 'Tesseract OCR': [B], Caddy: [H], npm: [D, M], Vitest: [D, M] }],
 ]
