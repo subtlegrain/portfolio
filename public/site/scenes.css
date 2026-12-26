@@ -1,0 +1,68 @@
+.p-content-generation-system{--g:#cfdfe6;--t:#1b3a47;--m:#3d7288}
+.p-hotel-pms{--g:#c5dbf3;--t:#14335a;--m:#3b70ad}
+.p-socraticrag{--g:#cde6cf;--t:#17442f;--m:#37855a}
+.p-bank-agents{--g:#ffd8b8;--t:#5b2509;--m:#c75c20}
+.p-dotrules{--g:#f8ead0;--t:#5a1a24;--m:#b9415a}
+.p-dotmcp{--g:#e4edb0;--t:#38450f;--m:#6f8a1c}
+.p-lsm-engine{--g:#dfd2f3;--t:#3a2162;--m:#7a55b4}
+.p-hybrid-search{--g:#ffd3db;--t:#6d0a22;--m:#cf3a5a}
+.p-llm-gateway{--g:#c2e8e3;--t:#0f4547;--m:#26837f}
+.p-agent-sandbox{--g:#ffe7a3;--t:#4b2c10;--m:#a87012}
+.p-agent-evals{--g:#f6d3ea;--t:#5a1746;--m:#b2468f}
+.p-llm-from-scratch{--g:#d3dcfb;--t:#1f2a6b;--m:#5566c9}
+/* Moving pictures: written by scripts/scenes.mjs */
+.sc{width:100%;height:auto;overflow:visible;font-family:Anek,sans-serif;font-weight:700}
+.sc .w{fill:#fffdf8}.sc .l{fill:color-mix(in oklab,var(--g) 74%,var(--m))}.sc .m{fill:var(--m)}.sc .f,.sc text.t{fill:var(--t)}.sc .g{fill:var(--g)}.sc .mid{text-anchor:middle}
+.sc .mt{fill:var(--m);font:600 24px ui-monospace,Menlo,monospace}
+.sc .ck{fill:none;stroke:#fffdf8;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.sc .ln{fill:none;stroke:var(--t);stroke-width:6;stroke-linecap:round}.sc .thin{stroke:color-mix(in oklab,var(--g) 60%,var(--m));stroke-width:3.5}
+.sc .ro{fill:none;stroke:var(--t);stroke-width:5}.sc .wall{fill:none;stroke:var(--m);stroke-width:9}.sc .w0{stroke:var(--t)}.sc .w3{fill:#fffdf8}.sc .flash{fill:none;stroke:var(--t);stroke-width:9}
+.sc .k{animation:var(--d) linear var(--at) infinite paused;transform-box:fill-box}
+.play .k{animation-play-state:running}
+.sc .fly{animation-name:fly}@keyframes fly{0%,6%{transform:none;opacity:0;animation-timing-function:cubic-bezier(.5,0,.2,1)}10%{opacity:1}24%{transform:translate(306px,0) scale(.5);opacity:1}27%,100%{transform:translate(306px,0) scale(.3);opacity:0}}
+.sc .dl{transform-origin:0 50%;animation-name:dl1}@keyframes dl1{0%,24%{transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}32%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .d2{animation-name:dl2}@keyframes dl2{0%,30%{transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}38%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .d3{animation-name:dl3}@keyframes dl3{0%,34%{transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}42%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .d4{animation-name:dl4}@keyframes dl4{0%,38%{transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}46%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .d5,.sc .p1{animation-name:dl5}@keyframes dl5{0%,46%{transform:scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}54%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .d6,.sc .p2{animation-name:dl6}@keyframes dl6{0%,52%{transform:scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}60%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .d7,.sc .p3{animation-name:dl7}@keyframes dl7{0%,58%{transform:scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}66%,94%{transform:none;opacity:1}99%,100%{opacity:0}}
+.sc .pop{transform-origin:50% 50%}
+.sc .drop1{animation-name:drop1;transform-origin:50% 50%}@keyframes drop1{0%{transform:translate(0,-150px);opacity:0;animation-timing-function:cubic-bezier(.6,0,.9,.6)}8%{opacity:1}20%{transform:translate(0,-38px);animation-timing-function:ease-out}30%,40%{transform:translate(18px,-74px) rotate(7deg);animation-timing-function:cubic-bezier(.5,0,.2,1)}58%{transform:translate(0,156px);animation-timing-function:cubic-bezier(.3,0,.2,1)}66%,94%{transform:translate(0,156px);opacity:1}100%{transform:translate(0,156px);opacity:0}}
+.sc .hit{animation-name:hit}@keyframes hit{0%,19%{opacity:0}20%,38%{opacity:1}44%,100%{opacity:0}}
+.sc .s0{animation-name:dl1}.sc .s1{animation-name:dl3}.sc .s2{animation-name:dl5}.sc .s3{animation-name:dl7}.sc .s1,.sc .s2,.sc .s3{transform-origin:0 100%}
+.sc .sel{animation-name:sel;transform-origin:50% 50%}@keyframes sel{0%{transform:translateX(-220px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}10%,46%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.6,0,.4,1)}58%{transform:translate(326px,0) scale(.36);opacity:1}60%,100%{transform:translate(326px,0) scale(.2);opacity:0}}
+.sc .drp{animation-name:drp;transform-origin:50% 50%}@keyframes drp{0%{transform:translateX(-220px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}8%,16%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.6,0,.9,.5)}26%{transform:translate(126px,12px);animation-timing-function:ease-out}42%{transform:translate(64px,-30px) rotate(-13deg);opacity:1;animation-timing-function:ease-in}56%{transform:translate(20px,250px) rotate(-60deg);opacity:0}100%{transform:translate(20px,250px);opacity:0}}
+.sc .bar{transform-origin:50% 100%;animation-name:bar}@keyframes bar{0%,62%{transform:scaleY(0);opacity:1;animation-timing-function:cubic-bezier(.16,1,.3,1)}74%,95%{transform:none;opacity:1}100%{opacity:0}}
+.sc .run{fill:none;stroke:var(--t);stroke-width:7;stroke-linecap:round;stroke-dasharray:9 200;animation-name:run}@keyframes run{0%{stroke-dashoffset:10}55%,100%{stroke-dashoffset:-104}}.sc .r1{animation-delay:calc(var(--at) - .25s)}.sc .r2{animation-delay:calc(var(--at) - .5s)}
+.sc .df{animation-name:df;transform-origin:50% 50%}@keyframes df{0%,26%{transform:none}34%{transform:scale(1.07)}44%,100%{transform:none}}
+.sc .scan{animation-name:scan}@keyframes scan{0%,6%{transform:translateX(20px);animation-timing-function:cubic-bezier(.5,0,.5,1)}46%,54%{transform:translateX(534px);animation-timing-function:cubic-bezier(.5,0,.5,1)}94%,100%{transform:translateX(20px)}}
+.sc .raw{animation-name:raw}@keyframes raw{0%,24%{opacity:1}30%,92%{opacity:0}98%,100%{opacity:1}}.sc .msk{animation-name:msk}@keyframes msk{0%,24%{opacity:0}30%,92%{opacity:1}98%,100%{opacity:0}}
+.sc .c0,.sc .c1,.sc .c2{animation-name:cnt}@keyframes cnt{0%,36%{transform:scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}46%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .fall{animation-name:fa0}@keyframes fa0{0%{transform:translateY(-120px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}6%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .f1{animation-name:fa1}@keyframes fa1{0%,8%{transform:translateY(-150px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}14%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .f2{animation-name:fa2}@keyframes fa2{0%,16%{transform:translateY(-180px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}22%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .f3{animation-name:fa3}@keyframes fa3{0%,24%{transform:translateY(-210px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}30%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .mem{transform-origin:0 50%;animation-name:me0}@keyframes me0{0%,4%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}10%,42%{transform:none;opacity:1}46%,56%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}64%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .m1{animation-name:me1}@keyframes me1{0%,12%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}18%,42%{transform:none;opacity:1}46%,60%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}68%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .m2{animation-name:me2}@keyframes me2{0%,20%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}26%,42%{transform:none;opacity:1}46%,64%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}72%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .m3{animation-name:me3}@keyframes me3{0%,28%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}34%,42%{transform:none;opacity:1}46%,68%{transform:translateX(-280px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}76%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .zap{animation-name:zap;transform-origin:50% 0}@keyframes zap{0%,38%{transform:scaleY(.1);opacity:0}40%,50%{transform:none;opacity:1}55%,100%{opacity:0}}
+.sc .trail{fill:none;stroke:var(--t);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 100;animation-name:trail}@keyframes trail{0%,8%{stroke-dashoffset:100}68%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.sc .hop{animation-name:hop}@keyframes hop{0%,8%{transform:translate(91.2px,337.7px)}16.6%{transform:translate(153.6px,255.8px)}25.1%{transform:translate(222.4px,205.7px)}33.7%{transform:translate(298.5px,227.8px)}42.3%{transform:translate(348px,206.8px)}50.9%{transform:translate(393.2px,192.9px)}59.4%{transform:translate(442.2px,151.1px)}68%{transform:translate(494.1px,116.8px)}100%{transform:translate(494.1px,116.8px)}}
+.sc .ring{animation-name:ring;transform-box:view-box}@keyframes ring{0%,66%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}76%,94%{transform:translate(var(--x),var(--y));opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+.sc .pk{animation-name:pk}@keyframes pk{0%{transform:translate(150px,190px);opacity:0}4%{opacity:1}12%{transform:translate(240px,190px)}22%{transform:translate(386px,76px)}27%{transform:translate(386px,76px)}36%{transform:translate(244px,190px)}48%,52%{transform:translate(388px,190px);opacity:1}54%,100%{transform:translate(388px,190px);opacity:0}}
+.sc .no{animation-name:no}@keyframes no{0%,22%{transform:none;opacity:1}24%{transform:translateX(7px)}26%{transform:translateX(-7px)}28%{transform:translateX(4px)}30%,92%{transform:none;opacity:.5}100%{opacity:1}}
+.sc .x{animation-name:x;transform-origin:50% 50%}@keyframes x{0%,22%{transform:scale(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}30%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.sc .yes{animation-name:yes}@keyframes yes{0%,50%{opacity:0}54%,92%{opacity:1}98%,100%{opacity:0}}
+.sc .tok{animation-name:tok}@keyframes tok{0%,54%{transform:translate(388px,190px);opacity:0}56%{opacity:1}76%{transform:translate(168px,190px);opacity:1}78%,100%{transform:translate(168px,190px);opacity:0}}.sc .t1{animation-delay:calc(var(--at) - .22s)}.sc .t2{animation-delay:calc(var(--at) - .44s)}.sc .t3{animation-delay:calc(var(--at) + .22s)}.sc .t4{animation-delay:calc(var(--at) + .44s)}
+.sc .bug{animation-name:bug;transform-box:view-box}@keyframes bug{0%{transform:translate(300px,190px)}12%{transform:translate(214px,150px)}14%{transform:translate(214px,150px) scaleX(.8)}30%{transform:translate(386px,226px)}32%{transform:translate(386px,226px) scaleX(.8)}48%{transform:translate(280px,104px)}50%{transform:translate(280px,104px) scaleY(.8)}68%{transform:translate(330px,276px)}70%{transform:translate(330px,276px) scaleY(.8)}100%{transform:translate(300px,190px)}}
+.sc .mm{fill:var(--m)}.sc .mt2{fill:var(--m)}
+.sc .e0{animation-name:dl1}.sc .e1{animation-name:dl2}.sc .e2{animation-name:dl3}.sc .e3{animation-name:dl4}.sc .e4{animation-name:dl5}
+.sc .rng{animation-name:rng;transform-origin:50% 50%}@keyframes rng{0%,56%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}70%{transform:translateX(26px);opacity:1}78%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .n1{animation-name:nw1}@keyframes nw1{0%,16%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}24%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .n2{animation-name:nw2}@keyframes nw2{0%,44%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}52%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .n3{animation-name:nw3}@keyframes nw3{0%,72%{transform:translateY(74px);opacity:0;animation-timing-function:cubic-bezier(.3,0,.2,1)}80%,94%{transform:none;opacity:1}100%{opacity:0}}
+.sc .g1{animation-name:gs1}@keyframes gs1{0%{opacity:0}4%,24%{opacity:1}28%,100%{opacity:0}}
+.sc .g2{animation-name:gs2}@keyframes gs2{0%,28%{opacity:0}32%,52%{opacity:1}56%,100%{opacity:0}}
+.sc .g3{animation-name:gs3}@keyframes gs3{0%,56%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
+.sc .hitw{animation-name:hitw}@keyframes hitw{0%,12%{opacity:0}13%{opacity:.9}20%,30%{opacity:0}31%{opacity:.9}38%,48%{opacity:0}49%{opacity:.9}56%,68%{opacity:0}69%{opacity:.9}76%,100%{opacity:0}}

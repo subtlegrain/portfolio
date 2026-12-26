@@ -1,5 +1,5 @@
 // Designed project covers, drawn as inline SVG so they stay crisp at any size.
-// COVER(i) returns markup; 0 = Content generation, 1 = Hotel PMS, 2 = Ask, 3 = Cover letters, 4 = RAG support agent.
+// COVER(i) returns markup; 0 = Content generation, 1 = Hotel PMS, 2 = Ask, 3 = Cover letters.
 (function(){
 const INK='#171614',PAPER='#fbfaf6',HOT='#ff3b1f',FACE='#efeeea',MUTE='#3a3833';
 const D="font-family:'Anybody',sans-serif;font-weight:800;font-variation-settings:'wdth' 70;text-transform:uppercase";
@@ -52,22 +52,7 @@ function letter(){
   <text x="50" y="630" style="${M}" font-size="22" fill="${HOT}">drafted with Gemini</text></g>
   <text x="110" y="910" style="${D}" font-size="84" fill="${INK}">CV + job = a letter</text>`;
 }
-function rag(){
-  const N=[['router',300,500],['retrieve',640,330],['tools',640,670],['verifier',980,500]];
-  const E=[[0,1],[0,2],[1,3],[2,3]];
-  return `<rect width="1600" height="1000" fill="${INK}"/>
-  <g transform="translate(90 110)"><rect width="760" height="84" rx="42" fill="${PAPER}"/><text x="40" y="54" style="${M}" font-size="28" fill="${INK}">Can I bring my dog? What's the fee?</text></g>
-  ${E.map(([a,b])=>`<path d="M${N[a][1]} ${N[a][2]} L${N[b][1]} ${N[b][2]}" stroke="${PAPER}" stroke-opacity=".35" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>`).join('')}
-  ${N.map((n,i)=>`<g><rect x="${n[1]-110}" y="${n[2]-44}" width="220" height="88" rx="44" fill="${i===3?HOT:PAPER}"/><text x="${n[1]}" y="${n[2]+10}" text-anchor="middle" style="${M}" font-size="26" fill="${INK}">${n[0]}</text></g>`).join('')}
-  <circle r="12" fill="${HOT}"><animateMotion dur="3.6s" repeatCount="indefinite" path="M300 500 L640 330 L980 500"/></circle>
-  <g transform="translate(1150 230)"><rect width="370" height="420" rx="18" fill="${PAPER}"/>
-   <text x="30" y="58" style="${M}" font-size="20" fill="${INK}" opacity=".6">ANSWER</text>
-   ${[90,126,162,198].map((yy,k)=>`<rect x="30" y="${yy}" width="${[300,260,310,200][k]}" height="12" rx="6" fill="${INK}" opacity=".2" class="cv-line" style="animation-delay:${k*.3}s"/>`).join('')}
-   <g transform="translate(30 250)"><rect width="310" height="130" rx="12" fill="${FACE}"/><text x="20" y="40" style="${M}" font-size="20" fill="${HOT}">[1] policies PDF</text><text x="20" y="80" style="font-family:'Switzer',sans-serif" font-size="20" fill="${INK}">"Pets are allowed in Deluxe</text><text x="20" y="110" style="font-family:'Switzer',sans-serif" font-size="20" fill="${INK}">Garden Rooms only…"</text></g></g>
-  <text x="90" y="910" style="${D}" font-size="84" fill="${PAPER}">Cited, or handed off</text>
-  <text x="1520" y="905" text-anchor="end" style="${M}" font-size="26" fill="${PAPER}">10/10 evals · 0 hallucinations</text>`;
-}
-const F=[cgs,pms,ask,letter,rag];
+const F=[cgs,pms,ask,letter];
 window.COVER=i=>`<svg class="cover" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the project">${F[i]()}</svg>`;
 const css=document.createElement('style');css.textContent=`
 svg.cover{display:block;width:100%;height:100%}
