@@ -507,7 +507,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "sanima",
     "section": null,
-    "text": "From June to August 2026 I was a Core IT Intern at Sanima Bank.",
+    "text": "From June to July 2026 I was a Core IT Intern at Sanima Bank.",
     "docId": "sanima",
     "type": "experience",
     "title": "Core IT Intern, Sanima Bank",
@@ -523,7 +523,7 @@ export const contentPassages: SourcePassage[] = [
       "gemini",
       "cover letter"
     ],
-    "date": "Jun 2026 to Aug 2026"
+    "date": "Jun 2026 to Jul 2026"
   },
   {
     "id": "sanima#what-i-built",
@@ -544,7 +544,7 @@ export const contentPassages: SourcePassage[] = [
       "gemini",
       "cover letter"
     ],
-    "date": "Jun 2026 to Aug 2026"
+    "date": "Jun 2026 to Jul 2026"
   },
   {
     "id": "sanima#other-work",
@@ -565,7 +565,7 @@ export const contentPassages: SourcePassage[] = [
       "gemini",
       "cover letter"
     ],
-    "date": "Jun 2026 to Aug 2026"
+    "date": "Jun 2026 to Jul 2026"
   },
   {
     "id": "ask-engine",

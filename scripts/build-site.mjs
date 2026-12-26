@@ -65,7 +65,7 @@ const projects = [
     links: [['Code on GitHub', GH + '/SocraticRAG']],
     parts: [{
       demo: 'pages',
-      stats: [['1.000', 'hit@1 in English and Nepali, Gemini hybrid, 25 questions'], ['0.5 to 0.8', 'Nepali hit@1 once BM25 joins bge-small'], ['83', 'tests, with an 85% coverage gate'], ['4', 'question levels, recall to critique']],
+      stats: [['1.000', 'hit@1 in English and Nepali, Gemini hybrid, 25 questions'], ['0.5 to 0.8', 'Nepali hit@1 once BM25 joins bge-small'], ['137', 'tests, with an 85% coverage gate'], ['4', 'question levels, recall to critique']],
       problem: ['Reading a research paper alone is hard, and a chatbot that hands over answers teaches little. The paper may be in English or Nepali, and much of it lives in figures, tables and equations.'],
       approach: [['<b>Ingestion</b> parses text with font cues, chunks by section, and crops figures, tables and equations with vision-model descriptions. Garbled Devanagari pages are re-read from page images.',
         '<b>Retrieval</b> uses Qdrant dense and sparse vectors with BM25 weights, fused with Reciprocal Rank Fusion.',
