@@ -56,7 +56,7 @@ export type Tech = {
 }
 
 const ai = 'I worked on LLM integration with structured generation and validation on the Content Generation System at Fusemachines, and built a Gemini cover-letter generator at Sanima Bank.'
-const cgsStack = (thing: string) => `${thing} is part of the Content Generation System stack at Fusemachines, and I worked in that codebase as an AI Engineering intern.`
+const cgsStack = (thing: string) => `${thing} is part of the Content Generation System stack at Fusemachines, and I worked in that codebase as an intern in AI engineering.`
 const web = 'This site is built with Next.js, React and TypeScript and hosted on Vercel.'
 
 export const TECHS: Tech[] = [

@@ -3,7 +3,7 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
 export const SITE_NAME = 'Sudip Khatri'
 export const SITE_TITLE = 'Sudip Khatri | AI engineer and Python backend developer'
 export const SITE_DESCRIPTION =
-  'Sudip Khatri: AI engineer and Python backend developer. LLM applications, RAG and FastAPI services. Former AI Engineering Intern at Fusemachines Nepal.'
+  'Sudip Khatri: AI engineer and Python backend developer. LLM applications, RAG and FastAPI services. Former intern in AI engineering at Fusemachines Nepal.'
 
 /**
  * The production origin must be configured with NEXT_PUBLIC_SITE_URL.

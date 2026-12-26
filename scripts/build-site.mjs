@@ -15,7 +15,7 @@ const projects = [
     lede: "An asynchronous backend that turns an instructor's brief and reference PDFs into structured course content for an LMS.",
     marks: { n: 6, shape: 'slab', labels: ['Ingest', 'Plan', 'Write', 'Review', 'Revise', 'Render'] },
     big: '6', unit: 'stages from brief to LMS', caption: 'Six slabs, one for each stage a brief passes through.',
-    facts: [['Where', 'Fusemachines Nepal'], ['Role', 'AI Engineering intern, backend and AI workflows'], ['When', 'Aug to Nov 2026'], ['Code', 'Company owned, private']],
+    facts: [['Where', 'Fusemachines Nepal'], ['Role', 'Intern, AI Engineering: backend and AI workflows'], ['When', 'Aug to Nov 2026'], ['Code', 'Company owned, private']],
     parts: [{
       demo: 'fuse',
       stats: [['6', 'stages from brief to LMS'], ['768', 'embedding dimensions'], ['512', 'tokens per chunk, roughly'], ['k = 60', 'in Reciprocal Rank Fusion']],
@@ -560,7 +560,7 @@ const story = [
   ['2021', '+2 Science', 'Khwopa Higher Secondary School', ''],
   ['2026', 'BSc Computer Science and Information Technology', 'Tribhuvan University, Trinity International College', ''],
   ['Jun to Jul 2026', 'Core IT intern', 'Sanima Bank, 6 weeks', 'Worked with IT operations and networking basics at the bank.'],
-  ['Aug to Nov 2026', 'AI Engineering intern', 'Fusemachines Nepal', 'Python and FastAPI services for a system that writes course content: LangGraph workflows, checked output, document retrieval and the link to the LMS. <a href="/work/content-generation-system">Read the case study</a>'],
+  ['Aug to Nov 2026', 'Intern, AI Engineering', 'Fusemachines Nepal', 'Python and FastAPI services for a system that writes course content: LangGraph workflows, checked output, document retrieval and the link to the LMS. <a href="/work/content-generation-system">Read the case study</a>'],
   ['Dec 2026', 'Six systems from scratch', 'On my own', 'A <a href="/work/lsm-engine">database</a>, a <a href="/work/hybrid-search">search engine</a>, a <a href="/work/llm-gateway">model gateway</a>, a <a href="/work/agent-sandbox">sandbox</a>, an <a href="/work/agent-evals">agent test</a> and a small <a href="/work/llm-from-scratch">language model</a>, to understand what I had been using.'],
   ['Next', 'My first full-time role', 'Maybe with you', '<a href="/contact">Write to me</a>'],
 ]

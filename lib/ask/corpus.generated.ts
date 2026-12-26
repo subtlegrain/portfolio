@@ -26,7 +26,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "bio#what-i-do",
     "section": "What I do",
-    "text": "I build LLM applications, retrieval systems and the backend services around them. Most recently I worked on the Content Generation System at Fusemachines Nepal as an AI Engineering intern.",
+    "text": "I build LLM applications, retrieval systems and the backend services around them. Most recently I worked on the Content Generation System at Fusemachines Nepal as an intern in AI engineering.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
@@ -68,7 +68,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "bio#background",
     "section": "Background",
-    "text": "I graduated with a BSc in Computer Science and Information Technology (CSIT) from Tribhuvan University, studying at Trinity International College, in 2026. In 2026 I was a Core IT intern at Sanima Bank and then an AI Engineering intern at Fusemachines Nepal.",
+    "text": "I graduated with a BSc in Computer Science and Information Technology (CSIT) from Tribhuvan University, studying at Trinity International College, in 2026. In 2026 I was a Core IT intern at Sanima Bank and then an intern in AI engineering at Fusemachines Nepal.",
     "docId": "bio",
     "type": "bio",
     "title": "About Sudip Khatri",
@@ -444,10 +444,10 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "fusemachines",
     "section": null,
-    "text": "From August to November 2026 I was an AI Engineering Intern at Fusemachines Nepal.",
+    "text": "From August to November 2026 I was an intern in AI engineering at Fusemachines Nepal.",
     "docId": "fusemachines",
     "type": "experience",
-    "title": "AI Engineering Intern, Fusemachines Nepal",
+    "title": "Intern, AI Engineering, Fusemachines Nepal",
     "url": "/#experience",
     "tags": [
       "fusemachines",
@@ -468,7 +468,7 @@ export const contentPassages: SourcePassage[] = [
     "text": "I did backend engineering on the Content Generation System (CGS): Python and FastAPI services, LangGraph workflows, LLM integration, structured generation and validation, document ingestion and retrieval, and integration with LMS authoring.",
     "docId": "fusemachines",
     "type": "experience",
-    "title": "AI Engineering Intern, Fusemachines Nepal",
+    "title": "Intern, AI Engineering, Fusemachines Nepal",
     "url": "/#experience",
     "tags": [
       "fusemachines",
@@ -489,7 +489,7 @@ export const contentPassages: SourcePassage[] = [
     "text": "I contributed to backend and AI workflow engineering. I did not build or own the whole system. The code is company-owned and private, so the case study explains the architecture instead.",
     "docId": "fusemachines",
     "type": "experience",
-    "title": "AI Engineering Intern, Fusemachines Nepal",
+    "title": "Intern, AI Engineering, Fusemachines Nepal",
     "url": "/#experience",
     "tags": [
       "fusemachines",
@@ -670,7 +670,7 @@ export const contentPassages: SourcePassage[] = [
   {
     "id": "cgs",
     "section": null,
-    "text": "The Content Generation System is an asynchronous backend that turns an instructor's requirements and reference material into course content. I worked on it as an AI Engineering intern at Fusemachines Nepal.",
+    "text": "The Content Generation System is an asynchronous backend that turns an instructor's requirements and reference material into course content. I worked on it as an intern in AI engineering at Fusemachines Nepal.",
     "docId": "cgs",
     "type": "project",
     "title": "Content Generation System (CGS)",
